@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -124,7 +124,7 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     descripcion:
       "Campo por campo del formato: datos del proveedor, partidas, precio unitario, subtotal, IVA, condiciones de pago y firmas de autorización.",
     duracion: "10 min",
-    descargaUrl: "/formatos/FOR-LOG-02_Orden-de-Compra_CBTIS270.xlsx",
+    descargaUrl: "/formatos/FOR-LOG-02_Orden-de-Compra_JEMCIS.xlsx",
     contenido: [
       {
         titulo: "Diferencia entre requisición y orden de compra",
@@ -343,7 +343,7 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     descripcion:
       "Entradas, salidas, existencia y costo. Métodos PEPS y promedio ponderado con ejercicio resuelto paso a paso.",
     duracion: "18 min",
-    descargaUrl: "/formatos/FOR-LOG-01_Kardex-de-Control-de-Existencias_CBTIS270.xlsx",
+    descargaUrl: "/formatos/FOR-LOG-01_Kardex-de-Control-de-Existencias_JEMCIS.xlsx",
     contenido: [
       {
         titulo: "Para qué sirve el Kardex",
@@ -474,7 +474,7 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
       "Norma oficial que rige las condiciones de seguridad en el manejo de materiales. Es la base legal del checklist de montacargas.",
     duracion: "consulta",
     enlaceExterno: "https://www.dof.gob.mx/nota_detalle.php?codigo=5359717&fecha=11/09/2014",
-    descargaUrl: "/formatos/FOR-LOG-06_Checklist-Montacargas-y-Seguridad_CBTIS270.xlsx",
+    descargaUrl: "/formatos/FOR-LOG-06_Checklist-Montacargas-y-Seguridad_JEMCIS.xlsx",
     contenido: [
       {
         titulo: "Qué obliga la norma",
@@ -578,7 +578,7 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     descripcion:
       "Complemento Carta Porte del SAT: remitente, destinatario, mercancía, claves, peso, distancia y datos del autotransporte.",
     duracion: "20 min",
-    descargaUrl: "/formatos/FOR-LOG-03_Carta-Porte-Guia-de-Llenado_CBTIS270.xlsx",
+    descargaUrl: "/formatos/FOR-LOG-03_Carta-Porte-Guia-de-Llenado_JEMCIS.xlsx",
     enlaceExterno:
       "http://omawww.sat.gob.mx/tramitesyservicios/Paginas/complemento_carta_porte.htm",
     contenido: [
@@ -767,7 +767,7 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     descripcion:
       "Estructura del pedimento, clave de documento, régimen, valor en aduana, fracción arancelaria e impuestos con ejemplo numérico.",
     duracion: "25 min",
-    descargaUrl: "/formatos/FOR-LOG-05_Pedimento-Aduanal-A1_CBTIS270.xlsx",
+    descargaUrl: "/formatos/FOR-LOG-05_Pedimento-Aduanal-A1_JEMCIS.xlsx",
     contenido: [
       {
         titulo: "Qué es la clave A1",
@@ -885,7 +885,7 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     descripcion:
       "Costo fijo, costo variable por kilómetro, casetas, combustible, operador y margen hasta llegar a la tarifa al cliente.",
     duracion: "20 min",
-    descargaUrl: "/formatos/FOR-LOG-04_Costeo-de-Fletes-y-Rutas_CBTIS270.xlsx",
+    descargaUrl: "/formatos/FOR-LOG-04_Costeo-de-Fletes-y-Rutas_JEMCIS.xlsx",
     contenido: [
       {
         titulo: "Los dos tipos de costo",

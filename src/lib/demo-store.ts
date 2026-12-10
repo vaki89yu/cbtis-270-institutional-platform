@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -153,7 +153,7 @@ type DemoStore = {
   nextId: number;
 };
 
-const STORE_PATH = join(tmpdir(), "cbtis270_demo_store.json");
+const STORE_PATH = join(tmpdir(), "jemcis_demo_store.json");
 
 function loadStore(): DemoStore {
   try {

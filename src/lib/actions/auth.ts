@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -232,7 +232,7 @@ export async function solicitarOtpAction(
   const envio = await enviarOtpReal({
     email,
     codigo,
-    origin: "https://cbtis270.edu.mx",
+    origin: "https://jemcis.edu.mx",
   });
   if (!envio.sent) {
     // En modo demo, mostrar código directamente como ok

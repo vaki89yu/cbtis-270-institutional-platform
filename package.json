@@ -1,8 +1,8 @@
 {
-  "name": "plataforma-logistica-cbtis-270",
+  "name": "jemcis-system",
   "version": "1.0.0",
   "private": true,
-  "description": "Plataforma educativa de la carrera técnica en Logística del CBTIS No. 270: aulas, asistencias, calificaciones, formatos institucionales, rastreo de embarques y expedientes.",
+  "description": "JEMCIS SYSTEM: plataforma institucional para la carrera técnica en Logística. Aulas, asistencias, calificaciones, formatos, rastreo de embarques y expedientes.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

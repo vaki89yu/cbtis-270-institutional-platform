@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -56,7 +56,7 @@ export type EscenarioEmbarque = {
 /* ============================ PUNTOS DE REFERENCIA ============================
    Coordenadas de los lugares que se repiten entre escenarios. */
 
-const CBTIS270: PuntoRuta = {
+const PLANTEL: PuntoRuta = {
   nombre: "CBTIS No. 270 · Ciudad Juárez",
   lat: 31.6904,
   lng: -106.4245,
@@ -400,7 +400,7 @@ const MOD1: EscenarioEmbarque[] = [
         tipo: "checkpoint",
         nota: "Tráfico escolar, se pierde tiempo",
       },
-      CBTIS270,
+      PLANTEL,
     ],
   },
   {
@@ -417,7 +417,7 @@ const MOD1: EscenarioEmbarque[] = [
     distanciaKm: 372,
     velocidadKmh: 80,
     modoSugerido: "simulado",
-    ruta: [CHIHUAHUA, SUECO, AHUMADA, SAMALAYUCA, CENTRO_JUAREZ, CBTIS270],
+    ruta: [CHIHUAHUA, SUECO, AHUMADA, SAMALAYUCA, CENTRO_JUAREZ, PLANTEL],
   },
   {
     clave: "EMB-M1-03",
@@ -438,7 +438,7 @@ const MOD1: EscenarioEmbarque[] = [
       { nombre: "Zaragoza–Ysleta", lat: 31.6989, lng: -106.3347, tipo: "paso" },
       PUENTE_CORDOVA,
       { nombre: "Parque Industrial Intermex", lat: 31.6631, lng: -106.4094, tipo: "paso" },
-      CBTIS270,
+      PLANTEL,
     ],
   },
   {
@@ -511,7 +511,7 @@ const MOD2: EscenarioEmbarque[] = [
         tipo: "checkpoint",
         nota: "Cotejo de la orden de compra antes de llegar al andén",
       },
-      CBTIS270,
+      PLANTEL,
     ],
   },
   {
@@ -858,7 +858,7 @@ const MOD4: EscenarioEmbarque[] = [
         tipo: "checkpoint",
         nota: "Entregado",
       },
-      CBTIS270,
+      PLANTEL,
     ],
   },
   {
@@ -1082,7 +1082,7 @@ const MOD5: EscenarioEmbarque[] = [
         tipo: "checkpoint",
         nota: "Tarifa C: camino sin pavimentar",
       },
-      CBTIS270,
+      PLANTEL,
     ],
   },
   {

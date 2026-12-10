@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -36,7 +36,7 @@ export default async function InicioPage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-sky-200">
-              CBTIS No. 270
+              JEMCIS SYSTEM
             </p>
             <h1 className="text-2xl font-black">Plataforma Institucional</h1>
             <p className="text-sm text-sky-100">Carrera Técnica en Logística</p>

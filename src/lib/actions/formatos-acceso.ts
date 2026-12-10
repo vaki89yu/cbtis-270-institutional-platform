@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -18,7 +18,7 @@ import {
 import { requireUser } from "@/lib/guards";
 
 /** Cookie efímera con el resultado de la última acción, para avisar en pantalla. */
-const COOKIE_AVISO = "cbtis270_formatos_aviso";
+const COOKIE_AVISO = "jemcis_formatos_aviso";
 
 async function avisar(texto: string, tipo: "ok" | "error") {
   const jar = await cookies();

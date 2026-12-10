@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -106,7 +106,7 @@ const MOD1: FormatoDinamico[] = [
     modulo: 1,
     descripcion:
       "Formato para solicitar formalmente cotización a al menos tres proveedores, comparar condiciones y sustentar la decisión de compra.",
-    fileName: "FOR-LOG-M1-01_Solicitud-de-Cotizacion_CBTIS270",
+    fileName: "FOR-LOG-M1-01_Solicitud-de-Cotizacion_JEMCIS",
     referenciaNormativa: "NOM-004-SE-2021 · Documentación comercial nacional",
     secciones: [
       {
@@ -231,7 +231,7 @@ const MOD1: FormatoDinamico[] = [
     modulo: 1,
     descripcion:
       "Formato interno para solicitar mercancías o servicios al departamento de compras, indicando prioridad, justificación y centro de costo.",
-    fileName: "FOR-LOG-M1-02_Requisicion-de-Mercancias_CBTIS270",
+    fileName: "FOR-LOG-M1-02_Requisicion-de-Mercancias_JEMCIS",
     referenciaNormativa: "Control interno de adquisiciones · CBTIS 270",
     secciones: [
       {
@@ -315,7 +315,7 @@ const MOD2: FormatoDinamico[] = [
     modulo: 2,
     descripcion:
       "Comprobante de recepción de mercancía en el Almacén Escuela, con verificación de cantidades, estado físico y ubicación asignada.",
-    fileName: "FOR-LOG-M2-01_Recepcion-y-Acomodo_CBTIS270",
+    fileName: "FOR-LOG-M2-01_Recepcion-y-Acomodo_JEMCIS",
     referenciaNormativa: "NOM-030-SCFI-2006 · Información comercial",
     secciones: [
       {
@@ -436,7 +436,7 @@ const MOD2: FormatoDinamico[] = [
     modulo: 2,
     descripcion:
       "Kardex llenable dentro de la plataforma para controlar entradas, salidas, existencia y saldo valuado por método PEPS, UEPS o Promedio.",
-    fileName: "FOR-LOG-M2-02_Kardex-de-Existencias_CBTIS270",
+    fileName: "FOR-LOG-M2-02_Kardex-de-Existencias_JEMCIS",
     referenciaNormativa: "NIF C-4 · Inventarios",
     secciones: [
       {
@@ -562,7 +562,7 @@ const MOD3: FormatoDinamico[] = [
     modulo: 3,
     descripcion:
       "Formato llenable con los campos del Complemento Carta Porte del SAT, incluyendo ubicaciones, mercancías y figura de transporte.",
-    fileName: "FOR-LOG-M3-01_Carta-Porte_CBTIS270",
+    fileName: "FOR-LOG-M3-01_Carta-Porte_JEMCIS",
     referenciaNormativa: "RMF 2026 · Ficha 2.2.24 · Anexo 20 SAT",
     secciones: [
       {
@@ -753,7 +753,7 @@ const MOD3: FormatoDinamico[] = [
     modulo: 3,
     descripcion:
       "Checklist y solicitud para integrar el expediente de importación, incluyendo fracciones arancelarias y documentos requeridos.",
-    fileName: "FOR-LOG-M3-02_Expediente-de-Importacion_CBTIS270",
+    fileName: "FOR-LOG-M3-02_Expediente-de-Importacion_JEMCIS",
     referenciaNormativa: "TIGIE · Reglamento de la Ley Aduanera",
     secciones: [
       {
@@ -897,7 +897,7 @@ const MOD4: FormatoDinamico[] = [
     modulo: 4,
     descripcion:
       "Formato para planear la ruta de entrega, el orden de paradas, el cálculo de kilómetros y la tarifa final de distribución.",
-    fileName: "FOR-LOG-M4-01_Programacion-de-Ruta_CBTIS270",
+    fileName: "FOR-LOG-M4-01_Programacion-de-Ruta_JEMCIS",
     referenciaNormativa: "NOM-SCT-2-2017 · Unidades de transporte terrestre",
     secciones: [
       {
@@ -1014,7 +1014,7 @@ const MOD5: FormatoDinamico[] = [
     modulo: 5,
     descripcion:
       "Cotización integral de la cadena de suministro: almacén, transporte, empaque, seguro y overhead, con cálculo de margen y precio final.",
-    fileName: "FOR-LOG-M5-01_Cotizacion-de-Costos_CBTIS270",
+    fileName: "FOR-LOG-M5-01_Cotizacion-de-Costos_JEMCIS",
     referenciaNormativa: "NIF C-9 · Provisiones, contingencias y compromisos",
     secciones: [
       {
@@ -1155,7 +1155,7 @@ const MOD1_EXTRA: FormatoDinamico[] = [
     modulo: 1,
     descripcion:
       "Orden de compra nacional o internacional con partidas, precios, integración de subtotal, IVA y total, condiciones de pago y de entrega.",
-    fileName: "FOR-LOG-M1-03_Orden-de-Compra_CBTIS270",
+    fileName: "FOR-LOG-M1-03_Orden-de-Compra_JEMCIS",
     referenciaNormativa: "Código de Comercio · Documentación mercantil nacional",
     secciones: [
       {
@@ -1291,7 +1291,7 @@ const MOD1_EXTRA: FormatoDinamico[] = [
     modulo: 1,
     descripcion:
       "Matriz con criterios ponderados para comparar proveedores y sustentar objetivamente la decisión de compra.",
-    fileName: "FOR-LOG-M1-04_Evaluacion-de-Proveedores_CBTIS270",
+    fileName: "FOR-LOG-M1-04_Evaluacion-de-Proveedores_JEMCIS",
     referenciaNormativa: "Política de compras y competencia de precios · CBTIS 270",
     secciones: [
       {
@@ -1380,7 +1380,7 @@ const MOD2_EXTRA: FormatoDinamico[] = [
     modulo: 2,
     descripcion:
       "Acta para registrar conteos físicos o cíclicos con diferencias entre sistema y físico, causas y plan de corrección.",
-    fileName: "FOR-LOG-M2-03_Inventario-Fisico_CBTIS270",
+    fileName: "FOR-LOG-M2-03_Inventario-Fisico_JEMCIS",
     referenciaNormativa: "NIF C-4 · Inventarios",
     secciones: [
       {
@@ -1499,7 +1499,7 @@ const MOD2_EXTRA: FormatoDinamico[] = [
     modulo: 2,
     descripcion:
       "Registro de mermas, mercancía dañada, caducidades y devoluciones, con su valor estimado y disposición final.",
-    fileName: "FOR-LOG-M2-04_Mermas-y-Devoluciones_CBTIS270",
+    fileName: "FOR-LOG-M2-04_Mermas-y-Devoluciones_JEMCIS",
     referenciaNormativa: "NIF C-4 · Inventarios · disposición de mercancía deteriorada",
     secciones: [
       {
@@ -1600,7 +1600,7 @@ const MOD3_EXTRA: FormatoDinamico[] = [
     modulo: 3,
     descripcion:
       "Lista de empaque internacional con detalle por bulto: marcas, contenido, dimensiones y pesos, vinculada a la factura comercial.",
-    fileName: "FOR-LOG-M3-03_Packing-List_CBTIS270",
+    fileName: "FOR-LOG-M3-03_Packing-List_JEMCIS",
     referenciaNormativa: "Ley Aduanera art. 36-A · Documentos complementarios de la operación",
     secciones: [
       {
@@ -1734,7 +1734,7 @@ const MOD3_EXTRA: FormatoDinamico[] = [
     modulo: 3,
     descripcion:
       "Determinación del valor en aduana según el INCOTERM y cálculo de IGI, DTA e IVA de la operación.",
-    fileName: "FOR-LOG-M3-04_Valor-en-Aduana_CBTIS270",
+    fileName: "FOR-LOG-M3-04_Valor-en-Aduana_JEMCIS",
     referenciaNormativa: "Ley Aduanera arts. 64-78 · Leyes de los IGI, del IVA y del DTA",
     secciones: [
       {
@@ -1875,7 +1875,7 @@ const MOD4_EXTRA: FormatoDinamico[] = [
     modulo: 4,
     descripcion:
       "Comprobante de entrega con detalle de bultos, estado de la mercancía, firma de quien recibe e incidencias.",
-    fileName: "FOR-LOG-M4-02_POD-Comprobante-de-Entrega_CBTIS270",
+    fileName: "FOR-LOG-M4-02_POD-Comprobante-de-Entrega_JEMCIS",
     referenciaNormativa: "Prácticas mercantiles de entrega · registros del contrato de transporte",
     secciones: [
       {
@@ -1996,7 +1996,7 @@ const MOD4_EXTRA: FormatoDinamico[] = [
     modulo: 4,
     descripcion:
       "Bitácora para seguir el estatus de envíos del periodo con eventos, promesas de entrega y alertas al cliente.",
-    fileName: "FOR-LOG-M4-03_Bitacora-de-Rastreo_CBTIS270",
+    fileName: "FOR-LOG-M4-03_Bitacora-de-Rastreo_JEMCIS",
     referenciaNormativa: "Prácticas de monitoreo · protocolo de información al cliente",
     secciones: [
       {
@@ -2094,7 +2094,7 @@ const MOD4_EXTRA: FormatoDinamico[] = [
     modulo: 4,
     descripcion:
       "Encuesta de cinco dimensiones del servicio más la pregunta de recomendación, con cálculo del NPS y acciones de mejora.",
-    fileName: "FOR-LOG-M4-04_Encuesta-Satisfaccion_CBTIS270",
+    fileName: "FOR-LOG-M4-04_Encuesta-Satisfaccion_JEMCIS",
     referenciaNormativa: "Metodología Net Promoter Score (NPS)",
     secciones: [
       {
@@ -2238,7 +2238,7 @@ const MOD5_EXTRA: FormatoDinamico[] = [
     modulo: 5,
     descripcion:
       "Presupuesto por rubros y periodos de la operación logística, con total anual, variación y supuestos.",
-    fileName: "FOR-LOG-M5-02_Presupuesto-Logistico_CBTIS270",
+    fileName: "FOR-LOG-M5-02_Presupuesto-Logistico_JEMCIS",
     referenciaNormativa:
       "NIF C-8 · Instrumentos financieros (informativo) · control presupuestal interno",
     secciones: [
@@ -2351,7 +2351,7 @@ const MOD5_EXTRA: FormatoDinamico[] = [
     modulo: 5,
     descripcion:
       "Liquidación final del servicio: conceptos pactados contra reales, diferencias justificadas y saldo a facturar o devolver.",
-    fileName: "FOR-LOG-M5-03_Liquidacion-de-Servicios_CBTIS270",
+    fileName: "FOR-LOG-M5-03_Liquidacion-de-Servicios_JEMCIS",
     referenciaNormativa: "Control interno de contratos de servicios · CBTIS 270",
     secciones: [
       {
@@ -2462,7 +2462,7 @@ const MOD5_EXTRA: FormatoDinamico[] = [
     modulo: 5,
     descripcion:
       "Determinación del punto de equilibrio del servicio con tres escenarios de volumen, margen de seguridad y decisión de negocio.",
-    fileName: "FOR-LOG-M5-04_Punto-de-Equilibrio_CBTIS270",
+    fileName: "FOR-LOG-M5-04_Punto-de-Equilibrio_JEMCIS",
     referenciaNormativa: "Fundamentos de contabilidad de costos · NIF C-1 (informativo)",
     secciones: [
       {

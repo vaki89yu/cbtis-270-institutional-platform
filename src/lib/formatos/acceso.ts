@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -101,7 +101,7 @@ function listaGrupos(valor: string | null | undefined): string[] {
  * ------------------------------------------------------------------ */
 
 /** Cookie donde el docente confirma su ámbito cuando su perfil no está disponible. */
-export const COOKIE_AMBITO = "cbtis270_ambito_docente";
+export const COOKIE_AMBITO = "jemcis_ambito_docente";
 
 async function ambitoDeCookie(): Promise<{
   modulo: number | null;

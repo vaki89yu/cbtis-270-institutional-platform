@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -355,7 +355,7 @@ export async function generarConstanciaEstudiosPdf(datos: DatosConstancia): Prom
     page,
     fuentes,
     datos.folio,
-    "Documento generado desde la plataforma institucional del CBTIS No. 270. Su autenticidad se verifica con el folio ante Servicios Escolares.",
+    "Documento generado desde la plataforma institucional JEMCIS SYSTEM del CBTIS No. 270. Su autenticidad se verifica con el folio ante Servicios Escolares.",
   );
 
   return pdf.save();
@@ -551,7 +551,7 @@ export async function generarKardexPdf(datos: DatosConstancia): Promise<Uint8Arr
     page,
     fuentes,
     datos.folio,
-    `Kardex emitido el ${fechaLarga(datos.emitidoEn)} desde la plataforma institucional del CBTIS No. 270. Documento informativo: el registro oficial es el de Servicios Escolares.`,
+    `Kardex emitido el ${fechaLarga(datos.emitidoEn)} desde la plataforma institucional JEMCIS SYSTEM del CBTIS No. 270. Documento informativo: el registro oficial es el de Servicios Escolares.`,
   );
 
   return pdf.save();

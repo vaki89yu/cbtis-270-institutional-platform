@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -14,7 +14,7 @@ export type CuentaDispositivo = {
   rol?: string;
 };
 
-const STORAGE_KEY = "cbtis270_cuentas_dispositivo";
+const STORAGE_KEY = "jemcis_cuentas_dispositivo";
 
 export function guardarCuentaEnDispositivo(cuenta: CuentaDispositivo) {
   if (typeof window === "undefined" || !cuenta.email) return;
@@ -26,11 +26,11 @@ export function guardarCuentaEnDispositivo(cuenta: CuentaDispositivo) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(lista.slice(0, 8)));
 
     const cuentasGuardadas = lista.slice(0, 8);
-    document.cookie = `cbtis270_saved_accounts_list=${encodeURIComponent(
+    document.cookie = `jemcis_saved_accounts_list=${encodeURIComponent(
       JSON.stringify(cuentasGuardadas),
     )}; path=/; max-age=5184000; SameSite=Lax`;
     window.dispatchEvent(
-      new CustomEvent("cbtis270-account-saved", { detail: { cuentas: cuentasGuardadas } }),
+      new CustomEvent("jemcis-account-saved", { detail: { cuentas: cuentasGuardadas } }),
     );
   } catch {}
 }
@@ -97,10 +97,10 @@ export function CuentasDispositivo({
     };
 
     cargarCuentas();
-    window.addEventListener("cbtis270-account-saved", alGuardar);
+    window.addEventListener("jemcis-account-saved", alGuardar);
     window.addEventListener("storage", cargarCuentas);
     return () => {
-      window.removeEventListener("cbtis270-account-saved", alGuardar);
+      window.removeEventListener("jemcis-account-saved", alGuardar);
       window.removeEventListener("storage", cargarCuentas);
     };
   }, [savedAccountServer, serverSavedAccounts]);
@@ -112,11 +112,11 @@ export function CuentasDispositivo({
     setCuentas(filtradas);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(filtradas.slice(0, 8)));
-      document.cookie = `cbtis270_saved_accounts_list=${encodeURIComponent(
+      document.cookie = `jemcis_saved_accounts_list=${encodeURIComponent(
         JSON.stringify(filtradas.slice(0, 8)),
       )}; path=/; max-age=5184000; SameSite=Lax`;
       if (filtradas.length === 0) {
-        document.cookie = `cbtis270_saved_account=; path=/; max-age=0; SameSite=Lax`;
+        document.cookie = `jemcis_saved_account=; path=/; max-age=0; SameSite=Lax`;
       }
     } catch {}
   }

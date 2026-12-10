@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -10,17 +10,17 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "CBTIS 270 · Plataforma de Logística",
-    template: "%s · Logística CBTIS 270",
+    default: "JEMCIS SYSTEM · Plataforma de Logística",
+    template: "%s · JEMCIS SYSTEM",
   },
   description:
-    "Plataforma educativa del CBTIS No. 270 dedicada exclusivamente a la carrera técnica en Logística: cadena de suministro, almacenes, inventarios, transporte, compras y comercio exterior.",
-  applicationName: "CBTIS 270 Logística",
+    "JEMCIS SYSTEM es la plataforma educativa de la carrera técnica en Logística: cadena de suministro, almacenes, inventarios, transporte, compras y comercio exterior. Su primera instalación está en el CBTIS No. 270.",
+  applicationName: "JEMCIS SYSTEM",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "CBTIS 270",
+    title: "JEMCIS SYSTEM",
   },
   icons: {
     icon: [

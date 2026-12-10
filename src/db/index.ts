@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -30,8 +30,8 @@ export function normalizarCadenaConexion(valor: string): string {
 const databaseUrl = normalizarCadenaConexion(process.env.DATABASE_URL || "");
 
 const globalForDb = globalThis as typeof globalThis & {
-  __cbtis270Pool?: Pool;
-  __cbtis270DbDisponible?: boolean;
+  __jemcisPool?: Pool;
+  __jemcisDbDisponible?: boolean;
 };
 
 let pool: Pool;
@@ -46,7 +46,7 @@ if (!databaseUrl) {
   });
   // Evitar que errores de conexión no manejados crasheen el proceso
   pool.on("error", () => {});
-  globalForDb.__cbtis270DbDisponible = false;
+  globalForDb.__jemcisDbDisponible = false;
 } else {
   // Neon, Supabase, Render y en general cualquier Postgres administrado exigen
   // TLS. node-postgres NO lo activa solo, así que lo encendemos salvo que la
@@ -56,7 +56,7 @@ if (!databaseUrl) {
   const ssl = esLocal || sslDesactivado ? undefined : { rejectUnauthorized: false };
 
   pool =
-    globalForDb.__cbtis270Pool ??
+    globalForDb.__jemcisPool ??
     new Pool({
       connectionString: databaseUrl,
       ssl,
@@ -66,18 +66,18 @@ if (!databaseUrl) {
   pool.on("error", (err) => {
     console.warn("[db] Fallo del pool de conexiones:", err.message);
   });
-  globalForDb.__cbtis270DbDisponible = true;
+  globalForDb.__jemcisDbDisponible = true;
 }
 
 if (process.env.NODE_ENV !== "production") {
-  globalForDb.__cbtis270Pool = pool;
+  globalForDb.__jemcisPool = pool;
 }
 
 export { pool };
 
 // Indica si hay una base de datos configurada y utilizable.
 export function isDbConfigured(): boolean {
-  return !!databaseUrl && (globalForDb.__cbtis270DbDisponible ?? true);
+  return !!databaseUrl && (globalForDb.__jemcisDbDisponible ?? true);
 }
 
 // La instancia de Drizzle se crea siempre; si no hay base, las consultas fallan

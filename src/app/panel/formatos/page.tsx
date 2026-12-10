@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -86,7 +86,7 @@ export default async function FormatosPage() {
   const conBaseDeDatos = esDocencia ? await persistenciaReal() : true;
 
   // Aviso de la última acción (cookie efímera que escribe la server action)
-  const avisoCrudo = (await cookies()).get("cbtis270_formatos_aviso")?.value;
+  const avisoCrudo = (await cookies()).get("jemcis_formatos_aviso")?.value;
   const aviso = avisoCrudo
     ? (() => {
         const [tipo, ...resto] = decodeURIComponent(avisoCrudo).split("|");
@@ -409,7 +409,7 @@ export default async function FormatosPage() {
 
       <div className="tarjeta tarjeta-estatica p-5 text-xs text-slate-600">
         <strong className="text-slate-900">Nota institucional:</strong> Los formatos fueron
-        elaborados por la Plataforma de Logística del CBTIS No. 270 (CCT 08DCT0270T, Ciudad Juárez,
+        elaborados con JEMCIS SYSTEM para el CBTIS No. 270 (CCT 08DCT0270T, Ciudad Juárez,
         Chihuahua) con fines exclusivamente académicos. Cada PDF generado incluye membrete
         institucional, folio, bloque de firmas y control de páginas.
       </div>

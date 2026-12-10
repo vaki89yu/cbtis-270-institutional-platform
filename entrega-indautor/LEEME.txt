@@ -1,11 +1,11 @@
-PLATAFORMA DE LOGÍSTICA · CBTIS No. 270
+JEMCIS SYSTEM · PLATAFORMA DE LOGÍSTICA
 Código fuente de la obra
 
 Autor:  Josue Vaca Valencia
 Año:    2026
-Obra:   Plataforma educativa de la carrera técnica en Logística del
-        Centro de Bachillerato Tecnológico Industrial y de Servicios No. 270,
-        Ciudad Juárez, Chihuahua, México.
+Obra:   JEMCIS SYSTEM, plataforma educativa de la carrera técnica en Logística.
+        Primera instalación en el Centro de Bachillerato Tecnológico Industrial
+        y de Servicios No. 270, Ciudad Juárez, Chihuahua, México.
 
 CONTENIDO
   src/            Aplicación: rutas, pantallas, componentes, datos y dominio.

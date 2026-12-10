@@ -8,7 +8,7 @@ Dependencia: SEP · DGETI · Dirección General de Planeación y Vinculación
 
 ## Proyecto
 
-Plataforma de Logística, desarrollada para la carrera técnica en Logística del plantel.
+JEMCIS SYSTEM, plataforma de Logística desarrollada para la carrera técnica en Logística del plantel.
 Comprende el portal público de la carrera, el panel académico y los formatos
 institucionales del área.
 

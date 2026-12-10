@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -51,9 +51,9 @@ export default async function LoginPage({ searchParams }: Props) {
   const params = searchParams ? await searchParams : {};
   const googleError = params.google ? googleMensajes[params.google] : null;
   const jar = await cookies();
-  const cuenta = leerJsonCookie<CuentaGuardada>(jar.get("cbtis270_saved_account")?.value);
+  const cuenta = leerJsonCookie<CuentaGuardada>(jar.get("jemcis_saved_account")?.value);
   const lista =
-    leerJsonCookie<CuentaGuardada[]>(jar.get("cbtis270_saved_accounts_list")?.value) ?? [];
+    leerJsonCookie<CuentaGuardada[]>(jar.get("jemcis_saved_accounts_list")?.value) ?? [];
 
   return (
     <main className="auth-wallpaper min-h-screen">
@@ -67,7 +67,7 @@ export default async function LoginPage({ searchParams }: Props) {
           <div className="max-w-2xl py-14 lg:py-8">
             <span className="auth-kicker">
               <span className="h-1.5 w-1.5 rounded-full bg-sky-200" />
-              CBTIS No. 270 · DGETI
+              JEMCIS SYSTEM · Plataforma de Logística
             </span>
             <h1 className="mt-6 text-4xl font-bold leading-[1.15] tracking-tight drop-shadow-2xl sm:text-5xl xl:text-6xl">
               Plataforma Institucional de la{" "}
@@ -106,7 +106,7 @@ export default async function LoginPage({ searchParams }: Props) {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-5 text-[11px] text-white/55">
-            <span>CBTIS No. 270 · Carrera Técnica en Logística</span>
+            <span>JEMCIS SYSTEM · Carrera Técnica en Logística</span>
             <span>Entorno protegido · Sesiones cifradas</span>
           </div>
         </section>

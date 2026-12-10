@@ -1,10 +1,11 @@
-# Plataforma de Logística · CBTIS No. 270
+# JEMCIS SYSTEM · Plataforma de Logística
 
-Sistema web institucional de la carrera técnica en Logística del Centro de Bachillerato
-Tecnológico Industrial y de Servicios No. 270 (Ciudad Juárez, Chihuahua). Integra el portal
-público de la carrera y un panel de trabajo para estudiantes, docentes y dirección, con el
-plan de estudios DGETI ya cargado: actividades, materiales, formatos y escenarios de
-rastreo sólo se activan, no se capturan.
+JEMCIS SYSTEM es el nombre de la plataforma. Su primera instalación opera en la carrera
+técnica en Logística del Centro de Bachillerato Tecnológico Industrial y de Servicios No.
+270 (Ciudad Juárez, Chihuahua), y el producto puede instalarse en cualquier plantel de
+media superior que ofrezca la carrera. Integra el portal público con el plan de estudios
+DGETI ya cargado y un panel de trabajo para estudiantes, docentes y dirección: actividades,
+materiales, formatos y escenarios de rastreo sólo se activan, no se capturan.
 
 ## Alcance funcional
 
@@ -29,14 +30,14 @@ El detalle de cada función está en [docs/catalogo-de-funciones.md](docs/catalo
 
 ## Arquitectura
 
-| Capa | Tecnología |
-| --- | --- |
-| Interfaz | Next.js 16 (App Router), React 19, Tailwind CSS 4 |
-| Lenguaje | TypeScript en modo estricto |
-| Datos | PostgreSQL con Drizzle ORM (32 tablas) |
+| Capa          | Tecnología                                                                |
+| ------------- | ------------------------------------------------------------------------- |
+| Interfaz      | Next.js 16 (App Router), React 19, Tailwind CSS 4                         |
+| Lenguaje      | TypeScript en modo estricto                                               |
+| Datos         | PostgreSQL con Drizzle ORM (32 tablas)                                    |
 | Autenticación | Sesión propia con cookies firmadas, Google OAuth y códigos OTP por correo |
-| Documentos | PDF con `pdf-lib`, hojas de cálculo con `exceljs` |
-| Distribución | Aplicación web instalable (manifest, service worker, iconos) |
+| Documentos    | PDF con `pdf-lib`, hojas de cálculo con `exceljs`                         |
+| Distribución  | Aplicación web instalable (manifest, service worker, iconos)              |
 
 El panel se renderiza en el servidor y las mutaciones pasan por Server Actions; las rutas
 `/api/*` atienden descargas, integraciones y trabajos programados. El detalle de módulos,
@@ -71,16 +72,16 @@ en pantalla y la plataforma avisa que está en modo demostración.
 
 ## Scripts
 
-| Comando | Qué hace |
-| --- | --- |
-| `npm run dev` | Servidor de desarrollo |
-| `npm run build` · `npm start` | Compilación y arranque de producción |
-| `npm run lint` | Revisión de ESLint |
-| `npm run typecheck` | Verificación de tipos |
-| `npm run format` · `format:check` | Formato con Prettier |
-| `npm run db:seed` | Esquema y datos iniciales |
-| `npm run formatos:generar` | Regenera las plantillas de Excel de la biblioteca |
-| `npm run iconos:generar` | Regenera los iconos de la aplicación instalable |
+| Comando                           | Qué hace                                          |
+| --------------------------------- | ------------------------------------------------- |
+| `npm run dev`                     | Servidor de desarrollo                            |
+| `npm run build` · `npm start`     | Compilación y arranque de producción              |
+| `npm run lint`                    | Revisión de ESLint                                |
+| `npm run typecheck`               | Verificación de tipos                             |
+| `npm run format` · `format:check` | Formato con Prettier                              |
+| `npm run db:seed`                 | Esquema y datos iniciales                         |
+| `npm run formatos:generar`        | Regenera las plantillas de Excel de la biblioteca |
+| `npm run iconos:generar`          | Regenera los iconos de la aplicación instalable   |
 
 ## Organización del repositorio
 

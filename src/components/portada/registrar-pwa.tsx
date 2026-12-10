@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -16,7 +16,7 @@ type BeforeInstallPromptEvent = Event & {
 export function RegistrarPwa() {
   const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [instalada, setInstalada] = useState(false);
-  const [oculto, setOculto] = useValorAlmacenado("session", "cbtis270_pwa_oculto");
+  const [oculto, setOculto] = useValorAlmacenado("session", "jemcis_pwa_oculto");
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {

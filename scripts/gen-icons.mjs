@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -19,8 +19,8 @@ const SALIDA = "public/icons";
 mkdirSync(SALIDA, { recursive: true });
 
 function iconoSvg(tamano, relleno) {
-  const margen = relleno ? 56 : 0;
-  const escala = relleno ? 0.78 : 1;
+  const margen = relleno ? 76 : 0;
+  const escala = relleno ? 0.7 : 1;
   const radio = relleno ? 0 : 110;
   return `
 <svg xmlns="http://www.w3.org/2000/svg" width="${tamano}" height="${tamano}" viewBox="0 0 512 512">
@@ -32,10 +32,8 @@ function iconoSvg(tamano, relleno) {
   </defs>
   <rect width="512" height="512" rx="${radio}" fill="url(#fondo)"/>
   <g transform="translate(${margen} ${margen}) scale(${escala})">
-    <path d="M256 60 96 116v150c0 96 68 160 160 184 92-24 160-88 160-184V116L256 60Z" fill="none" stroke="#bfe0fd" stroke-width="18" stroke-linejoin="round"/>
-    <path d="M176 300V204l80-48 80 48v96" fill="none" stroke="#dbeefe" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="256" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="800" fill="#ffffff">270</text>
-    <rect x="196" y="330" width="120" height="16" rx="8" fill="#93cdfc"/>
+    <path d="M96 190 256 100l160 90v132l-160 90-160-90V190Z" fill="none" stroke="#eaf4ff" stroke-width="20" stroke-linejoin="round"/>
+    <path d="M96 190l160 90 160-90M256 280v142" fill="none" stroke="#bfe0fd" stroke-width="18" stroke-linejoin="round"/>
   </g>
 </svg>`;
 }

@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -223,7 +223,7 @@ export async function generarJustificantePdf(datos: Justificante): Promise<Uint8
   });
   page.drawText(
     limpiar(
-      "Documento generado desde la plataforma institucional del CBTIS No. 270. Su autenticidad se verifica con el folio.",
+      "Documento generado desde la plataforma institucional JEMCIS SYSTEM del CBTIS No. 270. Su autenticidad se verifica con el folio.",
     ),
     {
       x: MARGEN,

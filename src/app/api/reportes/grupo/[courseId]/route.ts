@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -63,7 +63,7 @@ export async function GET(_request: Request, contexto: { params: Promise<{ cours
   return new Response(bytes.buffer as ArrayBuffer, {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="CBTIS270-reporte-${datos.curso.clave}.pdf"`,
+      "Content-Disposition": `attachment; filename="JEMCIS-reporte-${datos.curso.clave}.pdf"`,
       "Cache-Control": "no-store",
     },
   });

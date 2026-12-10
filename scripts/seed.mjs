@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -62,7 +62,7 @@ async function main() {
       return;
     }
 
-    const clave = hash("cbtis270");
+    const clave = hash("jemcis");
 
     // rol, matrícula, módulo profesional, semestre, turno
     const usuarios = [
@@ -435,7 +435,7 @@ async function main() {
         "Conteo cíclico e inventario físico",
         "Levantamiento de inventario por zonas del almacén escuela.",
         "Híbrida",
-        "https://meet.google.com/cbtis270-almacen",
+        "https://meet.google.com/jemcis-almacen",
         dias(5),
         50,
       ],
@@ -444,7 +444,7 @@ async function main() {
         "Diseño de rutas de distribución",
         "Ejercicio de ruteo con restricciones de tiempo y capacidad.",
         "Virtual",
-        "https://meet.google.com/cbtis270-transporte",
+        "https://meet.google.com/jemcis-transporte",
         dias(2),
         50,
       ],
@@ -471,7 +471,7 @@ async function main() {
         "Evaluación de proveedores",
         "Matriz de ponderación por precio, calidad y tiempo de entrega.",
         "Virtual",
-        "https://meet.google.com/cbtis270-compras",
+        "https://meet.google.com/jemcis-compras",
         dias(4),
         50,
       ],

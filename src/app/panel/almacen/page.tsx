@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -303,7 +303,7 @@ export default async function AlmacenPage() {
                 Transpaletas hidráulicas de 2.5 t, 8 Lectores de código de barras 2D
               </p>
               <p>
-                <strong>Software:</strong> Plataforma Institucional CBTIS 270
+                <strong>Software:</strong> JEMCIS SYSTEM
               </p>
             </div>
           </div>

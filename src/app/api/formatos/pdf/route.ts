@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
   const user = await getCurrentUser();
   const encabezado = request.headers.get("x-session-token") ?? "";
   const acceptCookies = request.headers.get("cookie") ?? "";
-  const tieneSesionEnCookie = acceptCookies.includes("cbtis270_session=");
+  const tieneSesionEnCookie = acceptCookies.includes("jemcis_session=");
   const hayUsuario = Boolean(user && user.id);
 
   if (!hayUsuario && !tieneSesionEnCookie) {

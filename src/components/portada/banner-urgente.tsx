@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -35,10 +35,7 @@ const estilos: Record<string, { fondo: string; icono: NombreIcono; borde: string
 };
 
 export function BannerUrgente({ titulo, mensaje, nivel, enlace, claveVersion }: Props) {
-  const [cerrado, cerrar] = useValorAlmacenado(
-    "session",
-    `cbtis270_banner_cerrado_${claveVersion}`,
-  );
+  const [cerrado, cerrar] = useValorAlmacenado("session", `jemcis_banner_cerrado_${claveVersion}`);
 
   if (cerrado) return null;
 

@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -51,11 +51,11 @@ async function enviarFormSubmit(para: string, codigo: string, origin: string) {
         Referer: `${origin}/`,
       },
       body: JSON.stringify({
-        name: "CBTIS 270 · Logística",
-        _subject: "Código de verificación CBTIS 270",
+        name: "JEMCIS SYSTEM",
+        _subject: "Código de verificación · JEMCIS SYSTEM",
         _template: "box",
         _captcha: "false",
-        mensaje: `Tu código de verificación de la plataforma de Logística es: ${codigo}. Expira en 10 minutos. Si no lo pediste, ignora este correo.`,
+        mensaje: `Tu código de verificación de JEMCIS SYSTEM es: ${codigo}. Expira en 10 minutos. Si no lo pediste, ignora este correo.`,
       }),
     });
     const json = (await res.json().catch(() => ({}))) as {

@@ -62,7 +62,7 @@ padrón de usuarios son exclusivos de administración. Sin sesión, `401`.
 - **CSV** con BOM UTF-8 y separador `;` (lo que Excel en español abre bien),
   saltos CRLF y título/nota dentro del archivo. Las celdas que empiezan con
   `=`, `+`, `-` o `@` se prefijan con `'` para evitar **inyección de fórmulas**.
-- Nombre del archivo: `CBTIS270-<tipo>[-aulaN]-AAAAMMDD-HHmm.xlsx|csv`.
+- Nombre del archivo: `JEMCIS-<tipo>[-aulaN]-AAAAMMDD-HHmm.xlsx|csv`.
 
 ### Dónde están los botones
 

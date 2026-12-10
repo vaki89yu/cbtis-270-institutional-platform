@@ -28,7 +28,7 @@ from reportlab.platypus import (
 )
 
 RAIZ = Path("/home/user/cbtis-270-institutional-platform")
-SALIDA = RAIZ / "entrega-indautor" / "Plataforma-Logistica-CBTIS270-Codigo-Fuente.pdf"
+SALIDA = RAIZ / "entrega-indautor" / "JEMCIS-SYSTEM-Codigo-Fuente.pdf"
 
 FUENTES = "/usr/share/fonts/truetype/dejavu"
 pdfmetrics.registerFont(TTFont("Mono", f"{FUENTES}/DejaVuSansMono.ttf"))
@@ -45,7 +45,8 @@ TINTA = colors.HexColor("#1b2531")
 AUTOR = "Josue Vaca Valencia"
 INSTITUCION = "Centro de Bachillerato Tecnológico Industrial y de Servicios No. 270"
 ANIO = "2026"
-TITULO = "Plataforma de Logística"
+TITULO = "JEMCIS SYSTEM"
+SUBTITULO = "Plataforma de Logística"
 
 SECCIONES = [
     ("Documentación", [
@@ -220,7 +221,7 @@ def main():
         canvas.setFont("SansBold", 30)
         canvas.drawCentredString(ancho / 2, alto - 5.6 * cm, TITULO)
         canvas.setFont("Sans", 13)
-        canvas.drawCentredString(ancho / 2, alto - 6.55 * cm, "Código fuente de la aplicación web")
+        canvas.drawCentredString(ancho / 2, alto - 6.55 * cm, f"{SUBTITULO} · Código fuente de la aplicación web")
         canvas.setFont("Sans", 9.4)
         canvas.drawCentredString(ancho / 2, alto - 7.6 * cm,
                                  "Compilación íntegra del programa para registro de obra")
@@ -277,7 +278,7 @@ def main():
         canvas.line(42, alto - 36, ancho - 42, alto - 36)
         canvas.setFont("Sans", 7.4)
         canvas.setFillColor(GRIS)
-        canvas.drawString(42, alto - 31, f"{TITULO} · CBTIS No. 270")
+        canvas.drawString(42, alto - 31, f"{TITULO} · {SUBTITULO}")
         canvas.drawRightString(ancho - 42, alto - 31, "Código fuente")
         canvas.line(42, 34, ancho - 42, 34)
         canvas.drawString(42, 24, f"© {ANIO} {AUTOR}")

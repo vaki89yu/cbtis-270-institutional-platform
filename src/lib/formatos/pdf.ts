@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -14,7 +14,7 @@ const INSTITUCION = {
   direccion: "Calle Soneto No. 156, Col. Carlos Castillo Peraza",
   cpCiudad: "C.P. 32575 · Ciudad Juárez, Chihuahua, México",
   contacto: "Tel. (656) 887 4342 · contacto@cbtis270.edu.mx",
-  plataforma: "Plataforma Institucional de Logística · CBTIS No. 270",
+  plataforma: "JEMCIS SYSTEM · Plataforma Institucional de Logística",
 };
 
 const AZUL = rgb(0.114, 0.357, 0.835);

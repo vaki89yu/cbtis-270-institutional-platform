@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -159,8 +159,8 @@ export default async function AulaPage({ params }: Props) {
     materialesActivos.filter((m) => m.origen).map((m) => [m.origen as string, m]),
   );
   const galletas = await cookies();
-  const avisoAsistencia = galletas.get("cbtis270_asistencia_aviso")?.value ?? null;
-  const avisoCarga = galletas.get("cbtis270_carga_aviso")?.value ?? null;
+  const avisoAsistencia = galletas.get("jemcis_asistencia_aviso")?.value ?? null;
+  const avisoCarga = galletas.get("jemcis_carga_aviso")?.value ?? null;
 
   return (
     <div className="space-y-6">

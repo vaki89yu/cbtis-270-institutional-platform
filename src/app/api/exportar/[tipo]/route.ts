@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -34,7 +34,7 @@ async function generarXlsx(
 ): Promise<ArrayBuffer> {
   const ExcelJS = (await import("exceljs")).default;
   const libro = new ExcelJS.Workbook();
-  libro.creator = "CBTIS No. 270 · Plataforma de Logística";
+  libro.creator = "JEMCIS SYSTEM";
   libro.created = new Date();
 
   const hoja = libro.addWorksheet(tabla.hoja, {
@@ -43,7 +43,7 @@ async function generarXlsx(
 
   const columnas = Math.max(tabla.encabezados.length, 2);
   hoja.mergeCells(1, 1, 1, columnas);
-  hoja.getCell(1, 1).value = `CBTIS No. 270 · ${tabla.titulo}`;
+  hoja.getCell(1, 1).value = `JEMCIS SYSTEM · ${tabla.titulo}`;
   hoja.getCell(1, 1).font = { bold: true, size: 13, color: { argb: "FF0F172A" } };
   hoja.getCell(1, 1).alignment = { vertical: "middle" };
 

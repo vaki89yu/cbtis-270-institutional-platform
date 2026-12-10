@@ -69,7 +69,7 @@ Botón **«Reporte del grupo»** en el encabezado de `/panel/clases/[id]`, junto
 
 ### Ruta
 `GET /api/reportes/grupo/[courseId]` → `application/pdf`,
-`CBTIS270-reporte-<clave>.pdf`, `Cache-Control: no-store`.
+`JEMCIS-reporte-<clave>.pdf`, `Cache-Control: no-store`.
 
 ### Permisos
 | Rol | Acceso |

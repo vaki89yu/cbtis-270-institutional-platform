@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -113,7 +113,7 @@ export default async function RegistroPage({ searchParams }: Props) {
         <div className="my-7 text-center text-white sm:my-9">
           <span className="auth-kicker">
             <span className="h-1.5 w-1.5 rounded-full bg-sky-200" />
-            Registro Oficial · CBTIS No. 270
+            Registro Oficial · JEMCIS SYSTEM
           </span>
           <h1 className="mt-4 text-3xl font-bold tracking-tight drop-shadow-xl sm:text-4xl">
             Registro de Estudiantes y Docentes de <span className="text-sky-100">Logística</span>
@@ -137,7 +137,7 @@ export default async function RegistroPage({ searchParams }: Props) {
           <Link href="/" className="transition hover:text-sky-200">
             ← Volver al portal institucional
           </Link>
-          <span>CBTIS No. 270 · Protección de datos académicos</span>
+          <span>JEMCIS SYSTEM · Protección de datos académicos</span>
         </footer>
       </div>
     </main>

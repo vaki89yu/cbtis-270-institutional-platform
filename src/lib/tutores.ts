@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -40,7 +40,7 @@ import {
 } from "@/lib/demo-store";
 
 /** Cookie de un solo uso donde viaja el token recién creado (3 minutos). */
-export const COOKIE_ENLACE_TUTOR = "cbtis270_enlace_tutor";
+export const COOKIE_ENLACE_TUTOR = "jemcis_enlace_tutor";
 
 export const DIAS_ENLACE_POR_DEFECTO = 7;
 export const DIAS_ENLACE_MAXIMO = 60;

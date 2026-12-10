@@ -90,7 +90,7 @@ pueden salir del aula.
 | Constancia de estudios | `GET /api/constancias/constancia/[studentId]` |
 | Kardex académico | `GET /api/constancias/kardex/[studentId]` |
 
-Ambas devuelven `application/pdf` con nombre `CBTIS270-<tipo>-<matrícula>.pdf` y
+Ambas devuelven `application/pdf` con nombre `JEMCIS-<tipo>-<matrícula>.pdf` y
 `Cache-Control: no-store`.
 
 ### Permisos

@@ -1,6 +1,6 @@
 # Documentación
 
-Documentación funcional y técnica de la plataforma de Logística del CBTIS No. 270.
+Documentación funcional y técnica de JEMCIS SYSTEM, plataforma de Logística del CBTIS No. 270.
 
 ## Documentos generales
 

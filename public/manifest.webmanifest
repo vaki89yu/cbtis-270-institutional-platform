@@ -1,7 +1,7 @@
 {
-  "name": "CBTIS 270 · Plataforma de Logística",
-  "short_name": "CBTIS 270",
-  "description": "Plataforma institucional de la Carrera Técnica en Logística del CBTIS No. 270, Ciudad Juárez.",
+  "name": "JEMCIS SYSTEM · Plataforma de Logística",
+  "short_name": "JEMCIS SYSTEM",
+  "description": "JEMCIS SYSTEM, plataforma institucional de la Carrera Técnica en Logística. Ciudad Juárez, Chihuahua.",
   "id": "/",
   "start_url": "/login",
   "scope": "/",

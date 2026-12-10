@@ -1,4 +1,4 @@
-# Arquitectura de la plataforma
+# Arquitectura de JEMCIS SYSTEM
 
 Documento técnico de referencia: cómo está organizado el sistema, qué responsabilidades
 tiene cada capa y por qué se tomaron las decisiones de diseño principales.

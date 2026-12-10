@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -12,9 +12,9 @@ import { sessions, users, type User } from "@/db/schema";
 import { asegurarEsquemaCore } from "@/lib/ensure-schema";
 import { demoFindUserById } from "@/lib/demo-store";
 
-export const SESSION_COOKIE = "cbtis270_session";
+export const SESSION_COOKIE = "jemcis_session";
 const SESSION_DAYS = 14;
-const SESSION_HINT_COOKIE = "cbtis270_session_hint";
+const SESSION_HINT_COOKIE = "jemcis_session_hint";
 
 /**
  * Clave con la que se firma la cookie de sesión.
@@ -272,7 +272,7 @@ export async function createSession(
         nombre: baseUser.nombre,
         rol: baseUser.rol,
       };
-      jar.set("cbtis270_saved_account", JSON.stringify(savedItem), {
+      jar.set("jemcis_saved_account", JSON.stringify(savedItem), {
         httpOnly: false,
         sameSite: "none",
         secure: true,
@@ -282,7 +282,7 @@ export async function createSession(
       });
 
       let list: Array<{ email: string; nombre: string; rol?: string }> = [];
-      const previous = jar.get("cbtis270_saved_accounts_list")?.value;
+      const previous = jar.get("jemcis_saved_accounts_list")?.value;
       if (previous) {
         try {
           const decoded = decodeURIComponent(previous);
@@ -295,7 +295,7 @@ export async function createSession(
       }
       list = list.filter((item) => item.email.toLowerCase() !== baseUser!.email.toLowerCase());
       list.unshift(savedItem);
-      jar.set("cbtis270_saved_accounts_list", JSON.stringify(list.slice(0, 5)), {
+      jar.set("jemcis_saved_accounts_list", JSON.stringify(list.slice(0, 5)), {
         httpOnly: false,
         sameSite: "none",
         secure: true,
@@ -312,7 +312,7 @@ export async function createSession(
 }
 
 /** Marca que el servidor cerró la sesión; la lee el cliente para purgar su copia local. */
-export const LOGOUT_COOKIE = "cbtis270_sesion_cerrada";
+export const LOGOUT_COOKIE = "jemcis_sesion_cerrada";
 
 /**
  * Las cookies de sesión se emiten con SameSite=None, Secure y Partitioned.
@@ -368,8 +368,8 @@ export async function destroySession() {
     `${SESSION_HINT_COOKIE}_client`,
     "otp_verified_email",
     "google_verified_email",
-    "cbtis270_saved_account",
-    "cbtis270_saved_accounts_list",
+    "jemcis_saved_account",
+    "jemcis_saved_accounts_list",
   ];
 
   for (const nombre of httpOnlyCookies) borrarCookieSesion(jar, nombre, true);
@@ -452,13 +452,13 @@ export const getCurrentUser = cache(
       }
       // También intentar leer token de cookie header manualmente si jar no lo tiene (fallback)
       if (!token && cookieHeader) {
-        const m = cookieHeader.match(/cbtis270_session(?:_client)?=([^;]+)/);
+        const m = cookieHeader.match(/jemcis_session(?:_client)?=([^;]+)/);
         if (m) {
           token = m[1];
         }
       }
       if (!hint && cookieHeader) {
-        const m2 = cookieHeader.match(/cbtis270_session_hint(?:_client)?=([^;]+)/);
+        const m2 = cookieHeader.match(/jemcis_session_hint(?:_client)?=([^;]+)/);
         if (m2) {
           hint = m2[1];
         }

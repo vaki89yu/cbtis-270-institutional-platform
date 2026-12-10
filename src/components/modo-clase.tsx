@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
 import { useEffect } from "react";
 import { useValorAlmacenado } from "@/lib/hooks/use-valor-almacenado";
 
-const CLAVE = "cbtis270_modo_clase";
+const CLAVE = "jemcis_modo_clase";
 
 /**
  * Modo clase: quita fondos, sube el contraste y agranda la letra para cuando

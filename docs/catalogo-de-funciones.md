@@ -1,6 +1,6 @@
 # Catálogo de funciones
 
-Inventario de la plataforma de Logística del CBTIS No. 270, ordenado por área de trabajo.
+Inventario de JEMCIS SYSTEM, plataforma de Logística del CBTIS No. 270, ordenado por área de trabajo.
 Cada ficha indica qué resuelve la función y en qué pantalla del panel se encuentra.
 
 ## 1. Portal público

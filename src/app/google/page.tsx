@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -31,8 +31,8 @@ function leerJson<T>(value?: string): T | null {
 export default async function GooglePage() {
   const oauthOficial = await getGoogleCredentials();
   const jar = await cookies();
-  const lista = leerJson<Cuenta[]>(jar.get("cbtis270_saved_accounts_list")?.value) ?? [];
-  const cuenta = leerJson<Cuenta>(jar.get("cbtis270_saved_account")?.value);
+  const lista = leerJson<Cuenta[]>(jar.get("jemcis_saved_accounts_list")?.value) ?? [];
+  const cuenta = leerJson<Cuenta>(jar.get("jemcis_saved_account")?.value);
 
   return (
     <main className="auth-wallpaper flex min-h-screen items-center justify-center px-4 py-8 sm:py-12">
@@ -63,7 +63,7 @@ export default async function GooglePage() {
                 <span className="text-red-500">e</span>
               </div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-blue-700">
-                CBTIS No. 270 · Control de Acceso
+                JEMCIS SYSTEM · Control de acceso
               </p>
               <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 Acceso a la Plataforma

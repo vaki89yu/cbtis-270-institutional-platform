@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -27,7 +27,7 @@ export const dynamic = "force-dynamic";
 export default async function RastreoPage() {
   const user = await requireUser();
   const galletas = await cookies();
-  const aviso = galletas.get("cbtis270_embarque_aviso")?.value ?? null;
+  const aviso = galletas.get("jemcis_embarque_aviso")?.value ?? null;
 
   const esDocente = user.rol !== "estudiante";
 

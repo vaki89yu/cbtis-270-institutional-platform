@@ -1,6 +1,6 @@
 # Aviso de derechos de autor y condiciones de uso
 
-**Plataforma de Logística del CBTIS No. 270**
+**JEMCIS SYSTEM — Plataforma de Logística**
 Ciudad Juárez, Chihuahua, México
 
 © 2026, Josue Vaca Valencia. Todos los derechos reservados.

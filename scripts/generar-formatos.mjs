@@ -1,5 +1,5 @@
 /**
- * Plataforma de Logística · CBTIS No. 270
+ * JEMCIS SYSTEM · Plataforma de Logística
  * © 2026 Josue Vaca Valencia · Todos los derechos reservados
  */
 
@@ -23,8 +23,8 @@ const INST = {
   correo: "contacto@cbtis270.edu.mx",
   web: "www.cbtis270.edu.mx",
   dependencia: "SEP · DGETI · DGPT",
-  plataforma: "Plataforma Institucional de Logística · CBTIS 270",
-  url: "https://cbtis270.edu.mx",
+  plataforma: "JEMCIS SYSTEM · Plataforma de Logística",
+  url: "https://jemcis.edu.mx",
 };
 
 const AZUL = "FF1D5BD5";
@@ -87,7 +87,7 @@ function pieFirmas(ws, filaInicio, anchoTotal, etiquetas) {
   ws.mergeCells(fila, 1, fila, anchoTotal);
   const nota = ws.getCell(fila, 1);
   nota.value =
-    "Este documento es un formato académico institucional generado por la Plataforma de Logística del CBTIS No. 270. " +
+    "Este documento es un formato académico institucional generado por la JEMCIS SYSTEM. " +
     "Su uso es exclusivamente didáctico dentro del módulo correspondiente.";
   nota.font = { size: 8, italic: true, color: { argb: "FF64748B" } };
   nota.alignment = { horizontal: "center", wrapText: true };
@@ -267,7 +267,7 @@ async function kardex() {
     "CONTROL ESCOLAR CBTIS 270",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-01_Kardex-de-Control-de-Existencias_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-01_Kardex-de-Control-de-Existencias_JEMCIS.xlsx`);
 }
 
 /* ============================================================
@@ -412,7 +412,7 @@ async function ordenCompra() {
     "PROVEEDOR",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-02_Orden-de-Compra_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-02_Orden-de-Compra_JEMCIS.xlsx`);
 }
 
 /* ============================================================
@@ -657,7 +657,7 @@ async function cartaPorte() {
     "ALUMNO QUE ELABORA",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-03_Carta-Porte-Guia-de-Llenado_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-03_Carta-Porte-Guia-de-Llenado_JEMCIS.xlsx`);
 }
 
 /* ============================================================
@@ -812,7 +812,7 @@ async function costeoFletes() {
     "DGETI",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-04_Costeo-de-Fletes-y-Rutas_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-04_Costeo-de-Fletes-y-Rutas_JEMCIS.xlsx`);
 }
 
 /* ============================================================
@@ -985,7 +985,7 @@ async function pedimento() {
     "DOCENTE RESPONSABLE",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-05_Pedimento-Aduanal-A1_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-05_Pedimento-Aduanal-A1_JEMCIS.xlsx`);
 }
 
 /* ============================================================
@@ -1114,7 +1114,7 @@ async function checklistMontacargas() {
     "COORDINACIÓN DE LOGÍSTICA",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-06_Checklist-Montacargas-y-Seguridad_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-06_Checklist-Montacargas-y-Seguridad_JEMCIS.xlsx`);
 }
 
 /* ============================================================ */

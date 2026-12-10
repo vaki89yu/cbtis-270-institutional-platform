@@ -19,7 +19,7 @@ estudiantes del plantel.
    SHA-256** en la tabla `tutor_links`, junto con la pista de los últimos 6 caracteres, la
    caducidad, quién lo creó y el contador de accesos.
 3. El token en claro se muestra **una sola vez** en el expediente. Viaja en una cookie
-   httpOnly de 3 minutos (`cbtis270_enlace_tutor`) para pintarse en la pantalla; después ya
+   httpOnly de 3 minutos (`jemcis_enlace_tutor`) para pintarse en la pantalla; después ya
    no se puede recuperar. Si se pierde, se revoca y se emite otro.
 4. El tutor abre `/consulta/[token]`. El servidor busca por hash, valida que no esté revocado,
    que no haya caducado y que la cuenta del alumno siga activa, y registra el acceso.
