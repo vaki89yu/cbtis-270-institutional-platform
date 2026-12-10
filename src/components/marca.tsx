@@ -7,9 +7,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 /**
- * Marca de la plataforma: el monograma JS sobre el globo, recortado como
- * insignia cuadrada. Es el símbolo que usan la cabecera y la aplicación
- * instalable.
+ * Insignia cuadrada de la marca: el monograma JS sobre el globo. Se usa en
+ * tamaños pequeños, como el icono instalable o los avatares del panel.
  */
 export function Escudo({ size = 44 }: { size?: number }) {
   return (
@@ -28,6 +27,11 @@ export function Escudo({ size = 44 }: { size?: number }) {
   );
 }
 
+/**
+ * Marca completa de la plataforma: la lámina con el globo, el monograma y el
+ * nombre, recortada en una loseta redondeada. Es la firma que abre la cabecera,
+ * el acceso y el panel.
+ */
 export function MarcaInstitucional({
   variante = "oscuro",
   href = "/",
@@ -37,20 +41,22 @@ export function MarcaInstitucional({
 }) {
   const claro = variante === "claro";
   return (
-    <Link href={href} className="flex items-center gap-3">
-      <Escudo size={42} />
-      <span className="leading-tight">
-        <span
-          className={`block text-[15px] font-black tracking-tight ${claro ? "text-white" : "text-inst-900"}`}
-        >
-          JEMCIS SYSTEM
-        </span>
-        <span
-          className={`block text-[11px] font-semibold ${claro ? "text-sky-200" : "text-inst-700"}`}
-        >
-          Plataforma de Logística
-        </span>
-      </span>
+    <Link
+      href={href}
+      aria-label="JEMCIS SYSTEM · Plataforma de Logística"
+      className="inline-flex shrink-0 items-center"
+    >
+      <Image
+        src="/marca/portada-jemcis.webp"
+        alt="JEMCIS SYSTEM · Plataforma de Logística"
+        width={1536}
+        height={1024}
+        sizes="240px"
+        priority
+        className={`h-12 w-auto rounded-xl shadow-lg sm:h-14 ${
+          claro ? "ring-1 ring-white/25" : "ring-1 ring-inst-900/15"
+        }`}
+      />
     </Link>
   );
 }
