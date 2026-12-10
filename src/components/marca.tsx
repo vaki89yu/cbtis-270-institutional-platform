@@ -28,9 +28,9 @@ export function Escudo({ size = 44 }: { size?: number }) {
 }
 
 /**
- * Marca completa de la plataforma: la lámina con el globo, el monograma y el
- * nombre, recortada en una loseta redondeada. Es la firma que abre la cabecera,
- * el acceso y el panel.
+ * Marca completa de la plataforma: el monograma sobre el globo y el nombre en
+ * una sola pieza horizontal, con el fondo recortado. Al no llevar loseta, se
+ * asienta directo sobre la cabecera sin marco ni borde visible.
  */
 export function MarcaInstitucional({
   variante = "oscuro",
@@ -47,14 +47,16 @@ export function MarcaInstitucional({
       className="inline-flex shrink-0 items-center"
     >
       <Image
-        src="/marca/portada-jemcis.webp"
+        src="/marca/logotipo.webp"
         alt="JEMCIS SYSTEM · Plataforma de Logística"
-        width={1536}
-        height={1024}
-        sizes="240px"
+        width={1883}
+        height={340}
+        sizes="320px"
         priority
-        className={`h-12 w-auto rounded-xl shadow-lg sm:h-14 ${
-          claro ? "ring-1 ring-white/25" : "ring-1 ring-inst-900/15"
+        className={`h-9 w-auto sm:h-11 ${
+          claro
+            ? "drop-shadow-[0_3px_12px_rgba(3,12,26,0.75)]"
+            : "drop-shadow-[0_2px_8px_rgba(3,12,26,0.45)]"
         }`}
       />
     </Link>
