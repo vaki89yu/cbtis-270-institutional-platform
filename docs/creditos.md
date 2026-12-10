@@ -21,6 +21,14 @@ Obra desarrollada para el CBTIS No. 270, Ciudad Juárez, Chihuahua, México.
 
 Contacto: josue.vaca.valencia2427@cbtis270.edu.mx
 
+## Marca
+
+La marca **JEMCIS SYSTEM** se compone de un isotipo —una caja unitaria en
+perspectiva isométrica— y del logotipo horizontal. Los archivos vectoriales y en
+mapa de bits están en `public/marca/`; los iconos de la aplicación instalable, en
+`public/icons/`. Ambos se regeneran con `npm run marca:generar` y
+`npm run iconos:generar`.
+
 ## Contenido académico
 
 Los módulos, submódulos y horas se tomaron del plan de estudios DGETI de la carrera técnica

@@ -13,7 +13,8 @@
     "format:check": "prettier --check .",
     "db:seed": "node scripts/seed.mjs",
     "formatos:generar": "node scripts/generar-formatos.mjs",
-    "iconos:generar": "node scripts/gen-icons.mjs"
+    "iconos:generar": "node scripts/gen-icons.mjs",
+    "marca:generar": "node scripts/gen-marca.mjs"
   },
   "dependencies": {
     "@types/nodemailer": "^8.0.1",

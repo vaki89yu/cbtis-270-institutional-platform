@@ -1,5 +1,7 @@
 # JEMCIS SYSTEM · Plataforma de Logística
 
+<img src="public/marca/logotipo.png" alt="JEMCIS SYSTEM" width="440">
+
 JEMCIS SYSTEM es el nombre de la plataforma. Su primera instalación opera en la carrera
 técnica en Logística del Centro de Bachillerato Tecnológico Industrial y de Servicios No.
 270 (Ciudad Juárez, Chihuahua), y el producto puede instalarse en cualquier plantel de
