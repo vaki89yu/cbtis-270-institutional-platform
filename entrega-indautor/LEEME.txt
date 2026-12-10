@@ -1,0 +1,36 @@
+PLATAFORMA DE LOGÍSTICA · CBTIS No. 270
+Código fuente de la obra
+
+Autor:  Josue Vaca Valencia
+Año:    2026
+Obra:   Plataforma educativa de la carrera técnica en Logística del
+        Centro de Bachillerato Tecnológico Industrial y de Servicios No. 270,
+        Ciudad Juárez, Chihuahua, México.
+
+CONTENIDO
+  src/            Aplicación: rutas, pantallas, componentes, datos y dominio.
+  public/         Recursos estáticos, formatos descargables, iconos y portal.
+  scripts/        Utilidades: datos iniciales, generación de formatos e iconos.
+  docs/           Documentación funcional y técnica.
+  package.json    Dependencias, versión de Node y comandos del proyecto.
+  LICENSE.md      Aviso de derechos y condiciones de uso.
+  README.md       Presentación, arquitectura y puesta en marcha.
+
+REQUISITOS
+  Node.js 20 o superior.
+  PostgreSQL 14 o superior (opcional: sin base de datos la plataforma funciona
+  con un respaldo en memoria para revisión).
+
+PUESTA EN MARCHA
+  npm install
+  cp .env.example .env.local     # completar AUTH_SECRET y, si aplica, DATABASE_URL
+  npm run dev                    # http://localhost:3000
+
+VERIFICACIÓN
+  npm run lint
+  npm run typecheck
+  npm run build
+
+AVISO
+  © 2026 Josue Vaca Valencia. Todos los derechos reservados.
+  Obra protegida por la Ley Federal del Derecho de Autor.
