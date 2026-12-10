@@ -23,8 +23,18 @@ const INST = {
 };
 
 const MESES = [
-  "enero", "febrero", "marzo", "abril", "mayo", "junio",
-  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
 ];
 
 const SIGLA: Record<string, string> = {
@@ -120,13 +130,24 @@ export default async function ListaAsistenciaImprimible({ searchParams }: Props)
         </header>
 
         <div className="mt-3 grid grid-cols-2 gap-x-8 gap-y-1 text-[11px] sm:grid-cols-4">
-          <p><span className="font-bold">Aula:</span> {fila.curso.aula ?? fila.curso.clave}</p>
-          <p><span className="font-bold">Semestre y grupo:</span> {fila.curso.semestre}° {fila.curso.grupo}</p>
-          <p><span className="font-bold">Turno:</span> {fila.curso.turno}</p>
-          <p><span className="font-bold">Docente:</span> {fila.docente}</p>
+          <p>
+            <span className="font-bold">Aula:</span> {fila.curso.aula ?? fila.curso.clave}
+          </p>
+          <p>
+            <span className="font-bold">Semestre y grupo:</span> {fila.curso.semestre}°{" "}
+            {fila.curso.grupo}
+          </p>
+          <p>
+            <span className="font-bold">Turno:</span> {fila.curso.turno}
+          </p>
+          <p>
+            <span className="font-bold">Docente:</span> {fila.docente}
+          </p>
           <p className="col-span-2 sm:col-span-4">
             <span className="font-bold">Módulo:</span>{" "}
-            {fila.curso.modulo ? `${fila.curso.modulo} · ${NOMBRE_MODULO[fila.curso.modulo]}` : fila.curso.nombre}
+            {fila.curso.modulo
+              ? `${fila.curso.modulo} · ${NOMBRE_MODULO[fila.curso.modulo]}`
+              : fila.curso.nombre}
           </p>
         </div>
 
@@ -134,9 +155,14 @@ export default async function ListaAsistenciaImprimible({ searchParams }: Props)
           <thead>
             <tr>
               <th className="border border-slate-400 bg-slate-100 px-1 py-1 text-left">#</th>
-              <th className="border border-slate-400 bg-slate-100 px-1 py-1 text-left">Nombre del alumno</th>
+              <th className="border border-slate-400 bg-slate-100 px-1 py-1 text-left">
+                Nombre del alumno
+              </th>
               {dias.map((d) => (
-                <th key={d} className="border border-slate-400 bg-slate-100 px-0.5 py-1 text-center">
+                <th
+                  key={d}
+                  className="border border-slate-400 bg-slate-100 px-0.5 py-1 text-center"
+                >
                   {d}
                 </th>
               ))}
@@ -148,11 +174,14 @@ export default async function ListaAsistenciaImprimible({ searchParams }: Props)
               const marcas = dias.map((d) => mapa.get(`${al.id}|${d}`) ?? "");
               const conRegistro = marcas.filter((m) => m !== "");
               const buenas = conRegistro.filter((m) => m === "A" || m === "J").length;
-              const pct = conRegistro.length > 0 ? Math.round((buenas / conRegistro.length) * 100) : null;
+              const pct =
+                conRegistro.length > 0 ? Math.round((buenas / conRegistro.length) * 100) : null;
               return (
                 <tr key={al.id}>
                   <td className="border border-slate-400 px-1 py-0.5">{i + 1}</td>
-                  <td className="border border-slate-400 px-1 py-0.5 whitespace-nowrap">{al.nombre}</td>
+                  <td className="border border-slate-400 px-1 py-0.5 whitespace-nowrap">
+                    {al.nombre}
+                  </td>
                   {marcas.map((m, j) => (
                     <td
                       key={j}
@@ -171,7 +200,10 @@ export default async function ListaAsistenciaImprimible({ searchParams }: Props)
             })}
             {alumnos.length === 0 ? (
               <tr>
-                <td colSpan={dias.length + 3} className="border border-slate-400 px-2 py-6 text-center text-slate-500">
+                <td
+                  colSpan={dias.length + 3}
+                  className="border border-slate-400 px-2 py-6 text-center text-slate-500"
+                >
                   Sin alumnos registrados en esta aula.
                 </td>
               </tr>

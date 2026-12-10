@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Icono, type NombreIcono } from "@/components/iconos";
+import { useValorAlmacenado } from "@/lib/hooks/use-valor-almacenado";
 
 type Props = {
   titulo: string;
@@ -30,18 +30,12 @@ const estilos: Record<string, { fondo: string; icono: NombreIcono; borde: string
 };
 
 export function BannerUrgente({ titulo, mensaje, nivel, enlace, claveVersion }: Props) {
-  const [visible, setVisible] = useState(false);
-  const storageKey = `cbtis270_banner_cerrado_${claveVersion}`;
+  const [cerrado, cerrar] = useValorAlmacenado(
+    "session",
+    `cbtis270_banner_cerrado_${claveVersion}`,
+  );
 
-  useEffect(() => {
-    try {
-      setVisible(sessionStorage.getItem(storageKey) !== "1");
-    } catch {
-      setVisible(true);
-    }
-  }, [storageKey]);
-
-  if (!visible) return null;
+  if (cerrado) return null;
 
   const estilo = estilos[nivel] ?? estilos.info;
 
@@ -68,15 +62,16 @@ export function BannerUrgente({ titulo, mensaje, nivel, enlace, claveVersion }: 
         <button
           type="button"
           aria-label="Cerrar aviso"
-          onClick={() => {
-            try {
-              sessionStorage.setItem(storageKey, "1");
-            } catch {}
-            setVisible(false);
-          }}
+          onClick={() => cerrar(true)}
           className="shrink-0 rounded-lg p-1.5 text-white/80 transition hover:bg-white/15 hover:text-white"
         >
-          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2}>
+          <svg
+            className="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.2}
+          >
             <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>

@@ -36,7 +36,6 @@ export async function enviarCorreo({
   const from = process.env.SMTP_FROM ?? "Logística CBTIS 270 <no-reply@cetis270.edu.mx>";
 
   if (!host || !user || !pass) {
-    console.log(`[MODO PRUEBAS EMAIL] Para: ${para} | Asunto: ${asunto} | ${texto}`);
     return { sent: false, reason: "SMTP no configurado" };
   }
 

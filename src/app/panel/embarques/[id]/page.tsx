@@ -11,10 +11,7 @@ import {
   reiniciarRecorridoAction,
 } from "@/lib/actions/rastreo";
 import { alumnosDeDocente, alumnosDelAula } from "@/lib/academico/aula";
-import {
-  COLOR_ESTADO_EMBARQUE,
-  ETIQUETA_ESTADO_EMBARQUE,
-} from "@/lib/academico/embarques";
+import { COLOR_ESTADO_EMBARQUE, ETIQUETA_ESTADO_EMBARQUE } from "@/lib/academico/embarques";
 import {
   avanzarSimulacion,
   embarquePorId,
@@ -72,10 +69,12 @@ export default async function RastreoDetallePage({ params }: Props) {
         </Link>
         <div className="tarjeta p-10 text-center">
           <Icono nombre="candado" tamano={36} className="mx-auto text-slate-400" />
-          <h1 className="mt-3 text-lg font-black text-slate-900">Este embarque no es de tu grupo</h1>
+          <h1 className="mt-3 text-lg font-black text-slate-900">
+            Este embarque no es de tu grupo
+          </h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
-            El embarque {embarque.folio} está vinculado a otra aula. Sólo lo ven los alumnos inscritos
-            en ella y el operador asignado.
+            El embarque {embarque.folio} está vinculado a otra aula. Sólo lo ven los alumnos
+            inscritos en ella y el operador asignado.
           </p>
         </div>
       </div>
@@ -218,14 +217,21 @@ export default async function RastreoDetallePage({ params }: Props) {
                       <option value="checkpoint">Checkpoint alcanzado</option>
                     </select>
                   </label>
-                  <input name="titulo" className="campo text-sm" placeholder="Ponchadura en el km 240" />
+                  <input
+                    name="titulo"
+                    className="campo text-sm"
+                    placeholder="Ponchadura en el km 240"
+                  />
                   <textarea
                     name="detalle"
                     rows={2}
                     className="campo text-sm"
                     placeholder="Detalle de lo que pasó y qué se decidió"
                   />
-                  <BotonEnviar className="btn-secundario w-full px-3 py-2 text-xs" pendienteTexto="Guardando…">
+                  <BotonEnviar
+                    className="btn-secundario w-full px-3 py-2 text-xs"
+                    pendienteTexto="Guardando…"
+                  >
                     Registrar en la bitácora
                   </BotonEnviar>
                 </form>
@@ -237,8 +243,8 @@ export default async function RastreoDetallePage({ params }: Props) {
 
       {esOperador ? (
         <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">
-          Eres el operador asignado de {embarque.folio}. Toca «Compartir mi ubicación» y el grupo verá
-          tu recorrido en el mapa mientras te mueves.
+          Eres el operador asignado de {embarque.folio}. Toca «Compartir mi ubicación» y el grupo
+          verá tu recorrido en el mapa mientras te mueves.
         </p>
       ) : null}
 
@@ -342,10 +348,7 @@ export default async function RastreoDetallePage({ params }: Props) {
                       COLOR_EVENTO[evento.tipo] ?? "bg-slate-100 text-slate-600"
                     }`}
                   >
-                    <Icono
-                      nombre={ICONO_EVENTO[evento.tipo] ?? "punto"}
-                      tamano={12}
-                    />
+                    <Icono nombre={ICONO_EVENTO[evento.tipo] ?? "punto"} tamano={12} />
                     {evento.tipo}
                   </span>
                   <span className="text-[11px] font-semibold text-slate-400">

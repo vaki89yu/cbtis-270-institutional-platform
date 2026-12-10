@@ -5,11 +5,7 @@ import { db } from "@/db";
 import { assignments, courses, submissions, users } from "@/db/schema";
 import { BotonExportar } from "@/components/boton-exportar";
 import { Icono } from "@/components/iconos";
-import {
-  alumnosDelAula,
-  aulasDelAlumno,
-  concentradoCalificaciones,
-} from "@/lib/academico/aula";
+import { alumnosDelAula, aulasDelAlumno, concentradoCalificaciones } from "@/lib/academico/aula";
 import { NOMBRE_MODULO } from "@/lib/formatos/catalogo";
 import { requireUser } from "@/lib/guards";
 
@@ -83,7 +79,8 @@ export default async function CalificacionesPage({ searchParams }: Props) {
         const todas = porParcial
           .map((p) => p.promedio)
           .filter((c): c is number => typeof c === "number");
-        const final = todas.length > 0 ? Math.round(todas.reduce((a, b) => a + b, 0) / todas.length) : null;
+        const final =
+          todas.length > 0 ? Math.round(todas.reduce((a, b) => a + b, 0) / todas.length) : null;
 
         return { curso, docente, filas, porParcial, final };
       }),
@@ -142,7 +139,9 @@ export default async function CalificacionesPage({ searchParams }: Props) {
                   <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
                     Parcial {p.parcial}
                   </p>
-                  <p className={`mt-1 inline-block rounded-lg px-2.5 py-0.5 text-xl font-black ${colorNota(aBoleta(p.promedio))}`}>
+                  <p
+                    className={`mt-1 inline-block rounded-lg px-2.5 py-0.5 text-xl font-black ${colorNota(aBoleta(p.promedio))}`}
+                  >
                     {aBoleta(p.promedio) ?? "—"}
                   </p>
                   <p className="mt-1 text-[11px] text-slate-500">
@@ -155,7 +154,10 @@ export default async function CalificacionesPage({ searchParams }: Props) {
 
             <div className="mt-4 divide-y divide-slate-100 px-6 pb-6">
               {filas.map(({ tarea, entrega }) => (
-                <div key={tarea.id} className="flex flex-wrap items-center justify-between gap-3 py-2.5">
+                <div
+                  key={tarea.id}
+                  className="flex flex-wrap items-center justify-between gap-3 py-2.5"
+                >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-slate-800">{tarea.titulo}</p>
                     <p className="text-[11px] text-slate-500">
@@ -219,7 +221,11 @@ export default async function CalificacionesPage({ searchParams }: Props) {
         actividades: [] as never[],
         notas: new Map<string, number>(),
       })
-    : { alumnos: [] as Awaited<ReturnType<typeof alumnosDelAula>>, actividades: [], notas: new Map<string, number>() };
+    : {
+        alumnos: [] as Awaited<ReturnType<typeof alumnosDelAula>>,
+        actividades: [],
+        notas: new Map<string, number>(),
+      };
 
   const actividades = datos.actividades as { id: number; titulo: string; parcial: number | null }[];
 
@@ -247,7 +253,10 @@ export default async function CalificacionesPage({ searchParams }: Props) {
         {aulaActual ? (
           <div className="flex flex-wrap items-center gap-2">
             <BotonExportar tipo="calificaciones" params={{ aula: aulaActual.id }} />
-            <Link href={`/panel/calificaciones/imprimir?aula=${aulaActual.id}`} className="btn-secundario px-4 py-2 text-sm">
+            <Link
+              href={`/panel/calificaciones/imprimir?aula=${aulaActual.id}`}
+              className="btn-secundario px-4 py-2 text-sm"
+            >
               Versión para imprimir
             </Link>
           </div>
@@ -323,7 +332,10 @@ export default async function CalificacionesPage({ searchParams }: Props) {
                           </th>
                         ))}
                         {PARCIALES.map((p) => (
-                          <th key={`p${p}`} className="px-2 py-2 text-center text-[10px] font-black uppercase text-inst-700">
+                          <th
+                            key={`p${p}`}
+                            className="px-2 py-2 text-center text-[10px] font-black uppercase text-inst-700"
+                          >
                             P{p}
                           </th>
                         ))}
@@ -366,14 +378,18 @@ export default async function CalificacionesPage({ searchParams }: Props) {
                               const prom = promedioAlumno(al.id, p);
                               return (
                                 <td key={`p${p}`} className="px-2 py-2 text-center">
-                                  <span className={`inline-block rounded-md px-1.5 py-0.5 text-xs font-black ${colorNota(aBoleta(prom))}`}>
+                                  <span
+                                    className={`inline-block rounded-md px-1.5 py-0.5 text-xs font-black ${colorNota(aBoleta(prom))}`}
+                                  >
                                     {aBoleta(prom) ?? "—"}
                                   </span>
                                 </td>
                               );
                             })}
                             <td className="px-2 py-2 text-center">
-                              <span className={`inline-block rounded-md px-2 py-0.5 text-sm font-black ${colorNota(aBoleta(final))}`}>
+                              <span
+                                className={`inline-block rounded-md px-2 py-0.5 text-sm font-black ${colorNota(aBoleta(final))}`}
+                              >
                                 {aBoleta(final) ?? "—"}
                               </span>
                             </td>

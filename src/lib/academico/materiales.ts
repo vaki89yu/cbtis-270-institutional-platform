@@ -49,7 +49,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Introducción a la logística",
     tipo: "apunte",
     titulo: "Qué es la cadena de suministro y por qué Juárez vive de ella",
-    descripcion: "Conceptos base: logística, cadena de suministro, eslabones, valor agregado y costo logístico, con ejemplos de la industria maquiladora local.",
+    descripcion:
+      "Conceptos base: logística, cadena de suministro, eslabones, valor agregado y costo logístico, con ejemplos de la industria maquiladora local.",
     duracion: "15 min de lectura",
     contenido: [
       {
@@ -70,32 +71,16 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
       {
         titulo: "Los cinco flujos que corren al mismo tiempo",
         tabla: {
-          encabezados: [
-            "Flujo",
-            "Qué se mueve",
-            "Ejemplo en Juárez",
-          ],
+          encabezados: ["Flujo", "Qué se mueve", "Ejemplo en Juárez"],
           filas: [
-            [
-              "Materiales",
-              "Producto físico",
-              "Arneses que salen de una planta rumbo a El Paso",
-            ],
+            ["Materiales", "Producto físico", "Arneses que salen de una planta rumbo a El Paso"],
             [
               "Información",
               "Órdenes, pedimentos, avisos",
               "El aviso de embarque que el cliente recibe antes de que salga el camión",
             ],
-            [
-              "Dinero",
-              "Pagos y cobros",
-              "La factura a 30 días del proveedor de empaque",
-            ],
-            [
-              "Documentos",
-              "Factura, carta porte, pedimento",
-              "El expediente que revisa la aduana",
-            ],
+            ["Dinero", "Pagos y cobros", "La factura a 30 días del proveedor de empaque"],
+            ["Documentos", "Factura, carta porte, pedimento", "El expediente que revisa la aduana"],
             [
               "Retorno",
               "Devoluciones y reciclaje",
@@ -131,7 +116,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Flujo de materiales e información",
     tipo: "guia",
     titulo: "Guía de llenado: requisición y orden de compra (FOR-LOG-02)",
-    descripcion: "Campo por campo del formato: datos del proveedor, partidas, precio unitario, subtotal, IVA, condiciones de pago y firmas de autorización.",
+    descripcion:
+      "Campo por campo del formato: datos del proveedor, partidas, precio unitario, subtotal, IVA, condiciones de pago y firmas de autorización.",
     duracion: "10 min",
     descargaUrl: "/formatos/FOR-LOG-02_Orden-de-Compra_CBTIS270.xlsx",
     contenido: [
@@ -144,42 +130,22 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
       {
         titulo: "Encabezado",
         tabla: {
-          encabezados: [
-            "Campo",
-            "Qué se escribe",
-            "Error común",
-          ],
+          encabezados: ["Campo", "Qué se escribe", "Error común"],
           filas: [
-            [
-              "Folio",
-              "Consecutivo sin saltos: OC-2026-0001",
-              "Repetir folio de otra orden",
-            ],
+            ["Folio", "Consecutivo sin saltos: OC-2026-0001", "Repetir folio de otra orden"],
             [
               "Fecha de emisión",
               "El día que se autoriza, no el día que se pidió",
               "Poner la fecha de entrega",
             ],
-            [
-              "Proveedor",
-              "Razón social completa y RFC",
-              "Escribir el nombre comercial",
-            ],
-            [
-              "Domicilio y contacto",
-              "Dirección fiscal, teléfono y correo",
-              "Dejarlo en blanco",
-            ],
+            ["Proveedor", "Razón social completa y RFC", "Escribir el nombre comercial"],
+            ["Domicilio y contacto", "Dirección fiscal, teléfono y correo", "Dejarlo en blanco"],
             [
               "Condiciones de pago",
               "Contado, 15, 30 o 60 días",
               "No especificar y pagar cuando se pueda",
             ],
-            [
-              "Fecha de entrega requerida",
-              "Día exacto comprometido",
-              "Poner 'lo antes posible'",
-            ],
+            ["Fecha de entrega requerida", "Día exacto comprometido", "Poner 'lo antes posible'"],
           ],
         },
       },
@@ -216,7 +182,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Compras y proveedores",
     tipo: "apunte",
     titulo: "Cómo evaluar y comparar proveedores",
-    descripcion: "Criterios de selección, matriz de ponderación con ejemplo resuelto y las preguntas que sí hay que hacerle a un proveedor.",
+    descripcion:
+      "Criterios de selección, matriz de ponderación con ejemplo resuelto y las preguntas que sí hay que hacerle a un proveedor.",
     duracion: "12 min de lectura",
     contenido: [
       {
@@ -239,49 +206,13 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
           "Se le da un peso a cada criterio (que sume 100%), se califica del 1 al 10 a cada proveedor y se multiplica. Gana el puntaje más alto, no la corazonada.",
         ],
         tabla: {
-          encabezados: [
-            "Criterio",
-            "Peso",
-            "Proveedor A",
-            "Proveedor B",
-            "Proveedor C",
-          ],
+          encabezados: ["Criterio", "Peso", "Proveedor A", "Proveedor B", "Proveedor C"],
           filas: [
-            [
-              "Precio",
-              "35%",
-              "9 → 3.15",
-              "7 → 2.45",
-              "8 → 2.80",
-            ],
-            [
-              "Tiempo de entrega",
-              "25%",
-              "6 → 1.50",
-              "9 → 2.25",
-              "8 → 2.00",
-            ],
-            [
-              "Calidad",
-              "25%",
-              "7 → 1.75",
-              "9 → 2.25",
-              "8 → 2.00",
-            ],
-            [
-              "Garantía y soporte",
-              "15%",
-              "6 → 0.90",
-              "8 → 1.20",
-              "7 → 1.05",
-            ],
-            [
-              "TOTAL",
-              "100%",
-              "7.30",
-              "8.15",
-              "7.85",
-            ],
+            ["Precio", "35%", "9 → 3.15", "7 → 2.45", "8 → 2.80"],
+            ["Tiempo de entrega", "25%", "6 → 1.50", "9 → 2.25", "8 → 2.00"],
+            ["Calidad", "25%", "7 → 1.75", "9 → 2.25", "8 → 2.00"],
+            ["Garantía y soporte", "15%", "6 → 0.90", "8 → 1.20", "7 → 1.05"],
+            ["TOTAL", "100%", "7.30", "8.15", "7.85"],
           ],
         },
         nota: "En este ejemplo gana el proveedor B aunque no es el más barato: entrega a tiempo y con mejor calidad.",
@@ -304,7 +235,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Compras y proveedores",
     tipo: "caso",
     titulo: "Caso: la orden de compra que llegó tarde",
-    descripcion: "Una distribuidora perdió un contrato por errores en su orden de compra. Identifica las fallas y propón el control que las evita.",
+    descripcion:
+      "Una distribuidora perdió un contrato por errores en su orden de compra. Identifica las fallas y propón el control que las evita.",
     duracion: "20 min en equipo",
     contenido: [
       {
@@ -317,35 +249,14 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
       {
         titulo: "Los datos",
         tabla: {
-          encabezados: [
-            "Dato",
-            "Valor",
-          ],
+          encabezados: ["Dato", "Valor"],
           filas: [
-            [
-              "Pedido",
-              "500 cajas de cartón corrugado",
-            ],
-            [
-              "Precio unitario",
-              "$38.00",
-            ],
-            [
-              "Fecha requerida",
-              "12 de marzo",
-            ],
-            [
-              "Fecha de entrega real",
-              "29 de marzo",
-            ],
-            [
-              "Costo del paro de línea del cliente",
-              "$46,000",
-            ],
-            [
-              "Contrato anual perdido",
-              "$1,150,000",
-            ],
+            ["Pedido", "500 cajas de cartón corrugado"],
+            ["Precio unitario", "$38.00"],
+            ["Fecha requerida", "12 de marzo"],
+            ["Fecha de entrega real", "29 de marzo"],
+            ["Costo del paro de línea del cliente", "$46,000"],
+            ["Contrato anual perdido", "$1,150,000"],
           ],
         },
       },
@@ -367,7 +278,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Almacenes y control de inventarios",
     tipo: "apunte",
     titulo: "Tipos de almacén y distribución del espacio (layout)",
-    descripcion: "Zonas de un almacén, criterios de acomodo, señalización y cálculo de capacidad de una estantería.",
+    descripcion:
+      "Zonas de un almacén, criterios de acomodo, señalización y cálculo de capacidad de una estantería.",
     duracion: "15 min de lectura",
     contenido: [
       {
@@ -383,42 +295,18 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
       {
         titulo: "Las seis zonas que todo almacén necesita",
         tabla: {
-          encabezados: [
-            "Zona",
-            "Función",
-            "Qué se cuida",
-          ],
+          encabezados: ["Zona", "Función", "Qué se cuida"],
           filas: [
             [
               "Recepción",
               "Descarga y verificación contra la orden",
               "Espacio suficiente para revisar sin bloquear andenes",
             ],
-            [
-              "Cuarentena",
-              "Material por inspeccionar",
-              "Que no se mezcle con el liberado",
-            ],
-            [
-              "Almacenaje",
-              "Racks y estantería",
-              "Peso, rotación y accesibilidad",
-            ],
-            [
-              "Picking",
-              "Preparación de pedidos",
-              "Que lo de mayor salida quede a la mano",
-            ],
-            [
-              "Empaque",
-              "Consolidación y etiquetado",
-              "Etiqueta legible y peso declarado",
-            ],
-            [
-              "Embarque",
-              "Carga al transporte",
-              "Orden de carga y documentación completa",
-            ],
+            ["Cuarentena", "Material por inspeccionar", "Que no se mezcle con el liberado"],
+            ["Almacenaje", "Racks y estantería", "Peso, rotación y accesibilidad"],
+            ["Picking", "Preparación de pedidos", "Que lo de mayor salida quede a la mano"],
+            ["Empaque", "Consolidación y etiquetado", "Etiqueta legible y peso declarado"],
+            ["Embarque", "Carga al transporte", "Orden de carga y documentación completa"],
           ],
         },
       },
@@ -447,7 +335,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Almacenes y control de inventarios",
     tipo: "guia",
     titulo: "Guía de llenado: Kardex de almacén (FOR-LOG-01)",
-    descripcion: "Entradas, salidas, existencia y costo. Métodos PEPS y promedio ponderado con ejercicio resuelto paso a paso.",
+    descripcion:
+      "Entradas, salidas, existencia y costo. Métodos PEPS y promedio ponderado con ejercicio resuelto paso a paso.",
     duracion: "18 min",
     descargaUrl: "/formatos/FOR-LOG-01_Kardex-de-Control-de-Existencias_CBTIS270.xlsx",
     contenido: [
@@ -460,35 +349,14 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
       {
         titulo: "Columnas del formato",
         tabla: {
-          encabezados: [
-            "Columna",
-            "Contenido",
-          ],
+          encabezados: ["Columna", "Contenido"],
           filas: [
-            [
-              "Fecha",
-              "Día del movimiento",
-            ],
-            [
-              "Documento",
-              "Folio de la orden, remisión o vale de salida",
-            ],
-            [
-              "Concepto",
-              "Compra, venta, devolución, ajuste",
-            ],
-            [
-              "Entradas: cantidad / costo unitario / total",
-              "Sólo cuando ingresa material",
-            ],
-            [
-              "Salidas: cantidad / costo unitario / total",
-              "Sólo cuando sale material",
-            ],
-            [
-              "Existencia: cantidad / costo unitario / total",
-              "Saldo después de cada movimiento",
-            ],
+            ["Fecha", "Día del movimiento"],
+            ["Documento", "Folio de la orden, remisión o vale de salida"],
+            ["Concepto", "Compra, venta, devolución, ajuste"],
+            ["Entradas: cantidad / costo unitario / total", "Sólo cuando ingresa material"],
+            ["Salidas: cantidad / costo unitario / total", "Sólo cuando sale material"],
+            ["Existencia: cantidad / costo unitario / total", "Saldo después de cada movimiento"],
           ],
         },
       },
@@ -498,37 +366,12 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
           "PEPS significa primeras entradas, primeras salidas: lo que sale se valúa al costo de lo que entró primero.",
         ],
         tabla: {
-          encabezados: [
-            "Movimiento",
-            "Cantidad",
-            "Costo unitario",
-            "Existencia",
-          ],
+          encabezados: ["Movimiento", "Cantidad", "Costo unitario", "Existencia"],
           filas: [
-            [
-              "Compra 1",
-              "100",
-              "$20.00",
-              "100 piezas · $2,000",
-            ],
-            [
-              "Compra 2",
-              "100",
-              "$25.00",
-              "200 piezas · $4,500",
-            ],
-            [
-              "Venta",
-              "120",
-              "100 a $20 y 20 a $25 = $2,500",
-              "80 piezas · $2,000",
-            ],
-            [
-              "Saldo final",
-              "80",
-              "$25.00",
-              "$2,000",
-            ],
+            ["Compra 1", "100", "$20.00", "100 piezas · $2,000"],
+            ["Compra 2", "100", "$25.00", "200 piezas · $4,500"],
+            ["Venta", "120", "100 a $20 y 20 a $25 = $2,500", "80 piezas · $2,000"],
+            ["Saldo final", "80", "$25.00", "$2,000"],
           ],
         },
         nota: "Fíjate: las 80 piezas que quedan se valúan al costo más reciente, porque las viejas ya salieron.",
@@ -557,17 +400,14 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Seguridad e higiene en el almacén",
     tipo: "apunte",
     titulo: "Equipo de protección personal y manejo de montacargas",
-    descripcion: "EPP obligatorio, inspección previa al uso del montacargas, capacidad de carga y las cinco causas más comunes de accidente.",
+    descripcion:
+      "EPP obligatorio, inspección previa al uso del montacargas, capacidad de carga y las cinco causas más comunes de accidente.",
     duracion: "12 min de lectura",
     contenido: [
       {
         titulo: "EPP obligatorio en piso",
         tabla: {
-          encabezados: [
-            "Equipo",
-            "Para qué",
-            "Cuándo se revisa",
-          ],
+          encabezados: ["Equipo", "Para qué", "Cuándo se revisa"],
           filas: [
             [
               "Casco",
@@ -584,16 +424,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
               "Caída de carga sobre el pie",
               "Semanal; suela lisa se reemplaza",
             ],
-            [
-              "Guantes",
-              "Cortes con fleje, cartón y madera",
-              "Cada uso",
-            ],
-            [
-              "Lentes de seguridad",
-              "Astillas y polvo",
-              "Cada uso",
-            ],
+            ["Guantes", "Cortes con fleje, cartón y madera", "Cada uso"],
+            ["Lentes de seguridad", "Astillas y polvo", "Cada uso"],
           ],
         },
       },
@@ -633,7 +465,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Seguridad e higiene en el almacén",
     tipo: "enlace",
     titulo: "NOM-006-STPS-2014: manejo y almacenamiento de materiales",
-    descripcion: "Norma oficial que rige las condiciones de seguridad en el manejo de materiales. Es la base legal del checklist de montacargas.",
+    descripcion:
+      "Norma oficial que rige las condiciones de seguridad en el manejo de materiales. Es la base legal del checklist de montacargas.",
     duracion: "consulta",
     enlaceExterno: "https://www.dof.gob.mx/nota_detalle.php?codigo=5359717&fecha=11/09/2014",
     descargaUrl: "/formatos/FOR-LOG-06_Checklist-Montacargas-y-Seguridad_CBTIS270.xlsx",
@@ -675,18 +508,14 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Transporte y distribución",
     tipo: "apunte",
     titulo: "Modos de transporte y cuándo conviene cada uno",
-    descripcion: "Autotransporte, ferroviario, marítimo, aéreo y multimodal comparados por costo, tiempo y tipo de mercancía, aplicado a la frontera norte.",
+    descripcion:
+      "Autotransporte, ferroviario, marítimo, aéreo y multimodal comparados por costo, tiempo y tipo de mercancía, aplicado a la frontera norte.",
     duracion: "15 min de lectura",
     contenido: [
       {
         titulo: "Los cinco modos",
         tabla: {
-          encabezados: [
-            "Modo",
-            "Costo",
-            "Tiempo",
-            "Conviene para",
-          ],
+          encabezados: ["Modo", "Costo", "Tiempo", "Conviene para"],
           filas: [
             [
               "Autotransporte",
@@ -694,12 +523,7 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
               "Rápido en distancias cortas",
               "Casi todo en la frontera: es puerta a puerta",
             ],
-            [
-              "Ferroviario",
-              "Bajo",
-              "Lento",
-              "Volumen alto y poco urgente: granel, autos, acero",
-            ],
+            ["Ferroviario", "Bajo", "Lento", "Volumen alto y poco urgente: granel, autos, acero"],
             [
               "Marítimo",
               "El más bajo por tonelada",
@@ -746,10 +570,12 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Documentación del transporte",
     tipo: "guia",
     titulo: "Guía de llenado: Carta Porte (FOR-LOG-03)",
-    descripcion: "Complemento Carta Porte del SAT: remitente, destinatario, mercancía, claves, peso, distancia y datos del autotransporte.",
+    descripcion:
+      "Complemento Carta Porte del SAT: remitente, destinatario, mercancía, claves, peso, distancia y datos del autotransporte.",
     duracion: "20 min",
     descargaUrl: "/formatos/FOR-LOG-03_Carta-Porte-Guia-de-Llenado_CBTIS270.xlsx",
-    enlaceExterno: "http://omawww.sat.gob.mx/tramitesyservicios/Paginas/complemento_carta_porte.htm",
+    enlaceExterno:
+      "http://omawww.sat.gob.mx/tramitesyservicios/Paginas/complemento_carta_porte.htm",
     contenido: [
       {
         titulo: "Qué es y por qué es obligatoria",
@@ -760,10 +586,7 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
       {
         titulo: "Bloque 1 · Ubicaciones",
         tabla: {
-          encabezados: [
-            "Campo",
-            "Qué se captura",
-          ],
+          encabezados: ["Campo", "Qué se captura"],
           filas: [
             [
               "Origen",
@@ -821,9 +644,11 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Documentación del transporte",
     tipo: "enlace",
     titulo: "Complemento Carta Porte · portal oficial del SAT",
-    descripcion: "Documentación vigente, catálogos de claves, estándar técnico y preguntas frecuentes del complemento obligatorio.",
+    descripcion:
+      "Documentación vigente, catálogos de claves, estándar técnico y preguntas frecuentes del complemento obligatorio.",
     duracion: "consulta",
-    enlaceExterno: "http://omawww.sat.gob.mx/tramitesyservicios/Paginas/complemento_carta_porte.htm",
+    enlaceExterno:
+      "http://omawww.sat.gob.mx/tramitesyservicios/Paginas/complemento_carta_porte.htm",
     contenido: [
       {
         titulo: "Qué vas a encontrar ahí",
@@ -848,7 +673,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Rutas y entregas",
     tipo: "caso",
     titulo: "Caso: rediseñar la ruta de reparto de una panadería",
-    descripcion: "Doce puntos de entrega en Juárez, una camioneta y seis horas. Ordena la ruta, calcula kilómetros y justifica el ahorro.",
+    descripcion:
+      "Doce puntos de entrega en Juárez, una camioneta y seis horas. Ordena la ruta, calcula kilómetros y justifica el ahorro.",
     duracion: "25 min en equipo",
     contenido: [
       {
@@ -885,48 +711,25 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Comercio exterior",
     tipo: "apunte",
     titulo: "Importación y exportación: actores y documentos",
-    descripcion: "Quién es quién en una operación de comercio exterior y qué documento emite cada uno.",
+    descripcion:
+      "Quién es quién en una operación de comercio exterior y qué documento emite cada uno.",
     duracion: "18 min de lectura",
     contenido: [
       {
         titulo: "Los actores",
         tabla: {
-          encabezados: [
-            "Actor",
-            "Qué hace",
-            "Documento que genera",
-          ],
+          encabezados: ["Actor", "Qué hace", "Documento que genera"],
           filas: [
             [
               "Exportador",
               "Vende y entrega al transportista",
               "Factura comercial y lista de empaque",
             ],
-            [
-              "Importador",
-              "Compra y paga contribuciones",
-              "Encargo conferido al agente aduanal",
-            ],
-            [
-              "Agente aduanal",
-              "Despacha ante la aduana",
-              "Pedimento",
-            ],
-            [
-              "Transportista",
-              "Traslada la mercancía",
-              "Carta Porte o guía",
-            ],
-            [
-              "Aduana",
-              "Verifica y autoriza",
-              "Resultado del reconocimiento",
-            ],
-            [
-              "Almacén fiscal",
-              "Resguarda mientras se despacha",
-              "Constancia de depósito",
-            ],
+            ["Importador", "Compra y paga contribuciones", "Encargo conferido al agente aduanal"],
+            ["Agente aduanal", "Despacha ante la aduana", "Pedimento"],
+            ["Transportista", "Traslada la mercancía", "Carta Porte o guía"],
+            ["Aduana", "Verifica y autoriza", "Resultado del reconocimiento"],
+            ["Almacén fiscal", "Resguarda mientras se despacha", "Constancia de depósito"],
           ],
         },
       },
@@ -956,7 +759,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Comercio exterior",
     tipo: "guia",
     titulo: "Guía de llenado: pedimento A1 (FOR-LOG-05)",
-    descripcion: "Estructura del pedimento, clave de documento, régimen, valor en aduana, fracción arancelaria e impuestos con ejemplo numérico.",
+    descripcion:
+      "Estructura del pedimento, clave de documento, régimen, valor en aduana, fracción arancelaria e impuestos con ejemplo numérico.",
     duracion: "25 min",
     descargaUrl: "/formatos/FOR-LOG-05_Pedimento-Aduanal-A1_CBTIS270.xlsx",
     contenido: [
@@ -969,39 +773,15 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
       {
         titulo: "Bloques del pedimento",
         tabla: {
-          encabezados: [
-            "Bloque",
-            "Contenido clave",
-          ],
+          encabezados: ["Bloque", "Contenido clave"],
           filas: [
-            [
-              "Encabezado",
-              "Número de pedimento, tipo de operación, clave A1, aduana y fecha",
-            ],
-            [
-              "Datos del importador",
-              "RFC, razón social y domicilio fiscal",
-            ],
-            [
-              "Proveedor",
-              "Nombre, domicilio en el extranjero y número de factura",
-            ],
-            [
-              "Valores",
-              "Valor en dólares, tipo de cambio, valor aduana, fletes y seguros",
-            ],
-            [
-              "Partidas",
-              "Fracción arancelaria, NICO, descripción, cantidad, unidad, valor",
-            ],
-            [
-              "Contribuciones",
-              "IGI, DTA, IVA y, si aplica, prevalidación",
-            ],
-            [
-              "Identificadores",
-              "Trato preferencial T-MEC, NOM, permisos",
-            ],
+            ["Encabezado", "Número de pedimento, tipo de operación, clave A1, aduana y fecha"],
+            ["Datos del importador", "RFC, razón social y domicilio fiscal"],
+            ["Proveedor", "Nombre, domicilio en el extranjero y número de factura"],
+            ["Valores", "Valor en dólares, tipo de cambio, valor aduana, fletes y seguros"],
+            ["Partidas", "Fracción arancelaria, NICO, descripción, cantidad, unidad, valor"],
+            ["Contribuciones", "IGI, DTA, IVA y, si aplica, prevalidación"],
+            ["Identificadores", "Trato preferencial T-MEC, NOM, permisos"],
           ],
         },
       },
@@ -1011,52 +791,16 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
           "Importación de 500 piezas con valor de 10,000 USD, tipo de cambio 17.20, flete 600 USD, seguro 100 USD.",
         ],
         tabla: {
-          encabezados: [
-            "Concepto",
-            "Cálculo",
-            "Importe",
-          ],
+          encabezados: ["Concepto", "Cálculo", "Importe"],
           filas: [
-            [
-              "Valor comercial",
-              "10,000 × 17.20",
-              "$172,000.00",
-            ],
-            [
-              "Incrementables (flete + seguro)",
-              "700 × 17.20",
-              "$12,040.00",
-            ],
-            [
-              "Valor en aduana",
-              "172,000 + 12,040",
-              "$184,040.00",
-            ],
-            [
-              "IGI (supuesto 10%)",
-              "184,040 × 10%",
-              "$18,404.00",
-            ],
-            [
-              "DTA",
-              "8 al millar sobre valor aduana",
-              "$1,472.32",
-            ],
-            [
-              "Base de IVA",
-              "184,040 + 18,404 + 1,472.32",
-              "$203,916.32",
-            ],
-            [
-              "IVA 16%",
-              "203,916.32 × 16%",
-              "$32,626.61",
-            ],
-            [
-              "Total a pagar",
-              "IGI + DTA + IVA",
-              "$52,502.93",
-            ],
+            ["Valor comercial", "10,000 × 17.20", "$172,000.00"],
+            ["Incrementables (flete + seguro)", "700 × 17.20", "$12,040.00"],
+            ["Valor en aduana", "172,000 + 12,040", "$184,040.00"],
+            ["IGI (supuesto 10%)", "184,040 × 10%", "$18,404.00"],
+            ["DTA", "8 al millar sobre valor aduana", "$1,472.32"],
+            ["Base de IVA", "184,040 + 18,404 + 1,472.32", "$203,916.32"],
+            ["IVA 16%", "203,916.32 × 16%", "$32,626.61"],
+            ["Total a pagar", "IGI + DTA + IVA", "$52,502.93"],
           ],
         },
         nota: "Con certificado de origen T-MEC válido el IGI puede quedar en cero: por eso ese documento vale tanto dinero.",
@@ -1078,7 +822,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Comercio exterior",
     tipo: "apunte",
     titulo: "INCOTERMS 2020 explicados con ejemplos",
-    descripcion: "Dónde termina la responsabilidad del vendedor, quién paga el flete y quién asume el riesgo en cada término.",
+    descripcion:
+      "Dónde termina la responsabilidad del vendedor, quién paga el flete y quién asume el riesgo en cada término.",
     duracion: "15 min de lectura",
     contenido: [
       {
@@ -1097,42 +842,17 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
             "El riesgo pasa al comprador en",
           ],
           filas: [
-            [
-              "EXW",
-              "Su propia planta",
-              "Comprador",
-              "La planta del vendedor",
-            ],
-            [
-              "FCA",
-              "Lugar convenido, cargada",
-              "Comprador",
-              "La entrega al transportista",
-            ],
-            [
-              "FOB",
-              "A bordo del buque",
-              "Comprador",
-              "A bordo del buque",
-            ],
+            ["EXW", "Su propia planta", "Comprador", "La planta del vendedor"],
+            ["FCA", "Lugar convenido, cargada", "Comprador", "La entrega al transportista"],
+            ["FOB", "A bordo del buque", "Comprador", "A bordo del buque"],
             [
               "CIF",
               "A bordo, con flete y seguro pagados",
               "Vendedor",
               "A bordo del buque (¡aunque él pague el flete!)",
             ],
-            [
-              "DAP",
-              "Destino convenido, sin descargar",
-              "Vendedor",
-              "En el destino",
-            ],
-            [
-              "DDP",
-              "Destino, con impuestos pagados",
-              "Vendedor",
-              "En el destino",
-            ],
+            ["DAP", "Destino convenido, sin descargar", "Vendedor", "En el destino"],
+            ["DDP", "Destino, con impuestos pagados", "Vendedor", "En el destino"],
           ],
         },
       },
@@ -1157,7 +877,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Costos logísticos",
     tipo: "guia",
     titulo: "Guía de llenado: costeo de fletes (FOR-LOG-04)",
-    descripcion: "Costo fijo, costo variable por kilómetro, casetas, combustible, operador y margen hasta llegar a la tarifa al cliente.",
+    descripcion:
+      "Costo fijo, costo variable por kilómetro, casetas, combustible, operador y margen hasta llegar a la tarifa al cliente.",
     duracion: "20 min",
     descargaUrl: "/formatos/FOR-LOG-04_Costeo-de-Fletes-y-Rutas_CBTIS270.xlsx",
     contenido: [
@@ -1171,62 +892,18 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
       {
         titulo: "Costeo de un viaje Juárez–Chihuahua",
         tabla: {
-          encabezados: [
-            "Concepto",
-            "Cálculo",
-            "Importe",
-          ],
+          encabezados: ["Concepto", "Cálculo", "Importe"],
           filas: [
-            [
-              "Distancia redonda",
-              "375 km × 2",
-              "750 km",
-            ],
-            [
-              "Diésel",
-              "750 ÷ 2.5 km/l = 300 l × $26.00",
-              "$7,800.00",
-            ],
-            [
-              "Casetas",
-              "Tarifa vigente ida y vuelta",
-              "$1,540.00",
-            ],
-            [
-              "Sueldo del operador",
-              "Día y medio",
-              "$1,800.00",
-            ],
-            [
-              "Viáticos",
-              "Alimentos y hospedaje",
-              "$700.00",
-            ],
-            [
-              "Llantas y mantenimiento",
-              "750 km × $2.10",
-              "$1,575.00",
-            ],
-            [
-              "Prorrateo de costos fijos",
-              "Día y medio de operación",
-              "$2,100.00",
-            ],
-            [
-              "Costo total",
-              "",
-              "$15,515.00",
-            ],
-            [
-              "Margen 20%",
-              "15,515 × 0.20",
-              "$3,103.00",
-            ],
-            [
-              "Tarifa al cliente",
-              "",
-              "$18,618.00",
-            ],
+            ["Distancia redonda", "375 km × 2", "750 km"],
+            ["Diésel", "750 ÷ 2.5 km/l = 300 l × $26.00", "$7,800.00"],
+            ["Casetas", "Tarifa vigente ida y vuelta", "$1,540.00"],
+            ["Sueldo del operador", "Día y medio", "$1,800.00"],
+            ["Viáticos", "Alimentos y hospedaje", "$700.00"],
+            ["Llantas y mantenimiento", "750 km × $2.10", "$1,575.00"],
+            ["Prorrateo de costos fijos", "Día y medio de operación", "$2,100.00"],
+            ["Costo total", "", "$15,515.00"],
+            ["Margen 20%", "15,515 × 0.20", "$3,103.00"],
+            ["Tarifa al cliente", "", "$18,618.00"],
           ],
         },
       },
@@ -1251,17 +928,14 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Calidad y mejora continua",
     tipo: "apunte",
     titulo: "Indicadores logísticos (KPI) que sí se usan",
-    descripcion: "Cómo se calculan los indicadores que revisa una gerencia de logística y qué decisión dispara cada uno.",
+    descripcion:
+      "Cómo se calculan los indicadores que revisa una gerencia de logística y qué decisión dispara cada uno.",
     duracion: "15 min de lectura",
     contenido: [
       {
         titulo: "Los seis indicadores de cajón",
         tabla: {
-          encabezados: [
-            "Indicador",
-            "Fórmula",
-            "Meta típica",
-          ],
+          encabezados: ["Indicador", "Fórmula", "Meta típica"],
           filas: [
             [
               "Entregas a tiempo (OTIF)",
@@ -1273,16 +947,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
               "Registros correctos ÷ registros contados × 100",
               "98% o más",
             ],
-            [
-              "Rotación de inventario",
-              "Costo de ventas ÷ inventario promedio",
-              "Depende del giro",
-            ],
-            [
-              "Costo logístico sobre ventas",
-              "Costo logístico ÷ ventas × 100",
-              "Menos de 12%",
-            ],
+            ["Rotación de inventario", "Costo de ventas ÷ inventario promedio", "Depende del giro"],
+            ["Costo logístico sobre ventas", "Costo logístico ÷ ventas × 100", "Menos de 12%"],
             [
               "Pedidos perfectos",
               "Sin errores de documento, cantidad ni daño ÷ total × 100",
@@ -1320,18 +986,14 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Calidad y mejora continua",
     tipo: "guia",
     titulo: "5S aplicadas al almacén escolar",
-    descripcion: "Las cinco etapas con criterios de evaluación y formato de recorrido con evidencia fotográfica antes y después.",
+    descripcion:
+      "Las cinco etapas con criterios de evaluación y formato de recorrido con evidencia fotográfica antes y después.",
     duracion: "12 min",
     contenido: [
       {
         titulo: "Las cinco etapas",
         tabla: {
-          encabezados: [
-            "S",
-            "En japonés",
-            "Qué se hace",
-            "Cómo se comprueba",
-          ],
+          encabezados: ["S", "En japonés", "Qué se hace", "Cómo se comprueba"],
           filas: [
             [
               "Clasificar",
@@ -1393,7 +1055,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Integración y prácticas profesionales",
     tipo: "apunte",
     titulo: "Cómo presentarte en una entrevista del sector logístico",
-    descripcion: "Currículum de pasante, vocabulario técnico esperado, preguntas frecuentes y lo que valoran las empresas de la industria maquiladora.",
+    descripcion:
+      "Currículum de pasante, vocabulario técnico esperado, preguntas frecuentes y lo que valoran las empresas de la industria maquiladora.",
     duracion: "10 min de lectura",
     contenido: [
       {
@@ -1416,27 +1079,18 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
       {
         titulo: "Preguntas frecuentes y cómo responderlas",
         tabla: {
-          encabezados: [
-            "Pregunta",
-            "Lo que quieren saber",
-          ],
+          encabezados: ["Pregunta", "Lo que quieren saber"],
           filas: [
             [
               "¿Qué harías si el inventario físico no cuadra con el sistema?",
               "Si sabes investigar antes de ajustar",
             ],
-            [
-              "¿Sabes usar Excel?",
-              "Si manejas filtros, tablas dinámicas y fórmulas básicas",
-            ],
+            ["¿Sabes usar Excel?", "Si manejas filtros, tablas dinámicas y fórmulas básicas"],
             [
               "¿Puedes trabajar en turno nocturno?",
               "Disponibilidad real, no la que crees que quieren oír",
             ],
-            [
-              "¿Qué es un pedimento?",
-              "Si entiendes el contexto aduanero de la ciudad",
-            ],
+            ["¿Qué es un pedimento?", "Si entiendes el contexto aduanero de la ciudad"],
           ],
         },
       },
@@ -1457,7 +1111,8 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
     submodulo: "Integración y prácticas profesionales",
     tipo: "caso",
     titulo: "Caso integrador: de la orden de compra a la entrega al cliente",
-    descripcion: "Un pedido completo recorriendo los cinco módulos: compra, almacén, transporte, cruce fronterizo y entrega.",
+    descripcion:
+      "Un pedido completo recorriendo los cinco módulos: compra, almacén, transporte, cruce fronterizo y entrega.",
     duracion: "sesión completa",
     contenido: [
       {
@@ -1482,27 +1137,12 @@ export const MATERIALES_PRECARGADOS: MaterialPrecargado[] = [
       {
         titulo: "Criterios de evaluación",
         tabla: {
-          encabezados: [
-            "Criterio",
-            "Puntos",
-          ],
+          encabezados: ["Criterio", "Puntos"],
           filas: [
-            [
-              "Expediente completo y en orden",
-              "30",
-            ],
-            [
-              "Cálculos correctos y cuadrados entre documentos",
-              "30",
-            ],
-            [
-              "Coherencia: mismas cantidades, pesos y valores en todos los formatos",
-              "25",
-            ],
-            [
-              "Presentación y limpieza",
-              "15",
-            ],
+            ["Expediente completo y en orden", "30"],
+            ["Cálculos correctos y cuadrados entre documentos", "30"],
+            ["Coherencia: mismas cantidades, pesos y valores en todos los formatos", "25"],
+            ["Presentación y limpieza", "15"],
           ],
         },
         nota: "Este caso es tu carta de presentación: si lo armas bien, ya sabes hacer el trabajo de un auxiliar de tráfico.",

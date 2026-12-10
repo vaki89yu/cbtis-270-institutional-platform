@@ -105,7 +105,9 @@ export async function proximasSesiones(courseIds: number[], limite = 5) {
         })
         .from(classSessions)
         .innerJoin(courses, eq(courses.id, classSessions.courseId))
-        .where(and(inArray(classSessions.courseId, courseIds), gte(classSessions.inicia, new Date())))
+        .where(
+          and(inArray(classSessions.courseId, courseIds), gte(classSessions.inicia, new Date())),
+        )
         .orderBy(asc(classSessions.inicia))
         .limit(limite),
     [],
@@ -337,9 +339,7 @@ export async function practicasAlmacen(docenteId?: number) {
  * El docente sólo ve a los alumnos que lo eligieron como tutor en su registro;
  * la administración ve a todos.
  */
-export async function listaExpedientesEstudiantes(opciones?: {
-  docenteId?: number | null;
-}) {
+export async function listaExpedientesEstudiantes(opciones?: { docenteId?: number | null }) {
   const docenteId = opciones?.docenteId ?? null;
   return safeQuery(
     () =>
@@ -406,7 +406,10 @@ export async function expedienteCompletoEstudiante(studentId: number) {
       tareas,
     };
   } catch (error) {
-    console.warn("[consultas] Expediente sin base de datos, modo demo:", (error as Error).message?.slice(0, 150));
+    console.warn(
+      "[consultas] Expediente sin base de datos, modo demo:",
+      (error as Error).message?.slice(0, 150),
+    );
     // Preview sin PostgreSQL: se arma la ficha con la cuenta del almacén demo
     // para que el expediente (y el enlace de tutores) se puedan probar.
     const demo = demoFindUserById(studentId);
@@ -429,8 +432,19 @@ export async function expedienteCompletoEstudiante(studentId: number) {
       perfil: null,
       tutor: null,
       cursos: [] as Array<{ curso: typeof courses.$inferSelect; docente: string }>,
-      asistencias: { total: 0, presentes: 0, retardos: 0, faltas: 0, justificados: 0, porcentaje: 100 },
-      tareas: [] as Array<{ tarea: typeof assignments.$inferSelect; curso: typeof courses.$inferSelect; entrega: typeof submissions.$inferSelect | null }>,
+      asistencias: {
+        total: 0,
+        presentes: 0,
+        retardos: 0,
+        faltas: 0,
+        justificados: 0,
+        porcentaje: 100,
+      },
+      tareas: [] as Array<{
+        tarea: typeof assignments.$inferSelect;
+        curso: typeof courses.$inferSelect;
+        entrega: typeof submissions.$inferSelect | null;
+      }>,
     };
   }
 }

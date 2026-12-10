@@ -26,7 +26,11 @@ function texto(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
 }
 
-async function safeDb<T>(fn: () => Promise<T>, fallback: T, logPrefix = "[plataforma]"): Promise<T> {
+async function safeDb<T>(
+  fn: () => Promise<T>,
+  fallback: T,
+  logPrefix = "[plataforma]",
+): Promise<T> {
   try {
     return await fn();
   } catch (error) {
@@ -36,16 +40,13 @@ async function safeDb<T>(fn: () => Promise<T>, fallback: T, logPrefix = "[plataf
 }
 
 async function docenteDeLaClase(courseId: number, userId: number, rol: string) {
-  return safeDb(
-    async () => {
-      const rows = await db.select().from(courses).where(eq(courses.id, courseId)).limit(1);
-      const course = rows[0];
-      if (!course) return null;
-      if (rol === "admin" || course.docenteId === userId) return course;
-      return null;
-    },
-    null,
-  );
+  return safeDb(async () => {
+    const rows = await db.select().from(courses).where(eq(courses.id, courseId)).limit(1);
+    const course = rows[0];
+    if (!course) return null;
+    if (rol === "admin" || course.docenteId === userId) return course;
+    return null;
+  }, null);
 }
 
 /* ------------------------------- Clases ------------------------------- */
@@ -65,7 +66,10 @@ export async function crearClaseAction(
   const color = texto(formData, "color") || "#1D5BD5";
   const semestre = Number(formData.get("semestre") ?? 2);
   const modulo = Number(formData.get("modulo"));
-  const dias = formData.getAll("dias").map((d) => String(d)).join(",");
+  const dias = formData
+    .getAll("dias")
+    .map((d) => String(d))
+    .join(",");
   const horaInicio = texto(formData, "horaInicio");
   const horaFin = texto(formData, "horaFin");
 
@@ -74,28 +78,31 @@ export async function crearClaseAction(
 
   const repetida = await safeDb(
     () => db.select({ id: courses.id }).from(courses).where(eq(courses.clave, clave)).limit(1),
-    [] as any,
+    [] as { id: number }[],
   );
   if (repetida.length > 0) return { error: "Ya existe una clase con esa clave." };
 
   const result = await safeDb(
     () =>
-      db.insert(courses).values({
-        nombre,
-        clave,
-        descripcion: descripcion || null,
-        especialidad: especialidad || null,
-        semestre: Number.isFinite(semestre) ? semestre : 2,
-        grupo,
-        turno,
-        aula: aula || null,
-        modulo: Number.isFinite(modulo) && modulo > 0 ? modulo : null,
-        dias: dias || null,
-        horaInicio: horaInicio || null,
-        horaFin: horaFin || null,
-        color,
-        docenteId: user.id,
-      }).returning({ id: courses.id }),
+      db
+        .insert(courses)
+        .values({
+          nombre,
+          clave,
+          descripcion: descripcion || null,
+          especialidad: especialidad || null,
+          semestre: Number.isFinite(semestre) ? semestre : 2,
+          grupo,
+          turno,
+          aula: aula || null,
+          modulo: Number.isFinite(modulo) && modulo > 0 ? modulo : null,
+          dias: dias || null,
+          horaInicio: horaInicio || null,
+          horaFin: horaFin || null,
+          color,
+          docenteId: user.id,
+        })
+        .returning({ id: courses.id }),
     null,
   );
 
@@ -109,7 +116,10 @@ export async function crearClaseAction(
   }
 
   if (!result) {
-    return { error: "No se pudo crear la clase sin base de datos. Configura DATABASE_URL para modo completo." };
+    return {
+      error:
+        "No se pudo crear la clase sin base de datos. Configura DATABASE_URL para modo completo.",
+    };
   }
 
   revalidatePath("/panel/clases");
@@ -352,8 +362,7 @@ export async function calificarEntregaAction(formData: FormData) {
   const calificacion = usaRubrica ? calificacionPorRubrica(criterios) : capturada;
   const retroCapturada = texto(formData, "retroalimentacion");
   const retro =
-    retroCapturada ||
-    (criterios.length > 0 ? retroalimentacionPorRubrica(criterios) : "");
+    retroCapturada || (criterios.length > 0 ? retroalimentacionPorRubrica(criterios) : "");
 
   const rows = await safeDb(
     () =>
@@ -363,7 +372,7 @@ export async function calificarEntregaAction(formData: FormData) {
         .innerJoin(courses, eq(courses.id, assignments.courseId))
         .where(eq(assignments.id, assignmentId))
         .limit(1),
-    [] as any,
+    [] as { docenteId: number | null }[],
   );
 
   if (rows.length === 0) return;
@@ -443,7 +452,10 @@ export async function alternarAvisoAction(formData: FormData) {
   await requireRole("admin", "docente");
   const id = Number(formData.get("avisoId"));
   const publicado = formData.get("publicado") === "true";
-  await safeDb(() => db.update(announcements).set({ publicado: !publicado }).where(eq(announcements.id, id)), undefined);
+  await safeDb(
+    () => db.update(announcements).set({ publicado: !publicado }).where(eq(announcements.id, id)),
+    undefined,
+  );
   revalidatePath("/");
   revalidatePath("/panel/avisos");
 }
@@ -474,7 +486,7 @@ export async function crearUsuarioAction(
 
   const existe = await safeDb(
     () => db.select({ id: users.id }).from(users).where(eq(users.email, email)).limit(1),
-    [] as any,
+    [] as { id: number }[],
   );
   if (existe.length > 0) return { error: "Ese correo ya está registrado." };
 
@@ -521,7 +533,10 @@ export async function alternarActivoAction(formData: FormData) {
   const userId = Number(formData.get("userId"));
   const activo = formData.get("activo") === "true";
   if (userId === admin.id) return;
-  await safeDb(() => db.update(users).set({ activo: !activo }).where(eq(users.id, userId)), undefined);
+  await safeDb(
+    () => db.update(users).set({ activo: !activo }).where(eq(users.id, userId)),
+    undefined,
+  );
   revalidatePath("/panel/usuarios");
 }
 
@@ -575,7 +590,11 @@ export async function restablecerPasswordAction(formData: FormData) {
   if (!Number.isFinite(userId) || temporal.length < 6) return;
 
   await safeDb(
-    () => db.update(users).set({ passwordHash: hashPassword(temporal) }).where(eq(users.id, userId)),
+    () =>
+      db
+        .update(users)
+        .set({ passwordHash: hashPassword(temporal) })
+        .where(eq(users.id, userId)),
     undefined,
   );
 

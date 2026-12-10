@@ -25,7 +25,9 @@ export default async function TareasPage({ searchParams }: Props) {
 
     // Promedios por parcial
     const promedioDe = (parc: number) => {
-      const deParcial = todas.filter((t) => t.tarea.parcial === parc && t.entrega?.calificacion != null);
+      const deParcial = todas.filter(
+        (t) => t.tarea.parcial === parc && t.entrega?.calificacion != null,
+      );
       if (deParcial.length === 0) return "—";
       const sum = deParcial.reduce((acc, t) => acc + (t.entrega?.calificacion ?? 0), 0);
       return Math.round(sum / deParcial.length);
@@ -75,10 +77,15 @@ export default async function TareasPage({ searchParams }: Props) {
                 </div>
                 <p className="mt-2 text-3xl font-black text-inst-700">
                   {prom}
-                  {prom !== "—" ? <span className="text-sm font-normal text-slate-400">/100 pts</span> : ""}
+                  {prom !== "—" ? (
+                    <span className="text-sm font-normal text-slate-400">/100 pts</span>
+                  ) : (
+                    ""
+                  )}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
-                  {todas.filter((t) => t.tarea.parcial === Number(num)).length} actividades asignadas
+                  {todas.filter((t) => t.tarea.parcial === Number(num)).length} actividades
+                  asignadas
                 </p>
               </Link>
             );
@@ -90,7 +97,9 @@ export default async function TareasPage({ searchParams }: Props) {
           <Link
             href="/panel/tareas"
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-              !parcialFiltro ? "bg-inst-700 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              !parcialFiltro
+                ? "bg-inst-700 text-white"
+                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
             Todos los Parciales ({todas.length})
@@ -100,7 +109,9 @@ export default async function TareasPage({ searchParams }: Props) {
               key={num}
               href={`/panel/tareas?parcial=${num}`}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-                parcialFiltro === num ? "bg-inst-700 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                parcialFiltro === num
+                  ? "bg-inst-700 text-white"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
               {num}° Parcial ({todas.filter((t) => t.tarea.parcial === num).length})
@@ -111,8 +122,16 @@ export default async function TareasPage({ searchParams }: Props) {
         {/* Secciones por Estado */}
         {[
           { titulo: "Pendientes de Entrega", items: pendientes, color: "text-rose-600" },
-          { titulo: "Entregadas (En Revisión del Docente)", items: entregadas, color: "text-sky-700" },
-          { titulo: "Calificadas con Retroalimentación", items: calificadas, color: "text-emerald-700" },
+          {
+            titulo: "Entregadas (En Revisión del Docente)",
+            items: entregadas,
+            color: "text-sky-700",
+          },
+          {
+            titulo: "Calificadas con Retroalimentación",
+            items: calificadas,
+            color: "text-emerald-700",
+          },
         ].map((grupo) => (
           <section key={grupo.titulo} className="space-y-3">
             <h2 className={`text-sm font-bold uppercase tracking-wider ${grupo.color}`}>
@@ -132,7 +151,10 @@ export default async function TareasPage({ searchParams }: Props) {
                     className="flex flex-wrap items-center justify-between gap-3 p-4 transition hover:bg-slate-50"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="h-10 w-1.5 rounded-full" style={{ backgroundColor: curso.color }} />
+                      <span
+                        className="h-10 w-1.5 rounded-full"
+                        style={{ backgroundColor: curso.color }}
+                      />
                       <div>
                         <div className="flex items-center gap-2">
                           <p className="text-sm font-bold text-slate-900">{tarea.titulo}</p>
@@ -152,7 +174,9 @@ export default async function TareasPage({ searchParams }: Props) {
                           {entrega.calificacion}/{tarea.puntos} pts
                         </span>
                       ) : (
-                        <span className="text-xs font-semibold text-slate-600">{tarea.puntos} pts max.</span>
+                        <span className="text-xs font-semibold text-slate-600">
+                          {tarea.puntos} pts max.
+                        </span>
                       )}
                     </div>
                   </Link>
@@ -177,10 +201,13 @@ export default async function TareasPage({ searchParams }: Props) {
             Centro de Evaluación
           </span>
           <h1 className="mt-2 text-2xl font-black text-slate-900">
-            {user.rol === "docente" ? "Evidencias y Calificaciones de mis Aulas" : "Evidencias del Plantel"}
+            {user.rol === "docente"
+              ? "Evidencias y Calificaciones de mis Aulas"
+              : "Evidencias del Plantel"}
           </h1>
           <p className="text-sm text-slate-500">
-            Revisión de entregas de estudiantes y asignación de calificaciones con retroalimentación.
+            Revisión de entregas de estudiantes y asignación de calificaciones con
+            retroalimentación.
           </p>
         </div>
       </div>
@@ -190,7 +217,9 @@ export default async function TareasPage({ searchParams }: Props) {
         <Link
           href="/panel/tareas"
           className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-            !parcialFiltro ? "bg-inst-700 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+            !parcialFiltro
+              ? "bg-inst-700 text-white"
+              : "bg-slate-100 text-slate-600 hover:bg-slate-200"
           }`}
         >
           Todos los Parciales ({todas.length})
@@ -200,7 +229,9 @@ export default async function TareasPage({ searchParams }: Props) {
             key={num}
             href={`/panel/tareas?parcial=${num}`}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-              parcialFiltro === num ? "bg-inst-700 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              parcialFiltro === num
+                ? "bg-inst-700 text-white"
+                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
             {num}° Parcial ({todas.filter((t) => t.tarea.parcial === num).length})
@@ -210,7 +241,8 @@ export default async function TareasPage({ searchParams }: Props) {
 
       {tareas.length === 0 ? (
         <p className="tarjeta p-10 text-center text-sm text-slate-500">
-          No hay actividades publicadas para este periodo. Puedes crearlas desde el detalle de cada aula.
+          No hay actividades publicadas para este periodo. Puedes crearlas desde el detalle de cada
+          aula.
         </p>
       ) : (
         <div className="tarjeta divide-y divide-slate-100">
@@ -221,7 +253,10 @@ export default async function TareasPage({ searchParams }: Props) {
               className="flex flex-wrap items-center justify-between gap-3 p-4 transition hover:bg-slate-50"
             >
               <div className="flex items-center gap-3">
-                <span className="h-10 w-1.5 rounded-full" style={{ backgroundColor: curso.color }} />
+                <span
+                  className="h-10 w-1.5 rounded-full"
+                  style={{ backgroundColor: curso.color }}
+                />
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-bold text-slate-900">{tarea.titulo}</p>
@@ -230,7 +265,8 @@ export default async function TareasPage({ searchParams }: Props) {
                     </span>
                   </div>
                   <p className="text-xs text-slate-500">
-                    {curso.nombre} · {curso.semestre}° {curso.grupo} · Entrega {formatoFechaHora(tarea.fechaEntrega)}
+                    {curso.nombre} · {curso.semestre}° {curso.grupo} · Entrega{" "}
+                    {formatoFechaHora(tarea.fechaEntrega)}
                   </p>
                 </div>
               </div>

@@ -14,7 +14,8 @@ const INSTITUCION = {
   dependencia: "SECRETARÍA DE EDUCACIÓN PÚBLICA · DGETI · DGPT",
   carrera: "Carrera Técnica en Logística",
   cct: "CCT 08DCT0270T",
-  direccion: "Calle Soneto No. 156, Col. Carlos Castillo Peraza · C.P. 32575 · Ciudad Juárez, Chihuahua",
+  direccion:
+    "Calle Soneto No. 156, Col. Carlos Castillo Peraza · C.P. 32575 · Ciudad Juárez, Chihuahua",
 };
 
 const AZUL = rgb(0.114, 0.357, 0.835);
@@ -146,7 +147,12 @@ function parrafo(
   fuentes: Fuentes,
   texto: string,
   y: number,
-  opciones: { tamano?: number; ancho?: number; lineHeight?: number; color?: ReturnType<typeof rgb> } = {},
+  opciones: {
+    tamano?: number;
+    ancho?: number;
+    lineHeight?: number;
+    color?: ReturnType<typeof rgb>;
+  } = {},
 ) {
   const tamano = opciones.tamano ?? 10;
   const ancho = opciones.ancho ?? ANCHO - MARGEN * 2;
@@ -188,7 +194,12 @@ function pie(page: PDFPage, fuentes: Fuentes, folio: string, nota: string) {
 function firmas(page: PDFPage, fuentes: Fuentes, y: number) {
   const ancho = (ANCHO - MARGEN * 2 - 40) / 2;
   const firma = (x: number, cargo: string, nombre: string) => {
-    page.drawLine({ start: { x, y: y + 16 }, end: { x: x + ancho, y: y + 16 }, thickness: 0.9, color: GRIS });
+    page.drawLine({
+      start: { x, y: y + 16 },
+      end: { x: x + ancho, y: y + 16 },
+      thickness: 0.9,
+      color: GRIS,
+    });
     const texto = limpiar(nombre);
     const anchoTexto = fuentes.negrita.widthOfTextAtSize(texto, 8.6);
     page.drawText(texto, {
@@ -276,9 +287,27 @@ export async function generarConstanciaEstudiosPdf(datos: DatosConstancia): Prom
       borderColor: BORDE,
       borderWidth: 0.6,
     });
-    page.drawText("Clave", { x: MARGEN + 6, y: y - 8, size: 7.6, font: fuentes.negrita, color: GRIS });
-    page.drawText("Asignatura", { x: MARGEN + 62, y: y - 8, size: 7.6, font: fuentes.negrita, color: GRIS });
-    page.drawText("Docente", { x: MARGEN + 330, y: y - 8, size: 7.6, font: fuentes.negrita, color: GRIS });
+    page.drawText("Clave", {
+      x: MARGEN + 6,
+      y: y - 8,
+      size: 7.6,
+      font: fuentes.negrita,
+      color: GRIS,
+    });
+    page.drawText("Asignatura", {
+      x: MARGEN + 62,
+      y: y - 8,
+      size: 7.6,
+      font: fuentes.negrita,
+      color: GRIS,
+    });
+    page.drawText("Docente", {
+      x: MARGEN + 330,
+      y: y - 8,
+      size: 7.6,
+      font: fuentes.negrita,
+      color: GRIS,
+    });
     y -= 18;
 
     for (const curso of datos.cursos) {
@@ -502,7 +531,14 @@ export async function generarKardexPdf(datos: DatosConstancia): Promise<Uint8Arr
     limpiar(
       "Criterio de acreditación del plantel: promedio mínimo de 70 puntos sobre 100 por asignatura. Las calificaciones parciales son el promedio de las actividades calificadas del parcial.",
     ),
-    { x: MARGEN, y, size: 6.8, font: fuentes.normal, color: GRIS_CLARO, maxWidth: ANCHO - MARGEN * 2 },
+    {
+      x: MARGEN,
+      y,
+      size: 6.8,
+      font: fuentes.normal,
+      color: GRIS_CLARO,
+      maxWidth: ANCHO - MARGEN * 2,
+    },
   );
 
   firmas(page, fuentes, Math.max(y - 44, 96));

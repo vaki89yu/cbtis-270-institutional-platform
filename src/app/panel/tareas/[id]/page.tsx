@@ -42,7 +42,10 @@ export default async function TareaDetallePage({ params }: Props) {
       .innerJoin(users, eq(users.id, enrollments.studentId))
       .leftJoin(
         submissions,
-        and(eq(submissions.assignmentId, tareaId), eq(submissions.studentId, enrollments.studentId)),
+        and(
+          eq(submissions.assignmentId, tareaId),
+          eq(submissions.studentId, enrollments.studentId),
+        ),
       )
       .where(eq(enrollments.courseId, curso.id))
       .orderBy(asc(users.nombre));
@@ -52,7 +55,10 @@ export default async function TareaDetallePage({ params }: Props) {
 
     return (
       <div className="space-y-6">
-        <Link href={`/panel/clases/${curso.id}`} className="text-sm text-slate-500 hover:text-inst-700">
+        <Link
+          href={`/panel/clases/${curso.id}`}
+          className="text-sm text-slate-500 hover:text-inst-700"
+        >
           ← {curso.nombre}
         </Link>
 
@@ -223,7 +229,10 @@ export default async function TareaDetallePage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <Link href={`/panel/clases/${curso.id}`} className="text-sm text-slate-500 hover:text-inst-700">
+      <Link
+        href={`/panel/clases/${curso.id}`}
+        className="text-sm text-slate-500 hover:text-inst-700"
+      >
         ← {curso.nombre}
       </Link>
 
@@ -237,7 +246,8 @@ export default async function TareaDetallePage({ params }: Props) {
         </p>
         {vencida && !entrega ? (
           <p className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-700">
-            La fecha límite ya pasó. Puedes entregar, pero tu docente verá la entrega como extemporánea.
+            La fecha límite ya pasó. Puedes entregar, pero tu docente verá la entrega como
+            extemporánea.
           </p>
         ) : null}
         {tarea.instrucciones ? (
@@ -249,14 +259,17 @@ export default async function TareaDetallePage({ params }: Props) {
 
       {entrega?.calificacion != null ? (
         <div className="tarjeta border-l-4 border-l-inst-600 p-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-inst-700">Calificación</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-inst-700">
+            Calificación
+          </p>
           <p className="mt-1 text-3xl font-black text-inst-700">
             {entrega.calificacion}
             <span className="text-base text-slate-400">/{tarea.puntos}</span>
           </p>
           {entrega.retroalimentacion ? (
             <p className="mt-3 text-sm text-slate-600">
-              <strong className="text-slate-700">Retroalimentación:</strong> {entrega.retroalimentacion}
+              <strong className="text-slate-700">Retroalimentación:</strong>{" "}
+              {entrega.retroalimentacion}
             </p>
           ) : null}
         </div>

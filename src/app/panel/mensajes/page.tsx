@@ -98,7 +98,9 @@ export default async function MensajesPage() {
                         </form>
                       ) : null}
                     </div>
-                    <p className="mt-3 whitespace-pre-line text-sm text-slate-700">{mensaje.contenido}</p>
+                    <p className="mt-3 whitespace-pre-line text-sm text-slate-700">
+                      {mensaje.contenido}
+                    </p>
                   </article>
                 ))}
               </div>
@@ -116,7 +118,10 @@ export default async function MensajesPage() {
             ) : (
               <div className="space-y-3">
                 {enviados.map(({ mensaje, para, paraRol }) => (
-                  <article key={mensaje.id} className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                  <article
+                    key={mensaje.id}
+                    className="rounded-2xl border border-slate-200 bg-white/80 p-4"
+                  >
                     <p className="text-sm font-bold text-slate-900">{mensaje.asunto}</p>
                     <p className="text-xs text-slate-500">
                       Para: {para} · {paraRol} · {formatoFechaHora(mensaje.createdAt)}

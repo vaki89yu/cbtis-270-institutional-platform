@@ -22,13 +22,12 @@ export async function POST(request: Request) {
 
   try {
     const body = (await request.json()) as { email?: string };
-    email = String(body.email ?? "").trim().toLowerCase();
+    email = String(body.email ?? "")
+      .trim()
+      .toLowerCase();
 
     if (!email || !esCorreoInstitucional(email)) {
-      return Response.json(
-        { ok: false, error: "Escribe un correo válido." },
-        { status: 400 },
-      );
+      return Response.json({ ok: false, error: "Escribe un correo válido." }, { status: 400 });
     }
 
     const codigo = generarOtp();
@@ -41,11 +40,11 @@ export async function POST(request: Request) {
       console.warn("[OTP] demoSaveOtp falló:", (e as Error).message);
     }
 
-    // Respaldo de sesión: permite verificar el código aunque falle temporalmente la BD.
-    // Guardamos en dos cookies: una httpOnly y una accesible para debug
+    // Respaldo de corto plazo: permite verificar el código aunque la base de
+    // datos falle de forma momentánea.
     try {
       const jar = await cookies();
-      // Cookie httpOnly principal
+      // Copia principal, inaccesible para JavaScript.
       jar.set("otp_fallback", `${email}|${codigo}|${expiresAt}`, {
         httpOnly: true,
         sameSite: "lax",
@@ -53,7 +52,7 @@ export async function POST(request: Request) {
         path: "/",
         maxAge: 10 * 60,
       });
-      // Cookie no-httpOnly para que el cliente pueda ver si se guardó
+      // Copia legible por el cliente para los flujos que pierden la cookie httpOnly.
       jar.set("otp_fallback_client", `${email}|${codigo}|${expiresAt}`, {
         httpOnly: false,
         sameSite: "lax",
@@ -61,7 +60,6 @@ export async function POST(request: Request) {
         path: "/",
         maxAge: 10 * 60,
       });
-      console.log(`[OTP] Cookies guardadas para ${email}: ${codigo}`);
     } catch (cookieError) {
       console.warn("[OTP] Error guardando cookies:", (cookieError as Error).message);
     }
@@ -74,9 +72,11 @@ export async function POST(request: Request) {
         purpose: "registro",
         expiresAt: new Date(expiresAt),
       });
-      console.log(`[OTP] Guardado en DB: ${email} -> ${codigo}`);
     } catch (dbError) {
-      console.warn("OTP storage error (continuando en modo demo):", (dbError as Error).message?.slice(0, 200));
+      console.warn(
+        "OTP storage error (continuando en modo demo):",
+        (dbError as Error).message?.slice(0, 200),
+      );
     }
 
     try {
@@ -101,8 +101,7 @@ export async function POST(request: Request) {
         modo: "demo",
         codigo,
         message:
-          envio.message ||
-          "Modo demostración: usa el código que aparece abajo para continuar.",
+          envio.message || "Modo demostración: usa el código que aparece abajo para continuar.",
       });
     } catch (mailError) {
       console.error("OTP delivery error:", mailError);
@@ -149,8 +148,7 @@ export async function POST(request: Request) {
         sent: false,
         modo: "demo",
         codigo,
-        message:
-          "Modo demostración: usa el código que aparece abajo para continuar.",
+        message: "Modo demostración: usa el código que aparece abajo para continuar.",
       });
     } catch (fallbackError) {
       console.error("OTP fallback error:", fallbackError);

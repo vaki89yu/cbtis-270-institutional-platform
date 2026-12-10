@@ -76,7 +76,9 @@ export default async function CuestionariosPage() {
             <p className="mt-1 text-3xl font-black text-slate-900">{promedio ?? "—"}</p>
           </div>
           <div className="tarjeta p-5">
-            <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Intentos totales</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+              Intentos totales
+            </p>
             <p className="mt-1 text-3xl font-black text-slate-900">
               {resumen.reduce((a, r) => a + r.intentos, 0)}
             </p>
@@ -200,7 +202,9 @@ export default async function CuestionariosPage() {
                     {Math.floor(intento.duracionSeg / 60)}:
                     {String(intento.duracionSeg % 60).padStart(2, "0")}
                   </td>
-                  <td className="py-2 text-xs text-slate-400">{formatoFechaHora(intento.createdAt)}</td>
+                  <td className="py-2 text-xs text-slate-400">
+                    {formatoFechaHora(intento.createdAt)}
+                  </td>
                 </tr>
               ))}
               {filas.length === 0 ? (

@@ -33,12 +33,19 @@ import { registrarAuditoria } from "@/lib/auditoria";
  * `safeQuery` en `src/lib/consultas.ts`.
  */
 let avisoDado = false;
-async function consultaSegura<T>(consulta: () => Promise<T>, respaldo: T, etiqueta: string): Promise<T> {
+async function consultaSegura<T>(
+  consulta: () => Promise<T>,
+  respaldo: T,
+  etiqueta: string,
+): Promise<T> {
   try {
     return await consulta();
   } catch (error) {
     if (!avisoDado) {
-      console.warn("[rastreo] Sin base de datos, modo demo:", (error as Error).message?.slice(0, 160));
+      console.warn(
+        "[rastreo] Sin base de datos, modo demo:",
+        (error as Error).message?.slice(0, 160),
+      );
       avisoDado = true;
     }
     void etiqueta;
@@ -52,11 +59,7 @@ async function consultaSegura<T>(consulta: () => Promise<T>, respaldo: T, etique
 export async function siguienteFolio(modulo: number): Promise<string> {
   const anio = String(new Date().getFullYear()).slice(2);
   const existentes = await consultaSegura(
-    () =>
-      db
-        .select({ folio: shipments.folio })
-        .from(shipments)
-        .where(eq(shipments.modulo, modulo)),
+    () => db.select({ folio: shipments.folio }).from(shipments).where(eq(shipments.modulo, modulo)),
     [] as Array<{ folio: string }>,
     "siguienteFolio",
   );
@@ -83,26 +86,26 @@ export async function crearEmbarqueDesdeEscenario(params: {
       db
         .insert(shipments)
         .values({
-      folio,
-      titulo: escenario.titulo,
-      descripcion: escenario.descripcion,
-      modulo: escenario.modulo,
-      submodulo: escenario.submodulo,
-      origen: escenario.clave,
-      origenNombre: escenario.origen,
-      destinoNombre: escenario.destino,
-      carga: escenario.carga,
-      unidad: escenario.unidad,
-      ruta: escenario.ruta.map((p) => `${p.lat},${p.lng}`).join(";"),
-      distanciaKm: escenario.distanciaKm,
-      modo: escenario.modoSugerido,
-      estado: "programado",
-      progreso: 0,
-      latitud: escenario.ruta[0]?.lat ?? null,
-      longitud: escenario.ruta[0]?.lng ?? null,
-      velocidadKmh: escenario.velocidadKmh,
-      checkpointsPasados: "",
-      posicionEn: new Date(),
+          folio,
+          titulo: escenario.titulo,
+          descripcion: escenario.descripcion,
+          modulo: escenario.modulo,
+          submodulo: escenario.submodulo,
+          origen: escenario.clave,
+          origenNombre: escenario.origen,
+          destinoNombre: escenario.destino,
+          carga: escenario.carga,
+          unidad: escenario.unidad,
+          ruta: escenario.ruta.map((p) => `${p.lat},${p.lng}`).join(";"),
+          distanciaKm: escenario.distanciaKm,
+          modo: escenario.modoSugerido,
+          estado: "programado",
+          progreso: 0,
+          latitud: escenario.ruta[0]?.lat ?? null,
+          longitud: escenario.ruta[0]?.lng ?? null,
+          velocidadKmh: escenario.velocidadKmh,
+          checkpointsPasados: "",
+          posicionEn: new Date(),
           docenteId,
           courseId,
         })
@@ -117,26 +120,26 @@ export async function crearEmbarqueDesdeEscenario(params: {
   await consultaSegura(
     () =>
       db.insert(shipmentEvents).values([
-    {
-      shipmentId: creado.id,
-      tipo: "estado",
-      titulo: "Embarque creado",
-      detalle: `${escenario.origen} → ${escenario.destino}. ${escenario.carga}.`,
-      latitud: escenario.ruta[0]?.lat ?? null,
-      longitud: escenario.ruta[0]?.lng ?? null,
-      registradoPorId: docenteId,
-      registradoPorNombre: docenteNombre,
-    },
-    ...escenario.ruta
-      .filter((p) => p.tipo === "checkpoint" || p.tipo === "destino")
-      .map((p) => ({
-        shipmentId: creado.id,
-        tipo: "checkpoint",
-        titulo: `Checkpoint programado: ${p.nombre}`,
-        detalle: p.nota ?? "Punto de control definido en la ruta planeada.",
-              latitud: p.lat,
-              longitud: p.lng,
-            })),
+        {
+          shipmentId: creado.id,
+          tipo: "estado",
+          titulo: "Embarque creado",
+          detalle: `${escenario.origen} → ${escenario.destino}. ${escenario.carga}.`,
+          latitud: escenario.ruta[0]?.lat ?? null,
+          longitud: escenario.ruta[0]?.lng ?? null,
+          registradoPorId: docenteId,
+          registradoPorNombre: docenteNombre,
+        },
+        ...escenario.ruta
+          .filter((p) => p.tipo === "checkpoint" || p.tipo === "destino")
+          .map((p) => ({
+            shipmentId: creado.id,
+            tipo: "checkpoint",
+            titulo: `Checkpoint programado: ${p.nombre}`,
+            detalle: p.nota ?? "Punto de control definido en la ruta planeada.",
+            latitud: p.lat,
+            longitud: p.lng,
+          })),
       ]),
     null,
     "eventosIniciales",
@@ -208,8 +211,13 @@ export async function embarquesDelAlumno(studentId: number) {
   const modulos = new Set(
     aulas.map((a) => a.modulo).filter((m): m is number => typeof m === "number"),
   );
-  const todos = await consultaSegura(() => db.select().from(shipments), [] as Shipment[], "embarquesDelAlumno");
-  if (modulos.size === 0) return todos.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  const todos = await consultaSegura(
+    () => db.select().from(shipments),
+    [] as Shipment[],
+    "embarquesDelAlumno",
+  );
+  if (modulos.size === 0)
+    return todos.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
   return todos
     .filter((e) => modulos.has(e.modulo))
     .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
@@ -262,7 +270,9 @@ export function estadoDeRastreo(emb: Shipment): EstadoRastreo {
   const ruta = puntosDeRuta(emb);
   const total = kilometrajeDeRuta(ruta);
   const avances = avancesDeCheckpoints(ruta);
-  const siguiente = ruta.findIndex((p, i) => (p.tipo === "checkpoint" || p.tipo === "destino") && avances[i] > emb.progreso);
+  const siguiente = ruta.findIndex(
+    (p, i) => (p.tipo === "checkpoint" || p.tipo === "destino") && avances[i] > emb.progreso,
+  );
 
   let kmFaltantes = 0;
   if (siguiente > 0) {
@@ -343,7 +353,8 @@ export async function avanzarSimulacion(emb: Shipment): Promise<EstadoRastreo> {
       shipmentId: emb.id,
       tipo: "checkpoint",
       titulo: `Checkpoint alcanzado: ${p.nombre}`,
-      detalle: p.nota ?? `Kilómetro ${Math.round(kilometrajeDeRuta(ruta) * avances[indice])} de la ruta.`,
+      detalle:
+        p.nota ?? `Kilómetro ${Math.round(kilometrajeDeRuta(ruta) * avances[indice])} de la ruta.`,
       latitud: p.lat,
       longitud: p.lng,
     });
@@ -365,12 +376,12 @@ export async function avanzarSimulacion(emb: Shipment): Promise<EstadoRastreo> {
       db
         .update(shipments)
         .set({
-      progreso: nuevoProgreso,
-      latitud: punto?.lat ?? emb.latitud,
-      longitud: punto?.lng ?? emb.longitud,
-      estado: llego ? "entregado" : "en_transito",
-      posicionEn: new Date(),
-      checkpointsPasados: [...yaPasados, ...nuevosPasados].join(","),
+          progreso: nuevoProgreso,
+          latitud: punto?.lat ?? emb.latitud,
+          longitud: punto?.lng ?? emb.longitud,
+          estado: llego ? "entregado" : "en_transito",
+          posicionEn: new Date(),
+          checkpointsPasados: [...yaPasados, ...nuevosPasados].join(","),
         })
         .where(eq(shipments.id, emb.id)),
     null,
@@ -378,7 +389,11 @@ export async function avanzarSimulacion(emb: Shipment): Promise<EstadoRastreo> {
   );
 
   if (eventos.length > 0) {
-    await consultaSegura(() => db.insert(shipmentEvents).values(eventos), null, "eventosSimulacion");
+    await consultaSegura(
+      () => db.insert(shipmentEvents).values(eventos),
+      null,
+      "eventosSimulacion",
+    );
   }
 
   if (llego) {
@@ -426,12 +441,18 @@ export async function registrarPosicionReal(params: {
 }): Promise<EstadoRastreo> {
   const { emb, lat, lng, velocidad, usuarioId, usuarioNombre } = params;
 
-  const anterior = emb.latitud !== null && emb.longitud !== null
-    ? { lat: emb.latitud, lng: emb.longitud, en: emb.posicionEn ?? emb.createdAt }
-    : null;
+  const anterior =
+    emb.latitud !== null && emb.longitud !== null
+      ? { lat: emb.latitud, lng: emb.longitud, en: emb.posicionEn ?? emb.createdAt }
+      : null;
 
   const segundos = anterior ? (Date.now() - new Date(anterior.en).getTime()) / 1000 : Infinity;
-  const metros = anterior ? distanciaKm({ nombre: "a", lat: anterior.lat, lng: anterior.lng, tipo: "paso" }, { nombre: "b", lat, lng, tipo: "paso" }) * 1000 : Infinity;
+  const metros = anterior
+    ? distanciaKm(
+        { nombre: "a", lat: anterior.lat, lng: anterior.lng, tipo: "paso" },
+        { nombre: "b", lat, lng, tipo: "paso" },
+      ) * 1000
+    : Infinity;
   const convieneRegistrar = segundos >= 60 || metros >= 300;
 
   const ruta = puntosDeRuta(emb);
@@ -443,12 +464,12 @@ export async function registrarPosicionReal(params: {
       db
         .update(shipments)
         .set({
-      latitud: lat,
-      longitud: lng,
-      velocidadKmh: Math.max(0, Math.round(velocidad)),
-      progreso: progresoReal,
-      estado: llego ? "entregado" : "en_transito",
-      posicionEn: new Date(),
+          latitud: lat,
+          longitud: lng,
+          velocidadKmh: Math.max(0, Math.round(velocidad)),
+          progreso: progresoReal,
+          estado: llego ? "entregado" : "en_transito",
+          posicionEn: new Date(),
         })
         .where(eq(shipments.id, emb.id)),
     null,
@@ -459,14 +480,14 @@ export async function registrarPosicionReal(params: {
     await consultaSegura(
       () =>
         db.insert(shipmentEvents).values({
-      shipmentId: emb.id,
-      tipo: llego ? "entrega" : "posicion",
-      titulo: llego ? "Llegada registrada por GPS" : "Posición recibida del operador",
-      detalle: `GPS real: ${lat.toFixed(5)}, ${lng.toFixed(5)} · ${Math.round(velocidad)} km/h · precisión reportada por el dispositivo.`,
-      latitud: lat,
-      longitud: lng,
-      registradoPorId: usuarioId,
-      registradoPorNombre: usuarioNombre,
+          shipmentId: emb.id,
+          tipo: llego ? "entrega" : "posicion",
+          titulo: llego ? "Llegada registrada por GPS" : "Posición recibida del operador",
+          detalle: `GPS real: ${lat.toFixed(5)}, ${lng.toFixed(5)} · ${Math.round(velocidad)} km/h · precisión reportada por el dispositivo.`,
+          latitud: lat,
+          longitud: lng,
+          registradoPorId: usuarioId,
+          registradoPorNombre: usuarioNombre,
         }),
       null,
       "eventoPosicion",
@@ -482,7 +503,14 @@ export async function registrarPosicionReal(params: {
     });
   }
 
-  return estadoDeRastreo({ ...emb, latitud: lat, longitud: lng, progreso: progresoReal, velocidadKmh: Math.round(velocidad), estado: llego ? "entregado" : "en_transito" });
+  return estadoDeRastreo({
+    ...emb,
+    latitud: lat,
+    longitud: lng,
+    progreso: progresoReal,
+    velocidadKmh: Math.round(velocidad),
+    estado: llego ? "entregado" : "en_transito",
+  });
 }
 
 /** Progreso sobre la ruta planeada más cercano a la posición real recibida. */

@@ -227,10 +227,14 @@ export async function marcarMiAsistenciaAction(formData: FormData) {
     const tecleado = String(formData.get("codigo") ?? "").replace(/\D/g, "");
     if (tecleado !== sesion.codigo) {
       const jar = await cookies();
-      jar.set("cbtis270_asistencia_aviso", "Ese código no coincide con el que proyectó tu docente.", {
-        path: "/",
-        maxAge: 15,
-      });
+      jar.set(
+        "cbtis270_asistencia_aviso",
+        "Ese código no coincide con el que proyectó tu docente.",
+        {
+          path: "/",
+          maxAge: 15,
+        },
+      );
       refrescar(courseId);
       return;
     }
@@ -431,7 +435,6 @@ export async function entregarEvidenciaAction(formData: FormData) {
 
   refrescar(courseId);
 }
-
 
 /**
  * Recordatorio de entrega: avisa a los alumnos del aula que todavía no han
@@ -814,7 +817,9 @@ const PASO_ENTRE_ACTIVIDADES_DIAS = 2;
 
 function fechaEnCascada(parcial: number, indice: number): Date {
   const base = new Date();
-  base.setDate(base.getDate() + (ARRANQUE_PARCIAL[parcial] ?? 7) + indice * PASO_ENTRE_ACTIVIDADES_DIAS);
+  base.setDate(
+    base.getDate() + (ARRANQUE_PARCIAL[parcial] ?? 7) + indice * PASO_ENTRE_ACTIVIDADES_DIAS,
+  );
   base.setHours(23, 59, 0, 0);
   return base;
 }
@@ -1023,17 +1028,25 @@ export async function publicarTodoElMaterialAction(formData: FormData) {
   });
 
   const jar = await cookies();
-  jar.set("cbtis270_carga_aviso", `${material.total} materiales del módulo publicados para el grupo.`, {
-    path: "/",
-    maxAge: 25,
-  });
+  jar.set(
+    "cbtis270_carga_aviso",
+    `${material.total} materiales del módulo publicados para el grupo.`,
+    {
+      path: "/",
+      maxAge: 25,
+    },
+  );
 
   refrescar(courseId);
 }
 
 /** Fecha corta para los avisos: "07 oct 2026". */
 function formatoFechaCorta(fecha: Date): string {
-  return new Intl.DateTimeFormat("es-MX", { day: "2-digit", month: "short", year: "numeric" }).format(fecha);
+  return new Intl.DateTimeFormat("es-MX", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(fecha);
 }
 
 /* ------------------------------ EMPEZAR CLASE ------------------------------ */

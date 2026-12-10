@@ -45,7 +45,10 @@ const COLOR_ESTADO: Record<string, string> = {
 };
 
 /** Distancia en km entre dos coordenadas (Haversine). */
-function distancia(a: PuntoDelMapa | { lat: number; lng: number }, b: { lat: number; lng: number }) {
+function distancia(
+  a: PuntoDelMapa | { lat: number; lng: number },
+  b: { lat: number; lng: number },
+) {
   const R = 6371;
   const dLat = ((b.lat - a.lat) * Math.PI) / 180;
   const dLng = ((b.lng - a.lng) * Math.PI) / 180;
@@ -158,9 +161,10 @@ export function MapaRastreo({
 
         const destino = ruta[ruta.length - 1];
         const inicio = ruta[0];
-        const centro = destino && inicio
-          ? { lat: (inicio.lat + destino.lat) / 2, lng: (inicio.lng + destino.lng) / 2 }
-          : { lat: 28.6, lng: -106.1 };
+        const centro =
+          destino && inicio
+            ? { lat: (inicio.lat + destino.lat) / 2, lng: (inicio.lng + destino.lng) / 2 }
+            : { lat: 28.6, lng: -106.1 };
 
         const instancia = L.map(contenedor.current, {
           center: [centro.lat, centro.lng],
@@ -182,9 +186,11 @@ export function MapaRastreo({
         ).addTo(instancia);
 
         // Recorrido ya hecho, en color
-        lineaRecorrida.current = L.polyline([], { color: "#1d5bd5", weight: 5, opacity: 0.95 }).addTo(
-          instancia,
-        );
+        lineaRecorrida.current = L.polyline([], {
+          color: "#1d5bd5",
+          weight: 5,
+          opacity: 0.95,
+        }).addTo(instancia);
 
         // Origen, checkpoints y destino
         ruta.forEach((punto) => {
@@ -398,14 +404,20 @@ export function MapaRastreo({
           <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Avance</p>
           <p className="text-xl font-black text-slate-900">{porcentaje}%</p>
           <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-            <div className="h-full rounded-full bg-inst-600 transition-all" style={{ width: `${porcentaje}%` }} />
+            <div
+              className="h-full rounded-full bg-inst-600 transition-all"
+              style={{ width: `${porcentaje}%` }}
+            />
           </div>
         </div>
         <div className="rounded-xl border border-slate-200 p-3">
           <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Kilómetros</p>
           <p className="text-xl font-black text-slate-900">
             {estado.kilometroActual}
-            <span className="text-sm font-bold text-slate-400"> / {estado.kilometrajeTotal} km</span>
+            <span className="text-sm font-bold text-slate-400">
+              {" "}
+              / {estado.kilometrajeTotal} km
+            </span>
           </p>
         </div>
         <div className="rounded-xl border border-slate-200 p-3">
@@ -419,7 +431,9 @@ export function MapaRastreo({
           </p>
         </div>
         <div className="rounded-xl border border-slate-200 p-3">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Próximo punto</p>
+          <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
+            Próximo punto
+          </p>
           <p className="truncate text-sm font-black text-slate-900">
             {estado.proximoCheckpoint?.nombre ?? "Destino alcanzado"}
           </p>
@@ -432,11 +446,7 @@ export function MapaRastreo({
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => void consultar()}
-          className="btn-mini"
-        >
+        <button type="button" onClick={() => void consultar()} className="btn-mini">
           Actualizar ahora
         </button>
         <button

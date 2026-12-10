@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useValorAlmacenado } from "@/lib/hooks/use-valor-almacenado";
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -10,7 +11,7 @@ type BeforeInstallPromptEvent = Event & {
 export function RegistrarPwa() {
   const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [instalada, setInstalada] = useState(false);
-  const [oculto, setOculto] = useState(false);
+  const [oculto, setOculto] = useValorAlmacenado("session", "cbtis270_pwa_oculto");
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
@@ -23,13 +24,10 @@ export function RegistrarPwa() {
     };
     const alInstalar = () => setInstalada(true);
 
+    // Dentro de la aplicación instalada el navegador nunca ofrece la
+    // instalación, así que basta con escuchar los eventos del ciclo de vida.
     window.addEventListener("beforeinstallprompt", alPrompt);
     window.addEventListener("appinstalled", alInstalar);
-
-    if (window.matchMedia("(display-mode: standalone)").matches) setInstalada(true);
-    try {
-      if (sessionStorage.getItem("cbtis270_pwa_oculto") === "1") setOculto(true);
-    } catch {}
 
     return () => {
       window.removeEventListener("beforeinstallprompt", alPrompt);
@@ -65,12 +63,7 @@ export function RegistrarPwa() {
             </button>
             <button
               type="button"
-              onClick={() => {
-                try {
-                  sessionStorage.setItem("cbtis270_pwa_oculto", "1");
-                } catch {}
-                setOculto(true);
-              }}
+              onClick={() => setOculto(true)}
               className="rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-100"
             >
               Ahora no

@@ -14,17 +14,20 @@ const competencias = [
   {
     nombre: "Cadena de suministro",
     imagen: "/images/competencia-cadena-suministro.jpg",
-    texto: "Planeación integral del flujo de materiales, información y recursos desde el proveedor hasta el cliente final.",
+    texto:
+      "Planeación integral del flujo de materiales, información y recursos desde el proveedor hasta el cliente final.",
   },
   {
     nombre: "Almacenes e inventarios",
     imagen: "/images/competencia-almacen.jpg",
-    texto: "Recepción, acomodo, picking, conteo cíclico y control de existencias con métodos PEPS, UEPS y ABC.",
+    texto:
+      "Recepción, acomodo, picking, conteo cíclico y control de existencias con métodos PEPS, UEPS y ABC.",
   },
   {
     nombre: "Transporte y distribución",
     imagen: "/images/competencia-transporte.jpg",
-    texto: "Selección de modos de transporte, diseño de rutas, consolidación de carga y última milla.",
+    texto:
+      "Selección de modos de transporte, diseño de rutas, consolidación de carga y última milla.",
   },
   {
     nombre: "Compras y abastecimiento",
@@ -34,7 +37,8 @@ const competencias = [
   {
     nombre: "Comercio exterior",
     imagen: "/images/competencia-comercio-exterior.jpg",
-    texto: "INCOTERMS, pedimentos, regímenes aduaneros y documentación de importación y exportación.",
+    texto:
+      "INCOTERMS, pedimentos, regímenes aduaneros y documentación de importación y exportación.",
   },
   {
     nombre: "Logística sustentable",
@@ -51,8 +55,6 @@ const salidas = [
   "Coordinador junior de última milla",
   "Analista de indicadores logísticos",
 ];
-
-
 
 export default async function HomePage() {
   const banner = await obtenerBanner();
@@ -226,8 +228,8 @@ export default async function HomePage() {
                 <p className="mt-3 text-sm text-inst-100/85 sm:text-base">
                   Al concluir el bachillerato obtienes certificado de bachiller y título de{" "}
                   <strong className="text-white">Técnico en Logística</strong>, con competencias
-                  aplicables en centros de distribución, transportistas, agencias aduanales, comercio
-                  y manufactura.
+                  aplicables en centros de distribución, transportistas, agencias aduanales,
+                  comercio y manufactura.
                 </p>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
                   {salidas.map((salida) => (
@@ -235,7 +237,10 @@ export default async function HomePage() {
                       key={salida}
                       className="tarjeta-azul rounded-xl px-4 py-3 text-sm font-medium text-white"
                     >
-                      <span aria-hidden className="mr-2.5 inline-block h-1.5 w-1.5 rounded-full bg-sky-300 align-middle" />
+                      <span
+                        aria-hidden
+                        className="mr-2.5 inline-block h-1.5 w-1.5 rounded-full bg-sky-300 align-middle"
+                      />
                       {salida}
                     </div>
                   ))}
@@ -253,8 +258,8 @@ export default async function HomePage() {
                 ¿Listo para iniciar tu clase de logística?
               </h2>
               <p className="max-w-xl text-sm text-sky-50/90">
-                Docentes: habilita el aula de tu submódulo en menos de un minuto. Alumnos: inscríbete y
-                consulta tus prácticas y evidencias pendientes.
+                Docentes: habilita el aula de tu submódulo en menos de un minuto. Alumnos:
+                inscríbete y consulta tus prácticas y evidencias pendientes.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
                 <Link href="/login" className="btn-oro px-6 py-3">

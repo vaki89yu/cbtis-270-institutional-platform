@@ -41,7 +41,6 @@ export function AccesoGoogle({
   }
 
   async function enviarCodigo(correo: string) {
-    console.log("[AccesoGoogle] Enviando OTP a:", correo);
     setOtpError("");
     setOtpMsg("");
     setCodigoDemo("");
@@ -58,7 +57,6 @@ export function AccesoGoogle({
         body: JSON.stringify({ email: correo }),
         credentials: "same-origin",
       });
-      console.log("[AccesoGoogle] Status:", res.status);
       const data = (await res.json()) as {
         ok?: boolean;
         error?: string;
@@ -66,7 +64,6 @@ export function AccesoGoogle({
         modo?: string;
         codigo?: string;
       };
-      console.log("[AccesoGoogle] Data:", data);
       if (!res.ok || !data.ok) {
         setOtpError(data.error ?? "No se pudo generar el código. Intenta con otro correo.");
         setCodigoDemo("");
@@ -77,7 +74,7 @@ export function AccesoGoogle({
         setOtpMsg(
           data.modo === "demo"
             ? `Código demo: ${data.codigo}. Úsalo abajo para continuar.`
-            : data.message ?? "Código enviado. Revisa tu correo.",
+            : (data.message ?? "Código enviado. Revisa tu correo."),
         );
       } else {
         setCodigoDemo("");
@@ -127,7 +124,8 @@ export function AccesoGoogle({
             />
           </label>
           <p className="text-xs text-slate-500">
-            Al pulsar enviar código, lo recibirás en tu correo y tu cuenta se guardará en este dispositivo. En modo demo el código aparece aquí.
+            Al pulsar enviar código, lo recibirás en tu correo y tu cuenta se guardará en este
+            dispositivo. En modo demo el código aparece aquí.
           </p>
           <button
             type="button"
@@ -144,8 +142,16 @@ export function AccesoGoogle({
               </span>
             )}
           </button>
-          {otpError ? <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-bold text-rose-700">{otpError}</p> : null}
-          {otpMsg ? <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-800">{otpMsg}</p> : null}
+          {otpError ? (
+            <p className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-bold text-rose-700">
+              {otpError}
+            </p>
+          ) : null}
+          {otpMsg ? (
+            <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-800">
+              {otpMsg}
+            </p>
+          ) : null}
           {codigoDemo ? (
             <div className="rounded-xl border-2 border-blue-300 bg-blue-50 px-4 py-4">
               <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-700">
@@ -153,7 +159,9 @@ export function AccesoGoogle({
                 Código generado
               </p>
               <div className="mt-2 flex items-center justify-between gap-3">
-                <span className="text-3xl font-black tracking-[0.3em] text-blue-900">{codigoDemo}</span>
+                <span className="text-3xl font-black tracking-[0.3em] text-blue-900">
+                  {codigoDemo}
+                </span>
                 <button
                   type="button"
                   onClick={() => autocompletar(codigoDemo)}
@@ -177,7 +185,11 @@ export function AccesoGoogle({
               placeholder="123456"
             />
           </label>
-          {estado.error ? <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700">{estado.error}</p> : null}
+          {estado.error ? (
+            <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700">
+              {estado.error}
+            </p>
+          ) : null}
           <button
             type="submit"
             onClick={() => {

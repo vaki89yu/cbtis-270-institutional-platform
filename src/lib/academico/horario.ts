@@ -37,7 +37,10 @@ export function textoHorario(h: HorarioAula): string | null {
 export function esHoyDiaDeClase(h: HorarioAula, ahora = new Date()): boolean {
   if (!h.dias) return false;
   const hoy = String(ahora.getDay()); // 0=domingo
-  return h.dias.split(",").map((d) => d.trim()).includes(hoy);
+  return h.dias
+    .split(",")
+    .map((d) => d.trim())
+    .includes(hoy);
 }
 
 /** Minutos que faltan para que empiece (negativo si ya empezó). null si no aplica hoy. */

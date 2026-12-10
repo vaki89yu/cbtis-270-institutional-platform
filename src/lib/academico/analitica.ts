@@ -93,7 +93,10 @@ function intentosDemo(): IntentoGuardado[] {
   }));
 }
 
-export async function intentosParaAnalitica(actor: { id: number; rol: string }): Promise<IntentoGuardado[]> {
+export async function intentosParaAnalitica(actor: {
+  id: number;
+  rol: string;
+}): Promise<IntentoGuardado[]> {
   try {
     if (actor.rol === "docente") {
       const { filas } = await resultadosPorDocente(actor.id);

@@ -70,7 +70,8 @@ export function BusquedaGlobal() {
         setGrupos(Array.isArray(datos.grupos) ? datos.grupos : []);
         setActivo(0);
       } catch (evento) {
-        if ((evento as Error).name !== "AbortError") setError("No se pudo buscar. Intenta de nuevo.");
+        if ((evento as Error).name !== "AbortError")
+          setError("No se pudo buscar. Intenta de nuevo.");
       } finally {
         setCargando(false);
       }
@@ -98,7 +99,9 @@ export function BusquedaGlobal() {
       setActivo((previo) => (planos.length === 0 ? 0 : (previo + 1) % planos.length));
     } else if (evento.key === "ArrowUp") {
       evento.preventDefault();
-      setActivo((previo) => (planos.length === 0 ? 0 : (previo - 1 + planos.length) % planos.length));
+      setActivo((previo) =>
+        planos.length === 0 ? 0 : (previo - 1 + planos.length) % planos.length,
+      );
     } else if (evento.key === "Enter") {
       evento.preventDefault();
       navegar(planos[activo]);
@@ -189,9 +192,13 @@ export function BusquedaGlobal() {
                             <span className="block truncate text-sm font-semibold text-slate-800">
                               {item.titulo}
                             </span>
-                            <span className="block truncate text-xs text-slate-500">{item.detalle}</span>
+                            <span className="block truncate text-xs text-slate-500">
+                              {item.detalle}
+                            </span>
                           </span>
-                          <span className="shrink-0 text-[11px] font-bold text-inst-600">Abrir</span>
+                          <span className="shrink-0 text-[11px] font-bold text-inst-600">
+                            Abrir
+                          </span>
                         </button>
                       );
                     })}

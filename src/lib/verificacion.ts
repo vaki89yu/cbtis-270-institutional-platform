@@ -23,8 +23,8 @@ async function enviarResend(para: string, codigo: string, apiKey: string) {
     },
     body: JSON.stringify({
       from: process.env.SMTP_FROM || "CBTIS 270 Logística <onboarding@resend.dev>",
-      // Nota: en modo pruebas Resend solo entrega al dueño de la cuenta
-      // (jvaca6304@gmail.com). Para enviar a cualquier destinatario hay que
+      // Con una cuenta de Resend sin dominio verificado, el servicio sólo
+      // entrega al correo del titular. Para el resto de destinatarios hay que
       // verificar un dominio en resend.com/domains.
       to: [para],
       subject: plantilla.asunto,
@@ -38,24 +38,29 @@ async function enviarResend(para: string, codigo: string, apiKey: string) {
 async function enviarFormSubmit(para: string, codigo: string, origin: string) {
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(para)}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      Origin: origin,
-      Referer: `${origin}/`,
-    },
-    body: JSON.stringify({
-      name: "CBTIS 270 · Logística",
-      _subject: "Código de verificación CBTIS 270",
-      _template: "box",
-      _captcha: "false",
-      mensaje: `Tu código de verificación de la plataforma de Logística es: ${codigo}. Expira en 10 minutos. Si no lo pediste, ignora este correo.`,
-    }),
-  });
-    const json = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Origin: origin,
+        Referer: `${origin}/`,
+      },
+      body: JSON.stringify({
+        name: "CBTIS 270 · Logística",
+        _subject: "Código de verificación CBTIS 270",
+        _template: "box",
+        _captcha: "false",
+        mensaje: `Tu código de verificación de la plataforma de Logística es: ${codigo}. Expira en 10 minutos. Si no lo pediste, ignora este correo.`,
+      }),
+    });
+    const json = (await res.json().catch(() => ({}))) as {
+      success?: string | boolean;
+      message?: string;
+    };
     const success = json.success === true || json.success === "true";
-    const activation = String(json.message ?? "").toLowerCase().includes("activation");
+    const activation = String(json.message ?? "")
+      .toLowerCase()
+      .includes("activation");
     return { ok: success || activation, activation };
   } catch (error) {
     console.error("FormSubmit OTP error:", error);
@@ -86,7 +91,11 @@ export async function enviarOtpReal({
     try {
       const ok = await enviarResend(email, codigo, settings.resendApiKey);
       if (ok) {
-        return { sent: true, modo: "real", message: `Código enviado a ${email}. Revisa bandeja de entrada y spam.` };
+        return {
+          sent: true,
+          modo: "real",
+          message: `Código enviado a ${email}. Revisa bandeja de entrada y spam.`,
+        };
       }
     } catch (error) {
       console.error("Resend OTP error:", error);
@@ -100,12 +109,20 @@ export async function enviarOtpReal({
     console.error("SMTP OTP error:", error);
   }
   if (smtp.sent) {
-    return { sent: true, modo: "real", message: `Código enviado a ${email}. Revisa bandeja de entrada y spam.` };
+    return {
+      sent: true,
+      modo: "real",
+      message: `Código enviado a ${email}. Revisa bandeja de entrada y spam.`,
+    };
   }
 
   const form = await enviarFormSubmit(email, codigo, origin);
   if (form.ok && !form.activation) {
-    return { sent: true, modo: "real", message: `Código enviado a ${email}. Revisa bandeja de entrada y spam.` };
+    return {
+      sent: true,
+      modo: "real",
+      message: `Código enviado a ${email}. Revisa bandeja de entrada y spam.`,
+    };
   }
 
   // Sin proveedor de correo configurado: modo demo, el código se muestra en pantalla.

@@ -1,6 +1,11 @@
 import { getCurrentUser } from "@/lib/auth";
 import { registrarAuditoria } from "@/lib/auditoria";
-import { datosConstancia, folioDe, tipoConstanciaValido, type TipoConstancia } from "@/lib/constancias";
+import {
+  datosConstancia,
+  folioDe,
+  tipoConstanciaValido,
+  type TipoConstancia,
+} from "@/lib/constancias";
 import { generarConstanciaEstudiosPdf, generarKardexPdf } from "@/lib/formatos/constancia";
 import { puedeVerDocumentoAlumno } from "@/lib/permisos-documentos";
 

@@ -150,7 +150,8 @@ function consultarDemo(filtros: FiltrosBitacora): ResultadoBitacora {
     if (desde && registro.createdAt < desde) return false;
     if (hasta && registro.createdAt >= hasta) return false;
     if (q) {
-      const texto = `${registro.actor ?? ""} ${registro.accion} ${registro.entidad ?? ""} ${registro.detalle ?? ""}`.toLowerCase();
+      const texto =
+        `${registro.actor ?? ""} ${registro.accion} ${registro.entidad ?? ""} ${registro.detalle ?? ""}`.toLowerCase();
       if (!texto.includes(q)) return false;
     }
     return true;
@@ -231,8 +232,7 @@ export async function consultarBitacora(filtros: FiltrosBitacora): Promise<Resul
       acciones: acciones
         .filter((a) => Boolean(a.valor))
         .map((a) => ({ valor: a.valor, total: a.total })),
-      entidades: entidades
-        .filter((e): e is { valor: string; total: number } => Boolean(e.valor)),
+      entidades: entidades.filter((e): e is { valor: string; total: number } => Boolean(e.valor)),
       actores: actoresFila?.total ?? 0,
     };
   } catch {

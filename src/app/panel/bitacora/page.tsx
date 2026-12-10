@@ -45,7 +45,9 @@ export default async function BitacoraPage({ searchParams }: Props) {
     return `/panel/bitacora?${busqueda.toString()}`;
   };
 
-  const hayFiltros = Boolean(filtros.q || filtros.accion || filtros.entidad || filtros.desde || filtros.hasta);
+  const hayFiltros = Boolean(
+    filtros.q || filtros.accion || filtros.entidad || filtros.desde || filtros.hasta,
+  );
 
   return (
     <div className="space-y-6">
@@ -56,8 +58,8 @@ export default async function BitacoraPage({ searchParams }: Props) {
             Bitácora de auditoría
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-slate-500">
-            Quién habilitó un formato, quién cambió una calificación, quién exportó qué y cuándo.
-            Es el registro que se revisa cuando alguien pregunta «¿quién modificó esto?».
+            Quién habilitó un formato, quién cambió una calificación, quién exportó qué y cuándo. Es
+            el registro que se revisa cuando alguien pregunta «¿quién modificó esto?».
           </p>
         </div>
         <BotonExportar
@@ -85,7 +87,9 @@ export default async function BitacoraPage({ searchParams }: Props) {
           <p className="mt-0.5 text-xs text-slate-500">usuarios que han dejado huella</p>
         </div>
         <div className="tarjeta p-5">
-          <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Acciones distintas</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+            Acciones distintas
+          </p>
           <p className="mt-1 text-3xl font-black text-slate-900">{data.acciones.length}</p>
           <p className="mt-0.5 text-xs text-slate-500">tipos de operación registrados</p>
         </div>
@@ -96,7 +100,10 @@ export default async function BitacoraPage({ searchParams }: Props) {
         </div>
       </div>
 
-      <form className="tarjeta grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-6" action="/panel/bitacora">
+      <form
+        className="tarjeta grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-6"
+        action="/panel/bitacora"
+      >
         <label className="lg:col-span-2">
           <span className="mb-1.5 block text-[11px] font-black uppercase tracking-wide text-slate-500">
             Buscar

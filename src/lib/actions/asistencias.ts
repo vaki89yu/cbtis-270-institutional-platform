@@ -3,13 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
-import {
-  attendances,
-  attendanceJustifications,
-  courses,
-  enrollments,
-  users,
-} from "@/db/schema";
+import { attendances, attendanceJustifications, courses, enrollments, users } from "@/db/schema";
 import { registrarAuditoria } from "@/lib/auditoria";
 import { requireRole, requireUser } from "@/lib/guards";
 import { crearNotificacion, registrarActividad } from "@/lib/notificaciones";
@@ -29,11 +23,7 @@ export async function registrarAsistenciaLoteAction(
     return { error: "Selecciona una fecha válida para el pase de lista." };
   }
 
-  const [curso] = await db
-    .select()
-    .from(courses)
-    .where(eq(courses.id, courseId))
-    .limit(1);
+  const [curso] = await db.select().from(courses).where(eq(courses.id, courseId)).limit(1);
 
   if (!curso) return { error: "Aula no encontrada." };
   if (user.rol !== "admin" && curso.docenteId !== user.id) {
@@ -99,11 +89,7 @@ export async function solicitarJustificanteAction(
     return { error: "Completa la fecha y explica el motivo del justificante." };
   }
 
-  const [curso] = await db
-    .select()
-    .from(courses)
-    .where(eq(courses.id, courseId))
-    .limit(1);
+  const [curso] = await db.select().from(courses).where(eq(courses.id, courseId)).limit(1);
 
   if (!curso) return { error: "Asignatura no válida." };
 
@@ -182,7 +168,10 @@ export async function resolverJustificanteAction(formData: FormData) {
       })
       .onConflictDoUpdate({
         target: [attendances.courseId, attendances.studentId, attendances.fecha],
-        set: { estado: "justificado", observacion: "Justificante escolar aprobado por el docente." },
+        set: {
+          estado: "justificado",
+          observacion: "Justificante escolar aprobado por el docente.",
+        },
       });
   }
 

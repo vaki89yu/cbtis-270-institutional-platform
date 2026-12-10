@@ -49,7 +49,6 @@ export function SessionSync() {
     if (sesionCerrada) {
       purgarSesionLocal();
       borrarCookieCliente(COOKIE_LOGOUT);
-      console.log("[SessionSync] Sesión cerrada por el servidor: copia local purgada");
       return;
     }
 
@@ -60,9 +59,8 @@ export function SessionSync() {
       const urlHint = url.searchParams.get("session_hint") || url.searchParams.get("hint");
       if (urlToken) {
         localStorage.setItem("cbtis270_session", urlToken);
-        document.cookie = `cbtis270_session_client=${urlToken}; path=/; max-age=${14*24*60*60}; SameSite=None; Secure`;
-        document.cookie = `cbtis270_session=${urlToken}; path=/; max-age=${14*24*60*60}; SameSite=None; Secure`;
-        console.log("[SessionSync] Token recuperado de URL y guardado");
+        document.cookie = `cbtis270_session_client=${urlToken}; path=/; max-age=${14 * 24 * 60 * 60}; SameSite=None; Secure`;
+        document.cookie = `cbtis270_session=${urlToken}; path=/; max-age=${14 * 24 * 60 * 60}; SameSite=None; Secure`;
         url.searchParams.delete("session_token");
         url.searchParams.delete("token");
         url.searchParams.delete("session_hint");
@@ -71,15 +69,15 @@ export function SessionSync() {
       }
       if (urlHint) {
         localStorage.setItem("cbtis270_session_hint", urlHint);
-        document.cookie = `cbtis270_session_hint_client=${urlHint}; path=/; max-age=${14*24*60*60}; SameSite=None; Secure`;
-        document.cookie = `cbtis270_session_hint=${urlHint}; path=/; max-age=${14*24*60*60}; SameSite=None; Secure`;
+        document.cookie = `cbtis270_session_hint_client=${urlHint}; path=/; max-age=${14 * 24 * 60 * 60}; SameSite=None; Secure`;
+        document.cookie = `cbtis270_session_hint=${urlHint}; path=/; max-age=${14 * 24 * 60 * 60}; SameSite=None; Secure`;
       }
     } catch {}
 
     // Sincronizar cookies de sesión a localStorage para fallback iframe
     const token = getCookie("cbtis270_session") || getCookie("cbtis270_session_client");
     const hint = getCookie("cbtis270_session_hint") || getCookie("cbtis270_session_hint_client");
-    
+
     if (token) {
       localStorage.setItem("cbtis270_session", token);
     }
@@ -90,22 +88,27 @@ export function SessionSync() {
     // Si hay token en localStorage pero no en cookies, restaurar cookies via JS
     const lsToken = localStorage.getItem("cbtis270_session");
     const lsHint = localStorage.getItem("cbtis270_session_hint");
-    
+
     if (lsToken && !getCookie("cbtis270_session_client")) {
-      document.cookie = `cbtis270_session_client=${lsToken}; path=/; max-age=${14*24*60*60}; SameSite=None; Secure`;
-      document.cookie = `cbtis270_session=${lsToken}; path=/; max-age=${14*24*60*60}; SameSite=None; Secure`;
-      console.log("[SessionSync] Restaurada cookie de sesión desde localStorage");
+      document.cookie = `cbtis270_session_client=${lsToken}; path=/; max-age=${14 * 24 * 60 * 60}; SameSite=None; Secure`;
+      document.cookie = `cbtis270_session=${lsToken}; path=/; max-age=${14 * 24 * 60 * 60}; SameSite=None; Secure`;
     }
     if (lsHint && !getCookie("cbtis270_session_hint_client")) {
-      document.cookie = `cbtis270_session_hint_client=${lsHint}; path=/; max-age=${14*24*60*60}; SameSite=None; Secure`;
-      document.cookie = `cbtis270_session_hint=${lsHint}; path=/; max-age=${14*24*60*60}; SameSite=None; Secure`;
+      document.cookie = `cbtis270_session_hint_client=${lsHint}; path=/; max-age=${14 * 24 * 60 * 60}; SameSite=None; Secure`;
+      document.cookie = `cbtis270_session_hint=${lsHint}; path=/; max-age=${14 * 24 * 60 * 60}; SameSite=None; Secure`;
     }
 
     // Interceptar fetch para añadir x-session-token y x-session-hint headers
     const originalFetch = window.fetch;
     window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
-      const token = localStorage.getItem("cbtis270_session") || getCookie("cbtis270_session_client") || getCookie("cbtis270_session");
-      const hint = localStorage.getItem("cbtis270_session_hint") || getCookie("cbtis270_session_hint_client") || getCookie("cbtis270_session_hint");
+      const token =
+        localStorage.getItem("cbtis270_session") ||
+        getCookie("cbtis270_session_client") ||
+        getCookie("cbtis270_session");
+      const hint =
+        localStorage.getItem("cbtis270_session_hint") ||
+        getCookie("cbtis270_session_hint_client") ||
+        getCookie("cbtis270_session_hint");
       if (token || hint) {
         init = init || {};
         const headers = new Headers(init.headers || {});

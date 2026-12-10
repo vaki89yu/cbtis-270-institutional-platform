@@ -256,7 +256,13 @@ export function demoFindUserById(id: number): DemoUser | null {
   return store.users.find((u) => u.id === id) ?? null;
 }
 
-export function demoGetAllDocentes(): Array<{ id: number; nombre: string; semestre: number | null; grupo: string | null; turno: string | null }> {
+export function demoGetAllDocentes(): Array<{
+  id: number;
+  nombre: string;
+  semestre: number | null;
+  grupo: string | null;
+  turno: string | null;
+}> {
   const store = getStore();
   const docentes = store.users.filter((u) => u.rol === "docente" && u.activo);
   return docentes.map((d) => {
@@ -304,7 +310,6 @@ export function demoCreateUser(data: {
 
   store.users.push(user);
   persist();
-  console.log(`[demo-store] Usuario creado: ${user.email} (${user.rol}) id=${user.id}`);
   return user;
 }
 
@@ -349,7 +354,9 @@ export function demoClearStore() {
 export function demoSaveOtp(email: string, code: string, expiresAtMs: number) {
   const store = getStore();
   // Limpiar OTPs expirados del mismo email
-  store.otps = store.otps.filter(o => o.email.toLowerCase() !== email.toLowerCase() || o.expiresAt > Date.now());
+  store.otps = store.otps.filter(
+    (o) => o.email.toLowerCase() !== email.toLowerCase() || o.expiresAt > Date.now(),
+  );
   store.otps.push({
     email: email.toLowerCase(),
     code,
@@ -358,7 +365,6 @@ export function demoSaveOtp(email: string, code: string, expiresAtMs: number) {
     createdAt: Date.now(),
   });
   persist();
-  console.log(`[demo-store] OTP guardado: ${email} -> ${code} expira ${new Date(expiresAtMs).toISOString()}`);
 }
 
 export function demoVerifyOtp(email: string, code: string): boolean {
@@ -366,24 +372,20 @@ export function demoVerifyOtp(email: string, code: string): boolean {
   const now = Date.now();
   // Buscar OTP válido más reciente
   const validOtps = store.otps
-    .filter(o => 
-      o.email.toLowerCase() === email.toLowerCase() && 
-      o.code === code && 
-      !o.used && 
-      o.expiresAt > now
+    .filter(
+      (o) =>
+        o.email.toLowerCase() === email.toLowerCase() &&
+        o.code === code &&
+        !o.used &&
+        o.expiresAt > now,
     )
     .sort((a, b) => b.createdAt - a.createdAt);
 
-  console.log(`[demo-store] Verificando OTP: email=${email} code=${code} encontrados=${validOtps.length} totalOtps=${store.otps.length}`);
   if (validOtps.length > 0) {
     validOtps[0].used = true;
     persist();
-    console.log(`[demo-store] OTP verificado correctamente: ${email}`);
     return true;
   }
-  // Debug: mostrar OTPs del email
-  const emailOtps = store.otps.filter(o => o.email.toLowerCase() === email.toLowerCase());
-  console.log(`[demo-store] OTPs para ${email}:`, emailOtps.map(o => `${o.code} usado=${o.used} exp=${o.expiresAt > now}`));
   return false;
 }
 
@@ -391,7 +393,6 @@ export function demoListOtps() {
   return getStore().otps;
 }
 
-// Para debug
 export function demoStorePath() {
   return STORE_PATH;
 }
@@ -595,8 +596,13 @@ export function demoListarDestinatarios(user: {
       if (u.rol !== "docente") return false;
       const perfil = store.teacherProfiles.find((p) => p.userId === u.id);
       if (!perfil) return true;
-      if (perfil.turnoResponsable && user.turno && perfil.turnoResponsable !== user.turno) return false;
-      if (perfil.semestreResponsable && user.semestre && perfil.semestreResponsable !== user.semestre) {
+      if (perfil.turnoResponsable && user.turno && perfil.turnoResponsable !== user.turno)
+        return false;
+      if (
+        perfil.semestreResponsable &&
+        user.semestre &&
+        perfil.semestreResponsable !== user.semestre
+      ) {
         return false;
       }
       return true;
@@ -694,7 +700,9 @@ export function demoListarReactivos(clave?: string): DemoReactivo[] {
   return lista.sort((a, b) => a.id - b.id);
 }
 
-export function demoCrearReactivo(data: Omit<DemoReactivo, "id" | "createdAt" | "activa">): DemoReactivo {
+export function demoCrearReactivo(
+  data: Omit<DemoReactivo, "id" | "createdAt" | "activa">,
+): DemoReactivo {
   const store = getStore();
   const reactivo: DemoReactivo = {
     ...data,
@@ -709,7 +717,9 @@ export function demoCrearReactivo(data: Omit<DemoReactivo, "id" | "createdAt" | 
 
 export function demoActualizarReactivo(
   id: number,
-  cambios: Partial<Pick<DemoReactivo, "enunciado" | "opciones" | "correcta" | "explicacion" | "activa">>,
+  cambios: Partial<
+    Pick<DemoReactivo, "enunciado" | "opciones" | "correcta" | "explicacion" | "activa">
+  >,
 ): DemoReactivo | null {
   const store = getStore();
   const reactivo = store.reactivos.find((r) => r.id === id);
@@ -727,12 +737,12 @@ export function demoIntentosDeAlumno(studentId: number, clave?: string): DemoAtt
 }
 
 export function demoIntentosDeTodos(): DemoAttempt[] {
-  return getStore().quizAttempts.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return getStore()
+    .quizAttempts.slice()
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-export function demoGuardarIntento(
-  data: Omit<DemoAttempt, "id" | "createdAt">,
-): DemoAttempt {
+export function demoGuardarIntento(data: Omit<DemoAttempt, "id" | "createdAt">): DemoAttempt {
   const store = getStore();
   const intento: DemoAttempt = {
     ...data,
@@ -775,7 +785,9 @@ export function demoRegistrarAuditoria(entrada: {
 }
 
 export function demoListarAuditoria(): DemoAudit[] {
-  return getStore().auditoria.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return getStore()
+    .auditoria.slice()
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 /* ---------------------------------------------------------------
@@ -783,7 +795,10 @@ export function demoListarAuditoria(): DemoAudit[] {
  * --------------------------------------------------------------- */
 
 export function demoCrearEnlaceTutor(
-  data: Omit<DemoTutorLink, "id" | "createdAt" | "revocadoEn" | "ultimoAccesoEn" | "accesos" | "tutorEmail"> & {
+  data: Omit<
+    DemoTutorLink,
+    "id" | "createdAt" | "revocadoEn" | "ultimoAccesoEn" | "accesos" | "tutorEmail"
+  > & {
     tutorEmail?: string | null;
   },
 ): DemoTutorLink {

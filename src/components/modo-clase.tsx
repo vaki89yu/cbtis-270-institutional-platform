@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useValorAlmacenado } from "@/lib/hooks/use-valor-almacenado";
 
 const CLAVE = "cbtis270_modo_clase";
 
@@ -9,22 +10,16 @@ const CLAVE = "cbtis270_modo_clase";
  * la pantalla se está proyectando en el salón.
  */
 export function ModoClase() {
-  const [activo, setActivo] = useState(false);
-
-  useEffect(() => {
-    const guardado = window.localStorage.getItem(CLAVE) === "1";
-    setActivo(guardado);
-  }, []);
+  const [activo, setActivo] = useValorAlmacenado("local", CLAVE);
 
   useEffect(() => {
     document.documentElement.classList.toggle("modo-clase", activo);
-    window.localStorage.setItem(CLAVE, activo ? "1" : "0");
   }, [activo]);
 
   return (
     <button
       type="button"
-      onClick={() => setActivo((v) => !v)}
+      onClick={() => setActivo(!activo)}
       title="Alto contraste y letra grande para proyectar en el salón"
       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
         activo ? "bg-slate-900 text-white" : "border border-slate-300 bg-white/80 text-slate-600"

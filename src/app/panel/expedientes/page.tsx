@@ -2,10 +2,7 @@ import Link from "next/link";
 import { BotonExportar } from "@/components/boton-exportar";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
-import {
-  expedienteCompletoEstudiante,
-  listaExpedientesEstudiantes,
-} from "@/lib/consultas";
+import { expedienteCompletoEstudiante, listaExpedientesEstudiantes } from "@/lib/consultas";
 import { formatoFecha, requireUser } from "@/lib/guards";
 
 export const metadata: Metadata = { title: "Expediente del Alumno · Logística" };
@@ -72,7 +69,11 @@ export default async function ExpedientesPage() {
                       {alumno.matricula ?? perfil?.numeroControl ?? "—"}
                     </td>
                     <td className="px-5 py-4 text-xs text-slate-700">
-                      <span className="font-bold">{alumno.semestre ?? 3}° Grupo {perfil?.grupo ?? alumno.turno?.slice(0, 1) ?? "E"}</span> · {alumno.turno}
+                      <span className="font-bold">
+                        {alumno.semestre ?? 3}° Grupo{" "}
+                        {perfil?.grupo ?? alumno.turno?.slice(0, 1) ?? "E"}
+                      </span>{" "}
+                      · {alumno.turno}
                     </td>
                     <td className="px-5 py-4">
                       <span

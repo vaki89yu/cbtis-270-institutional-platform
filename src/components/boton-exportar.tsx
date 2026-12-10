@@ -30,7 +30,9 @@ export function BotonExportar({ tipo, params, etiqueta = "Exportar", compacto = 
 
   return (
     <div className="inline-flex flex-wrap items-center gap-1.5">
-      <span className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{etiqueta}</span>
+      <span className="text-[11px] font-bold uppercase tracking-wide text-slate-400">
+        {etiqueta}
+      </span>
       <a
         href={enlace(tipo, params, "xlsx")}
         className={base}

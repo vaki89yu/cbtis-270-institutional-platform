@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 type Props = {
   children: ReactNode;
@@ -8,44 +8,41 @@ type Props = {
   retraso?: number;
 };
 
-/** Revela contenido de forma sobria y nítida: solo opacidad, sin mover texto. */
+/**
+ * Aparición sobria al entrar en pantalla: sólo cambia la opacidad, el texto no
+ * se desplaza. El estado vive en una clase del propio nodo para no provocar
+ * renders adicionales durante el desplazamiento.
+ */
 export function Revelar({ children, className = "", retraso = 0 }: Props) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const elemento = ref.current;
+    if (!elemento) return;
+
+    const mostrar = () => elemento.classList.add("revelar-visible");
 
     if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
+      mostrar();
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-          }
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        if (entradas.some((entrada) => entrada.isIntersecting)) {
+          mostrar();
+          observador.disconnect();
         }
       },
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    observador.observe(elemento);
+    return () => observador.disconnect();
   }, []);
 
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${retraso}ms` }}
-      className={`transition-opacity duration-700 ease-out motion-reduce:transition-none ${
-        visible ? "opacity-100" : "opacity-0"
-      } ${className}`}
-    >
+    <div ref={ref} style={{ transitionDelay: `${retraso}ms` }} className={`revelar ${className}`}>
       {children}
     </div>
   );

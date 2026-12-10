@@ -36,14 +36,16 @@ export async function GET() {
         {
           id: 1,
           titulo: "Bienvenidos a la Plataforma de Logística",
-          contenido: "Plataforma institucional del CBTIS 270 para la carrera técnica en Logística. Consulta tus aulas y entrega evidencias.",
+          contenido:
+            "Plataforma institucional del CBTIS 270 para la carrera técnica en Logística. Consulta tus aulas y entrega evidencias.",
           categoria: "General",
           fecha: new Date().toISOString(),
         },
         {
           id: 2,
           titulo: "Modo demostración activo",
-          contenido: "La plataforma funciona en modo demo sin base de datos. Registra tu cuenta y podrás acceder al panel.",
+          contenido:
+            "La plataforma funciona en modo demo sin base de datos. Registra tu cuenta y podrás acceder al panel.",
           categoria: "General",
           fecha: new Date().toISOString(),
         },

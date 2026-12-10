@@ -5,7 +5,14 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { and, desc, eq, gt } from "drizzle-orm";
 import { db } from "@/db";
-import { notifications, otpCodes, platformSettings, studentProfiles, teacherProfiles, users } from "@/db/schema";
+import {
+  notifications,
+  otpCodes,
+  platformSettings,
+  studentProfiles,
+  teacherProfiles,
+  users,
+} from "@/db/schema";
 import { createSession, destroySession, hashPassword, verifyPassword } from "@/lib/auth";
 import { asegurarEsquemaCore } from "@/lib/ensure-schema";
 import { esCorreoInstitucional, generarOtp } from "@/lib/email";
@@ -52,10 +59,8 @@ function numero(formData: FormData, key: string, fallback: number | null = null)
 async function verificarOtp(email: string, codigo: string) {
   const emailLower = email.toLowerCase().trim();
   const codigoTrim = codigo.trim();
-  
-  console.log(`[verificarOtp] Iniciando verificación: email=${emailLower} codigo=${codigoTrim}`);
 
-  // 1. Intentar DB
+  // 1. Base de datos
   try {
     await asegurarEsquemaCore();
     const rows = await db
@@ -74,22 +79,22 @@ async function verificarOtp(email: string, codigo: string) {
 
     const otp = rows[0];
     if (otp) {
-      console.log(`[verificarOtp] Encontrado en DB: ${otp.email} ${otp.code}`);
       try {
         await db.update(otpCodes).set({ used: true }).where(eq(otpCodes.id, otp.id));
       } catch {}
       return true;
     }
-    console.log(`[verificarOtp] No encontrado en DB, probando fallbacks`);
   } catch (error) {
-    console.warn("[verificarOtp] DB falló, usando fallbacks:", (error as Error).message?.slice(0, 200));
+    console.warn(
+      "[verificarOtp] DB falló, usando fallbacks:",
+      (error as Error).message?.slice(0, 200),
+    );
   }
 
   // 2. Intentar demo store (más confiable que cookies)
   try {
     const demoOk = demoVerifyOtp(emailLower, codigoTrim);
     if (demoOk) {
-      console.log(`[verificarOtp] Verificado via demo-store: ${emailLower}`);
       // También limpiar cookie fallback si existe
       try {
         const jar = await cookies();
@@ -107,38 +112,27 @@ async function verificarOtp(email: string, codigo: string) {
     const jar = await cookies();
     // Intentar ambas cookies
     let fallback = jar.get("otp_fallback")?.value ?? jar.get("otp_fallback_client")?.value ?? "";
-    console.log(`[verificarOtp] Cookie raw: ${fallback.slice(0, 100)}`);
-    
+
     if (fallback) {
-      // Decodificar si está URL-encoded
-      try {
-        const decoded = decodeURIComponent(fallback);
-        if (decoded !== fallback) {
-          console.log(`[verificarOtp] Cookie decodificada: ${decoded.slice(0, 100)}`);
-          fallback = decoded;
-        }
-      } catch {
-        // Intentar decodificar solo si parece encoded
-        if (fallback.includes("%")) {
-          try {
-            fallback = decodeURIComponent(fallback);
-          } catch {}
+      // El valor puede venir codificado en URL
+      if (fallback.includes("%")) {
+        try {
+          fallback = decodeURIComponent(fallback);
+        } catch {
+          // Se conserva el valor original si la decodificación falla
         }
       }
-      
+
       const parts = fallback.split("|");
-      console.log(`[verificarOtp] Cookie parts:`, parts);
       if (parts.length >= 3) {
         const [savedEmail, savedCode, expiresRaw] = parts;
         const expires = Number(expiresRaw);
-        console.log(`[verificarOtp] Comparando: savedEmail=${savedEmail} savedCode=${savedCode} expires=${expires} now=${Date.now()}`);
         if (
           savedEmail?.toLowerCase().trim() === emailLower &&
           savedCode?.trim() === codigoTrim &&
           Number.isFinite(expires) &&
           expires > Date.now()
         ) {
-          console.log(`[verificarOtp] Verificado via cookie: ${emailLower}`);
           try {
             jar.delete("otp_fallback");
             jar.delete("otp_fallback_client");
@@ -155,7 +149,6 @@ async function verificarOtp(email: string, codigo: string) {
     console.warn("[verificarOtp] Error leyendo cookies:", (e as Error).message);
   }
 
-  console.log(`[verificarOtp] Falló verificación para ${emailLower} código ${codigoTrim}`);
   return false;
 }
 
@@ -167,10 +160,8 @@ async function marcarCorreoVerificado(email: string) {
     path: "/",
     maxAge: 30 * 60,
     secure: true,
-      // @ts-ignore
-      partitioned: true as any,
+    partitioned: true,
   });
-  console.log(`[auth] Correo marcado verificado: ${email}`);
 }
 
 async function correoEstaVerificado(email: string) {
@@ -178,7 +169,6 @@ async function correoEstaVerificado(email: string) {
   const a = jar.get("otp_verified_email")?.value?.toLowerCase();
   const b = jar.get("google_verified_email")?.value?.toLowerCase();
   const isVerified = a === email.toLowerCase() || b === email.toLowerCase();
-  console.log(`[auth] correoEstaVerificado ${email}: ${isVerified} (otp=${a} google=${b})`);
   return isVerified;
 }
 
@@ -197,7 +187,7 @@ export async function solicitarOtpAction(
 
   const codigo = generarOtp();
   const expiresAt = Date.now() + 10 * 60 * 1000;
-  
+
   try {
     demoSaveOtp(email, codigo, expiresAt);
   } catch {}
@@ -220,8 +210,7 @@ export async function solicitarOtpAction(
       httpOnly: true,
       sameSite: "none",
       secure: true,
-      // @ts-ignore
-      partitioned: true as any,
+      partitioned: true,
       path: "/",
       maxAge: 10 * 60,
     });
@@ -229,8 +218,7 @@ export async function solicitarOtpAction(
       httpOnly: false,
       sameSite: "none",
       secure: true,
-      // @ts-ignore
-      partitioned: true as any,
+      partitioned: true,
       path: "/",
       maxAge: 10 * 60,
     });
@@ -270,7 +258,8 @@ export async function recuperarPasswordAction(
 
   if (!email.includes("@")) return { error: "Escribe el correo de tu cuenta." };
   if (!codigo) return { error: "Escribe el código que te llegó por correo." };
-  if (password.length < 6) return { error: "La contraseña nueva debe tener al menos 6 caracteres." };
+  if (password.length < 6)
+    return { error: "La contraseña nueva debe tener al menos 6 caracteres." };
   if (password !== confirmar) return { error: "Las dos contraseñas no coinciden." };
 
   const ok = await verificarOtp(email, codigo);
@@ -290,7 +279,11 @@ export async function recuperarPasswordAction(
       .set({ passwordHash: hashPassword(password), emailVerificado: true })
       .where(eq(users.id, cuenta.id));
 
-    await registrarActividad(cuenta.id, "password_restablecida", "Cambió su contraseña con código de correo.");
+    await registrarActividad(
+      cuenta.id,
+      "password_restablecida",
+      "Cambió su contraseña con código de correo.",
+    );
 
     return { ok: `Listo, ${cuenta.nombre}. Ya puedes entrar con tu contraseña nueva.` };
   } catch {
@@ -298,10 +291,7 @@ export async function recuperarPasswordAction(
   }
 }
 
-export async function loginAction(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
+export async function loginAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   try {
     await asegurarEsquemaCore();
   } catch {}
@@ -323,7 +313,10 @@ export async function loginAction(
     user = found[0] ?? null;
     baseRespondio = true;
   } catch (error) {
-    console.warn("[login] DB falló, intentando demo store:", (error as Error).message?.slice(0, 150));
+    console.warn(
+      "[login] DB falló, intentando demo store:",
+      (error as Error).message?.slice(0, 150),
+    );
     const demo = demoFindUserByEmail(email);
     if (demo) {
       user = {
@@ -403,10 +396,7 @@ export async function loginAction(
   redirect(dest);
 }
 
-export async function registroAction(
-  _prev: ActionState,
-  formData: FormData,
-): Promise<ActionState> {
+export async function registroAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   try {
     await asegurarEsquemaCore();
   } catch {}
@@ -422,12 +412,14 @@ export async function registroAction(
   const modulo = valor(formData, "especialidad") || "Cadena de Suministro";
   const gruposPermitidos = ["A", "B", "C", "D", "E", "F"];
 
-  if (!["estudiante", "docente"].includes(tipoCuenta)) return { error: "Tipo de cuenta no válido." };
+  if (!["estudiante", "docente"].includes(tipoCuenta))
+    return { error: "Tipo de cuenta no válido." };
   if (nombre.length < 5) return { error: "Escribe el nombre completo con apellidos." };
   if (!esCorreoInstitucional(email)) return { error: "Escribe un correo válido." };
   if (password.length < 8) return { error: "La contraseña debe tener al menos 8 caracteres." };
   if (!gruposPermitidos.includes(grupo)) return { error: "Selecciona un grupo válido (A a F)." };
-  if (!semestre || semestre < 2 || semestre > 6) return { error: "Selecciona un semestre válido de 2° a 6°." };
+  if (!semestre || semestre < 2 || semestre > 6)
+    return { error: "Selecciona un semestre válido de 2° a 6°." };
 
   const tutorDocenteIdElegido = numero(formData, "tutorDocenteId", null);
   if (tipoCuenta === "estudiante" && !tutorDocenteIdElegido) {
@@ -457,13 +449,19 @@ export async function registroAction(
       .where(eq(users.id, tutorDocenteIdElegido))
       .limit(1);
     if (!tutor || tutor.rol !== "docente" || tutor.activo === false) {
-      return { error: "El docente que elegiste ya no está disponible. Vuelve a elegirlo de la lista." };
+      return {
+        error: "El docente que elegiste ya no está disponible. Vuelve a elegirlo de la lista.",
+      };
     }
   }
 
   // Verificar si ya existe (DB + demo)
   try {
-    const existing = await db.select({ id: users.id }).from(users).where(eq(users.email, email)).limit(1);
+    const existing = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.email, email))
+      .limit(1);
     if (existing.length > 0) {
       return { error: "Ese correo ya tiene cuenta. Inicia sesión con tu contraseña o con OTP." };
     }
@@ -475,10 +473,13 @@ export async function registroAction(
   }
 
   if (!verificado) {
-    if (otp.length !== 6) return { error: "Primero verifica tu correo con el código OTP de 6 dígitos." };
+    if (otp.length !== 6)
+      return { error: "Primero verifica tu correo con el código OTP de 6 dígitos." };
     const otpValido = await verificarOtp(email, otp);
     if (!otpValido) {
-      return { error: `El código OTP ${otp} es incorrecto para ${email}, ya fue usado o expiró. Solicita uno nuevo. Revisa que estés usando el último código generado.` };
+      return {
+        error: `El código OTP ${otp} es incorrecto para ${email}, ya fue usado o expiró. Solicita uno nuevo. Revisa que estés usando el último código generado.`,
+      };
     }
     await marcarCorreoVerificado(email);
   }
@@ -563,7 +564,10 @@ export async function registroAction(
         const { sincronizarAulasDelAlumno } = await import("@/lib/academico/aula");
         await sincronizarAulasDelAlumno(userId);
       } catch (e) {
-        console.warn("No se pudo vincular el alumno a sus aulas:", (e as Error).message?.slice(0, 120));
+        console.warn(
+          "No se pudo vincular el alumno a sus aulas:",
+          (e as Error).message?.slice(0, 120),
+        );
       }
 
       try {
@@ -629,22 +633,31 @@ export async function registroAction(
             userId: admin.id,
             titulo: "Nuevo docente registrado",
             contenido: `${nombre} se registró como docente de Logística. ${
-              moduloNumero && submoduloNumero ? `Módulo ${moduloNumero} · Submódulo ${submoduloNumero}. ` : ""
+              moduloNumero && submoduloNumero
+                ? `Módulo ${moduloNumero} · Submódulo ${submoduloNumero}. `
+                : ""
             }Semestre ${semestre}°, grupos ${gruposFinal.join(" y ")}, turnos ${turnosFinal.join(" y ")}.`,
             tipo: "registro_docente",
           });
         }
-        await registrarActividad(userId, "registro_docente_verificado", "Docente registrado con validación de correo.");
+        await registrarActividad(
+          userId,
+          "registro_docente_verificado",
+          "Docente registrado con validación de correo.",
+        );
       } catch {}
       try {
         revalidatePath("/registro");
         revalidatePath("/api/docentes");
       } catch {}
     }
-  } catch (err: any) {
-    console.warn("Error en registro DB, intentando modo demo:", err?.message?.slice(0, 500));
-    console.warn("Error cause:", (err?.cause as any)?.message?.slice(0, 300) ?? "sin cause");
-    console.warn("Error stack:", (err?.stack as string)?.slice(0, 500) ?? "");
+  } catch (err) {
+    const error = err as Error & { cause?: { message?: string } };
+    console.warn(
+      "[registro] Falló el guardado en base de datos, se intenta el respaldo:",
+      error.message?.slice(0, 500),
+    );
+    console.warn("[registro] Causa:", error.cause?.message?.slice(0, 300) ?? "sin causa");
 
     // Si falla DB, intentar modo demo - SIEMPRE intentar demo si hay error de conexión
     const demoExisting = demoFindUserByEmail(email);
@@ -653,12 +666,12 @@ export async function registroAction(
     }
 
     // Detectar cualquier error de DB para fallback a demo
-    const errMsg = String(err?.message || "").toLowerCase();
-    const causeMsg = String((err?.cause as any)?.message || "").toLowerCase();
-    const isDbError = 
-      errMsg.includes("users_email_unique") || 
-      errMsg.includes("econnrefused") || 
-      errMsg.includes("connect") || 
+    const errMsg = String(error.message || "").toLowerCase();
+    const causeMsg = String(error.cause?.message || "").toLowerCase();
+    const isDbError =
+      errMsg.includes("users_email_unique") ||
+      errMsg.includes("econnrefused") ||
+      errMsg.includes("connect") ||
       errMsg.includes("timeout") ||
       errMsg.includes("failed query") ||
       errMsg.includes("database") ||
@@ -679,17 +692,19 @@ export async function registroAction(
         return { error: "Ese correo ya tiene cuenta. Inicia sesión con tu contraseña o con OTP." };
       }
       return {
-        error: "No se pudo completar el registro en este momento. Intenta de nuevo en unos segundos.",
+        error:
+          "No se pudo completar el registro en este momento. Intenta de nuevo en unos segundos.",
       };
     }
 
-    if (isDbError || true) { // Sin base de datos: modo demo como último recurso
+    if (isDbError || true) {
+      // Sin base de datos: modo demo como último recurso
       try {
         const demoUser = demoCreateUser({
           nombre,
           email,
           passwordHash: hashPassword(password),
-          rol: tipoCuenta as any,
+          rol: tipoCuenta as "estudiante" | "docente",
           matricula: tipoCuenta === "estudiante" ? matriculaAlumno : null,
           especialidad: modulo,
           semestre,
@@ -737,15 +752,22 @@ export async function registroAction(
         jar.delete("otp_verified_email");
         const sessDemo = await createSession(userId, createdUser);
         redirect(buildPanelRedirect(sessDemo));
-      } catch (demoErr: any) {
-        // Si es redirect de Next.js, re-lanzar para que funcione
-        if (String(demoErr?.message || "").includes("NEXT_REDIRECT") || String(demoErr?.digest || "").includes("NEXT_REDIRECT")) {
+      } catch (demoErr) {
+        // Los redirect() de Next.js viajan como excepción: hay que re-lanzarlos.
+        const fallo = demoErr as Error & { digest?: string };
+        if (
+          String(fallo.message || "").includes("NEXT_REDIRECT") ||
+          String(fallo.digest || "").includes("NEXT_REDIRECT")
+        ) {
           throw demoErr;
         }
-        console.error("Error en registro demo:", demoErr);
-        console.error("demoErr stack:", demoErr?.stack?.slice(0, 500));
+        console.error(
+          "[registro] Falló el respaldo en memoria:",
+          fallo.message,
+          fallo.stack?.slice(0, 500),
+        );
         let msg = "No se pudo guardar la cuenta. Verifica que los datos sean correctos.";
-        if (String(demoErr?.message || "").includes("users_email_unique")) {
+        if (String(fallo.message || "").includes("users_email_unique")) {
           msg = "Esta cuenta de correo ya está registrada.";
         }
         return { error: msg };
@@ -753,15 +775,15 @@ export async function registroAction(
     }
 
     let msg = "No se pudo guardar la cuenta. Verifica que los datos sean correctos.";
-    if (String(err?.message || "").includes("users_email_unique")) {
+    if (String(error.message || "").includes("users_email_unique")) {
       msg = "Esta cuenta de correo ya está registrada.";
-    } else if (String(err?.message || "").includes("unique")) {
+    } else if (String(error.message || "").includes("unique")) {
       msg = "Esta matrícula o número de control ya está registrada por otro alumno.";
     }
     return { error: msg };
   }
 
-  let finalSess: any = null;
+  let finalSess: Awaited<ReturnType<typeof createSession>> | null = null;
   try {
     jar.delete("google_verified_email");
     jar.delete("otp_verified_email");
@@ -777,7 +799,7 @@ export async function registroAction(
             nombre,
             email,
             passwordHash: hashPassword(password),
-            rol: tipoCuenta as any,
+            rol: tipoCuenta as "estudiante" | "docente",
             matricula: tipoCuenta === "estudiante" ? matriculaAlumno : null,
             especialidad: modulo,
             semestre,
@@ -822,7 +844,9 @@ export async function continuarConGoogleCorreoAction(
 
   const otpValido = await verificarOtp(email, otp);
   if (!otpValido) {
-    return { error: `El código OTP ${otp} es incorrecto o ya expiró para ${email}. Solicita uno nuevo.` };
+    return {
+      error: `El código OTP ${otp} es incorrecto o ya expiró para ${email}. Solicita uno nuevo.`,
+    };
   }
 
   await marcarCorreoVerificado(email);
@@ -834,7 +858,13 @@ export async function continuarConGoogleCorreoAction(
   } catch {
     const demo = demoFindUserByEmail(email);
     if (demo) {
-      user = { id: demo.id, activo: demo.activo, rol: demo.rol, nombre: demo.nombre, email: demo.email };
+      user = {
+        id: demo.id,
+        activo: demo.activo,
+        rol: demo.rol,
+        nombre: demo.nombre,
+        email: demo.email,
+      };
     }
   }
 
@@ -843,7 +873,11 @@ export async function continuarConGoogleCorreoAction(
     const sessOtp = await createSession(user.id, user);
 
     try {
-      await registrarActividad(user.id, "inicio_sesion_otp", "Inicio de sesión con correo verificado por OTP.");
+      await registrarActividad(
+        user.id,
+        "inicio_sesion_otp",
+        "Inicio de sesión con correo verificado por OTP.",
+      );
     } catch {}
 
     if (user.rol === "estudiante") {
@@ -862,8 +896,7 @@ export async function continuarConGoogleCorreoAction(
     path: "/",
     maxAge: 30 * 60,
     secure: true,
-      // @ts-ignore
-      partitioned: true as any,
+    partitioned: true,
   });
 
   const params = new URLSearchParams({
@@ -924,8 +957,7 @@ export async function googlePreviewAction(formData: FormData) {
     path: "/",
     maxAge: 20 * 60,
     secure: true,
-      // @ts-ignore
-      partitioned: true as any,
+    partitioned: true,
   });
 
   const params = new URLSearchParams({
@@ -956,7 +988,9 @@ export async function guardarGoogleOAuthAction(formData: FormData) {
         .set({ googleClientId: clientId, googleClientSecret: clientSecret, updatedAt: new Date() })
         .where(eq(platformSettings.id, existentes[0].id));
     } else {
-      await db.insert(platformSettings).values({ googleClientId: clientId, googleClientSecret: clientSecret });
+      await db
+        .insert(platformSettings)
+        .values({ googleClientId: clientId, googleClientSecret: clientSecret });
     }
   } catch (e) {
     console.warn("No se pudo guardar OAuth (sin DB):", (e as Error).message?.slice(0, 150));

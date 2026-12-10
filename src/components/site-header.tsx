@@ -41,7 +41,10 @@ export async function SiteHeader() {
               >
                 Crear cuenta
               </Link>
-              <Link href="/login" className="btn-oro px-3 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-sm">
+              <Link
+                href="/login"
+                className="btn-oro px-3 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-sm"
+              >
                 Iniciar sesión
               </Link>
             </>
@@ -54,7 +57,10 @@ export async function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer id="contacto" className="mt-16 border-t border-white/15 bg-inst-900/70 text-inst-50 backdrop-blur-md">
+    <footer
+      id="contacto"
+      className="mt-16 border-t border-white/15 bg-inst-900/70 text-inst-50 backdrop-blur-md"
+    >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
           <MarcaInstitucional variante="claro" />

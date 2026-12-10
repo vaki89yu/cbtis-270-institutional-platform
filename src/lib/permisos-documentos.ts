@@ -8,7 +8,10 @@ import type { SessionUser } from "@/lib/auth";
 import { expedienteCompletoEstudiante } from "@/lib/consultas";
 import { puedeAdministrarAula } from "@/lib/permisos-aula";
 
-export async function puedeVerDocumentoAlumno(user: SessionUser, studentId: number): Promise<boolean> {
+export async function puedeVerDocumentoAlumno(
+  user: SessionUser,
+  studentId: number,
+): Promise<boolean> {
   if (!Number.isFinite(studentId) || studentId <= 0) return false;
   if (user.rol === "admin") return true;
   if (user.rol === "estudiante") return user.id === studentId;

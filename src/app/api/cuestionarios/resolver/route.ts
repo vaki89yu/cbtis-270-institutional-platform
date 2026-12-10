@@ -15,7 +15,10 @@ export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
   const user = await getCurrentUser();
   if (!user) {
-    return Response.json({ ok: false, error: "Inicia sesión para responder el cuestionario." }, { status: 401 });
+    return Response.json(
+      { ok: false, error: "Inicia sesión para responder el cuestionario." },
+      { status: 401 },
+    );
   }
 
   let body: { clave?: string; respuestas?: number[]; duracionSeg?: number; agotado?: boolean };

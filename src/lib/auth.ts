@@ -11,19 +11,43 @@ export const SESSION_COOKIE = "cbtis270_session";
 const SESSION_DAYS = 14;
 const SESSION_HINT_COOKIE = "cbtis270_session_hint";
 
-function allPossibleSecrets(): string[] {
-  const secrets = new Set<string>();
-  // Orden de prioridad: AUTH_SECRET actual, DATABASE_URL actual, secrets históricos
-  if (process.env.AUTH_SECRET) secrets.add(process.env.AUTH_SECRET);
-  if (process.env.DATABASE_URL) secrets.add(process.env.DATABASE_URL);
-  secrets.add("cbtis270-institutional-session-secret");
-  secrets.add("cbtis270-super-secret-key-para-sesion-2026");
-  secrets.add("postgresql://postgres:postgres@127.0.0.1:5432/app_db");
-  return Array.from(secrets);
+/**
+ * Clave con la que se firma la cookie de sesión.
+ *
+ * En producción debe venir de AUTH_SECRET. Si no está definida se usa la cadena
+ * de la base de datos como respaldo para no invalidar sesiones existentes, y se
+ * deja constancia en los registros. En desarrollo se usa una clave aleatoria por
+ * proceso, de modo que no exista ninguna clave fija dentro del código.
+ */
+const SECRETO_DESARROLLO = randomBytes(32).toString("hex");
+
+function sessionHintSecret(): string {
+  const configurado = process.env.AUTH_SECRET?.trim();
+  if (configurado) return configurado;
+
+  if (process.env.NODE_ENV === "production") {
+    const respaldo = process.env.DATABASE_URL?.trim();
+    if (respaldo) {
+      console.warn(
+        "[auth] AUTH_SECRET no está configurado; se firma la sesión con la cadena de la base.",
+      );
+      return respaldo;
+    }
+    throw new Error("AUTH_SECRET es obligatorio en producción para firmar las sesiones.");
+  }
+
+  return SECRETO_DESARROLLO;
 }
 
-function sessionHintSecret() {
-  return process.env.AUTH_SECRET || process.env.DATABASE_URL || "cbtis270-institutional-session-secret";
+/**
+ * Claves aceptadas al verificar una firma. AUTH_SECRET_ANTERIOR permite rotar la
+ * clave sin cerrar las sesiones abiertas durante el cambio.
+ */
+function allPossibleSecrets(): string[] {
+  const secretos = new Set<string>([sessionHintSecret()]);
+  const anterior = process.env.AUTH_SECRET_ANTERIOR?.trim();
+  if (anterior) secretos.add(anterior);
+  return Array.from(secretos);
 }
 
 function signSessionHint(payload: string, token: string, secret?: string) {
@@ -47,16 +71,28 @@ function verifySignature(payload: string, token: string, signature: string): boo
   return false;
 }
 
-function encodeSessionUser(user: User | { id: number; nombre: string; email: string; rol: string; matricula?: string | null; especialidad?: string | null; semestre?: number | null; turno?: string | null }) {
+/** Datos mínimos que viajan firmados dentro de la cookie de sesión. */
+type UsuarioParaSesion = {
+  id: number;
+  nombre: string;
+  email: string;
+  rol: string;
+  matricula?: string | null;
+  especialidad?: string | null;
+  semestre?: number | null;
+  turno?: string | null;
+};
+
+function encodeSessionUser(user: User | UsuarioParaSesion) {
   const payload = JSON.stringify({
     id: user.id,
     nombre: user.nombre,
     email: user.email,
     rol: user.rol,
-    matricula: (user as any).matricula ?? null,
-    especialidad: (user as any).especialidad ?? null,
-    semestre: (user as any).semestre ?? null,
-    turno: (user as any).turno ?? null,
+    matricula: user.matricula ?? null,
+    especialidad: user.especialidad ?? null,
+    semestre: user.semestre ?? null,
+    turno: user.turno ?? null,
   });
   return Buffer.from(payload, "utf8").toString("base64url");
 }
@@ -120,7 +156,10 @@ function toSessionUserFromDemo(demo: ReturnType<typeof demoFindUserById>): Sessi
   };
 }
 
-export async function createSession(userId: number, userOverride?: User | any): Promise<{ token: string; hint: string }> {
+export async function createSession(
+  userId: number,
+  userOverride?: User | any,
+): Promise<{ token: string; hint: string }> {
   try {
     await asegurarEsquemaCore();
   } catch {
@@ -135,17 +174,18 @@ export async function createSession(userId: number, userOverride?: User | any): 
   try {
     await db.insert(sessions).values({ token, userId, expiresAt });
   } catch (error) {
-    console.warn("[auth] No se pudo guardar sesión en DB (modo demo):", (error as Error).message?.slice(0, 200));
+    console.warn(
+      "[auth] No se pudo guardar sesión en DB (modo demo):",
+      (error as Error).message?.slice(0, 200),
+    );
   }
 
   const jar = await cookies();
-  // Para preview https://xxx.e2b.app dentro de iframe, necesitamos SameSite=None; Secure
-  // En dev local http, SameSite=Lax sin secure funciona, pero preview es https
-  // Usamos SameSite=None + Secure=true siempre para que funcione en preview
-  const isProd = process.env.NODE_ENV === "production";
-  const useNone = true; // Forzar None para compatibilidad preview
-  
-  // Cookie httpOnly principal (segura)
+
+  // La plataforma se usa también embebida y como PWA instalada, donde el
+  // navegador trata la sesión como contexto de terceros. Por eso las cookies se
+  // emiten siempre con SameSite=None + Secure + Partitioned (CHIPS), que es la
+  // combinación aceptada en esos contextos.
   jar.set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "none",
@@ -153,9 +193,8 @@ export async function createSession(userId: number, userOverride?: User | any): 
     expires: expiresAt,
     maxAge: SESSION_DAYS * 24 * 60 * 60,
     secure: true,
-    // @ts-ignore
     partitioned: true,
-  } as any);
+  });
   // Cookie espejo no-httpOnly para fallback en iframe con bloqueo 3rd party
   jar.set(`${SESSION_COOKIE}_client`, token, {
     httpOnly: false,
@@ -164,9 +203,8 @@ export async function createSession(userId: number, userOverride?: User | any): 
     expires: expiresAt,
     maxAge: SESSION_DAYS * 24 * 60 * 60,
     secure: true,
-    // @ts-ignore
     partitioned: true,
-  } as any);
+  });
 
   let baseUser = userOverride;
   if (!baseUser) {
@@ -210,9 +248,8 @@ export async function createSession(userId: number, userOverride?: User | any): 
       expires: expiresAt,
       maxAge: SESSION_DAYS * 24 * 60 * 60,
       secure: true,
-      // @ts-ignore
       partitioned: true,
-    } as any);
+    });
     // Espejo no-httpOnly para fallback iframe
     jar.set(`${SESSION_HINT_COOKIE}_client`, fullHint, {
       httpOnly: false,
@@ -221,11 +258,8 @@ export async function createSession(userId: number, userOverride?: User | any): 
       expires: expiresAt,
       maxAge: SESSION_DAYS * 24 * 60 * 60,
       secure: true,
-      // @ts-ignore
       partitioned: true,
-    } as any);
-
-    console.log(`[auth] Sesión creada para ${baseUser.email} id=${userId} token=${token.slice(0,8)}...`);
+    });
 
     try {
       const savedItem = {
@@ -239,18 +273,19 @@ export async function createSession(userId: number, userOverride?: User | any): 
         secure: true,
         path: "/",
         maxAge: 60 * 24 * 60 * 60,
-        // @ts-ignore
         partitioned: true,
-      } as any);
+      });
 
       let list: Array<{ email: string; nombre: string; rol?: string }> = [];
       const previous = jar.get("cbtis270_saved_accounts_list")?.value;
       if (previous) {
-        try { 
+        try {
           const decoded = decodeURIComponent(previous);
           list = JSON.parse(decoded);
         } catch {
-          try { list = JSON.parse(previous); } catch {}
+          try {
+            list = JSON.parse(previous);
+          } catch {}
         }
       }
       list = list.filter((item) => item.email.toLowerCase() !== baseUser!.email.toLowerCase());
@@ -261,9 +296,8 @@ export async function createSession(userId: number, userOverride?: User | any): 
         secure: true,
         path: "/",
         maxAge: 60 * 24 * 60 * 60,
-        // @ts-ignore
         partitioned: true,
-      } as any);
+      });
     } catch {
       // Los cookies auxiliares nunca deben bloquear el inicio de sesión.
     }
@@ -297,7 +331,7 @@ function borrarCookieSesion(
     jar.delete(nombre);
   } catch {}
   try {
-    jar.set(nombre, "", { path: "/", expires: new Date(0), maxAge: 0 } as any);
+    jar.set(nombre, "", { path: "/", expires: new Date(0), maxAge: 0 });
   } catch {}
   try {
     jar.set(nombre, "", {
@@ -307,9 +341,8 @@ function borrarCookieSesion(
       expires: new Date(0),
       maxAge: 0,
       secure: true,
-      // @ts-ignore atributo aún no tipado en Next
       partitioned: true,
-    } as any);
+    });
   } catch {}
 }
 
@@ -345,12 +378,9 @@ export async function destroySession() {
       path: "/",
       maxAge: 120,
       secure: true,
-      // @ts-ignore
       partitioned: true,
-    } as any);
+    });
   } catch {}
-
-  console.log("[auth] Sesión destruida y cookies expiradas");
 }
 
 /**
@@ -391,162 +421,160 @@ async function usuarioFrescoDeDb(id: number): Promise<SessionUser | null | "sin-
  * página la pidan varias veces, la base sólo se consulta una vez por petición.
  * Esto es lo que quita el "arrastre" al navegar entre secciones.
  */
-export const getCurrentUser = cache(async function getCurrentUserSinCache(): Promise<SessionUser | null> {
-  const jar = await cookies();
-  let token = jar.get(SESSION_COOKIE)?.value || jar.get(`${SESSION_COOKIE}_client`)?.value;
-  let hint = jar.get(SESSION_HINT_COOKIE)?.value || jar.get(`${SESSION_HINT_COOKIE}_client`)?.value;
-  const allCookies = jar.getAll().map(c => c.name).join(",");
-  // Intentar leer headers para debug y fallback
-  let cookieHeader = "";
-  let xToken = "";
-  let xHint = "";
-  try {
-    const { headers } = await import("next/headers");
-    const h = await headers();
-    cookieHeader = h.get("cookie") || "";
-    xToken = h.get("x-session-token") || h.get("authorization")?.replace("Bearer ","") || "";
-    xHint = h.get("x-session-hint") || "";
-    // Si no hay token en cookies pero sí en header, usarlo
-    if (!token && xToken) {
-      token = xToken;
-      console.log(`[auth] Token tomado de header x-session-token: ${token.slice(0,8)}...`);
-    }
-    if (!hint && xHint) {
-      hint = xHint;
-      console.log(`[auth] Hint tomado de header x-session-hint`);
-    }
-    // También intentar leer token de cookie header manualmente si jar no lo tiene (fallback)
-    if (!token && cookieHeader) {
-      const m = cookieHeader.match(/cbtis270_session(?:_client)?=([^;]+)/);
-      if (m) {
-        token = m[1];
-        console.log(`[auth] Token tomado de cookie header manual: ${token.slice(0,8)}...`);
-      }
-    }
-    if (!hint && cookieHeader) {
-      const m2 = cookieHeader.match(/cbtis270_session_hint(?:_client)?=([^;]+)/);
-      if (m2) {
-        hint = m2[1];
-        console.log(`[auth] Hint tomado de cookie header manual`);
-      }
-    }
-  } catch {}
-
-  console.log(`[auth] getCurrentUser: token=${token ? token.slice(0,8)+"..." : "no"} hint=${hint ? "si" : "no"} all=[${allCookies}] headerLen=${cookieHeader.length} hasSession=${cookieHeader.includes("cbtis270_session")}`);
-
-  // Prioridad 1: hint cookie (funciona sin DB) - con verificación de firma flexible
-  if (hint && token) {
+export const getCurrentUser = cache(
+  async function getCurrentUserSinCache(): Promise<SessionUser | null> {
+    const jar = await cookies();
+    let token = jar.get(SESSION_COOKIE)?.value || jar.get(`${SESSION_COOKIE}_client`)?.value;
+    let hint =
+      jar.get(SESSION_HINT_COOKIE)?.value || jar.get(`${SESSION_HINT_COOKIE}_client`)?.value;
+    // Los encabezados permiten recuperar la sesión cuando el navegador bloquea
+    // las cookies de terceros y sólo deja pasar los encabezados de la petición.
+    let cookieHeader = "";
+    let xToken = "";
+    let xHint = "";
     try {
-      const separator = hint.lastIndexOf(".");
-      if (separator > 0) {
-        const payload = hint.slice(0, separator);
-        const signature = hint.slice(separator + 1);
-        
-        // Verificar con múltiples secretos
-        const isValid = verifySignature(payload, token, signature);
-        
-        if (isValid) {
-          try {
-            const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-            if (parsed?.id && parsed?.email && parsed?.rol) {
-              // La cookie identifica; la base manda sobre el rol y los datos.
-              const fresco = await usuarioFrescoDeDb(Number(parsed.id));
-              if (fresco === "sin-db") {
-                console.log(`[auth] Usuario via hint (sin base): ${parsed.email}`);
-                return {
-                  id: Number(parsed.id),
-                  nombre: String(parsed.nombre ?? ""),
-                  email: String(parsed.email ?? ""),
-                  rol: parsed.rol as Rol,
-                  matricula: parsed.matricula ?? null,
-                  especialidad: parsed.especialidad ?? null,
-                  semestre: parsed.semestre ?? null,
-                  turno: parsed.turno ?? null,
-                };
-              }
-              if (!fresco) {
-                console.warn(`[auth] Sesión de una cuenta inexistente o dada de baja: ${parsed.email}`);
-                return null;
-              }
-              console.log(`[auth] Usuario verificado contra la base: ${fresco.email} (${fresco.rol})`);
-              return fresco;
-            }
-          } catch (e) {
-            console.warn("[auth] Error parseando payload hint:", (e as Error).message);
-          }
-        } else {
-          console.warn("[auth] Firma hint inválida, intentando decodificar sin verificar (modo demo)");
-          // En modo demo, intentar decodificar aunque falle firma (para compatibilidad)
-          try {
-            const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-            if (parsed?.id && parsed?.email && parsed?.rol) {
-              // Verificar que el usuario existe en demo store
-              const demoUser = demoFindUserById(Number(parsed.id));
-              if (demoUser && demoUser.email.toLowerCase() === String(parsed.email).toLowerCase()) {
-                console.log(`[auth] Usuario via hint sin verificar pero demo válido: ${parsed.email} - re-firmando cookie`);
-                // Re-firmar con secreto actual para futuras requests
-                try {
-                  const newSig = signSessionHint(payload, token);
-                  const expiresAt = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
-                  jar.set(SESSION_HINT_COOKIE, `${payload}.${newSig}`, {
-                    httpOnly: true,
-                    sameSite: "none",
-                    path: "/",
-                    expires: expiresAt,
-                    maxAge: SESSION_DAYS * 24 * 60 * 60,
-                    secure: true,
-                    // @ts-ignore
-                    partitioned: true,
-                  } as any);
-                } catch {}
-                return {
-                  id: Number(parsed.id),
-                  nombre: String(parsed.nombre ?? ""),
-                  email: String(parsed.email ?? ""),
-                  rol: parsed.rol as Rol,
-                  matricula: parsed.matricula ?? null,
-                  especialidad: parsed.especialidad ?? null,
-                  semestre: parsed.semestre ?? null,
-                  turno: parsed.turno ?? null,
-                };
-              }
-            }
-          } catch {}
+      const { headers } = await import("next/headers");
+      const h = await headers();
+      cookieHeader = h.get("cookie") || "";
+      xToken = h.get("x-session-token") || h.get("authorization")?.replace("Bearer ", "") || "";
+      xHint = h.get("x-session-hint") || "";
+      // Si no hay token en cookies pero sí en header, usarlo
+      if (!token && xToken) {
+        token = xToken;
+      }
+      if (!hint && xHint) {
+        hint = xHint;
+      }
+      // También intentar leer token de cookie header manualmente si jar no lo tiene (fallback)
+      if (!token && cookieHeader) {
+        const m = cookieHeader.match(/cbtis270_session(?:_client)?=([^;]+)/);
+        if (m) {
+          token = m[1];
         }
       }
+      if (!hint && cookieHeader) {
+        const m2 = cookieHeader.match(/cbtis270_session_hint(?:_client)?=([^;]+)/);
+        if (m2) {
+          hint = m2[1];
+        }
+      }
+    } catch {}
+
+    // Prioridad 1: hint cookie (funciona sin DB) - con verificación de firma flexible
+    if (hint && token) {
+      try {
+        const separator = hint.lastIndexOf(".");
+        if (separator > 0) {
+          const payload = hint.slice(0, separator);
+          const signature = hint.slice(separator + 1);
+
+          // Verificar con múltiples secretos
+          const isValid = verifySignature(payload, token, signature);
+
+          if (isValid) {
+            try {
+              const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+              if (parsed?.id && parsed?.email && parsed?.rol) {
+                // La cookie identifica; la base manda sobre el rol y los datos.
+                const fresco = await usuarioFrescoDeDb(Number(parsed.id));
+                if (fresco === "sin-db") {
+                  return {
+                    id: Number(parsed.id),
+                    nombre: String(parsed.nombre ?? ""),
+                    email: String(parsed.email ?? ""),
+                    rol: parsed.rol as Rol,
+                    matricula: parsed.matricula ?? null,
+                    especialidad: parsed.especialidad ?? null,
+                    semestre: parsed.semestre ?? null,
+                    turno: parsed.turno ?? null,
+                  };
+                }
+                if (!fresco) {
+                  console.warn(
+                    `[auth] Sesión de una cuenta inexistente o dada de baja: ${parsed.email}`,
+                  );
+                  return null;
+                }
+                return fresco;
+              }
+            } catch (e) {
+              console.warn("[auth] Error parseando payload hint:", (e as Error).message);
+            }
+          } else {
+            console.warn(
+              "[auth] Firma hint inválida, intentando decodificar sin verificar (modo demo)",
+            );
+            // En modo demo, intentar decodificar aunque falle firma (para compatibilidad)
+            try {
+              const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+              if (parsed?.id && parsed?.email && parsed?.rol) {
+                // Verificar que el usuario existe en demo store
+                const demoUser = demoFindUserById(Number(parsed.id));
+                if (
+                  demoUser &&
+                  demoUser.email.toLowerCase() === String(parsed.email).toLowerCase()
+                ) {
+                  // Re-firmar con secreto actual para futuras requests
+                  try {
+                    const newSig = signSessionHint(payload, token);
+                    const expiresAt = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
+                    jar.set(SESSION_HINT_COOKIE, `${payload}.${newSig}`, {
+                      httpOnly: true,
+                      sameSite: "none",
+                      path: "/",
+                      expires: expiresAt,
+                      maxAge: SESSION_DAYS * 24 * 60 * 60,
+                      secure: true,
+                      partitioned: true,
+                    });
+                  } catch {}
+                  return {
+                    id: Number(parsed.id),
+                    nombre: String(parsed.nombre ?? ""),
+                    email: String(parsed.email ?? ""),
+                    rol: parsed.rol as Rol,
+                    matricula: parsed.matricula ?? null,
+                    especialidad: parsed.especialidad ?? null,
+                    semestre: parsed.semestre ?? null,
+                    turno: parsed.turno ?? null,
+                  };
+                }
+              }
+            } catch {}
+          }
+        }
+      } catch (e) {
+        console.warn("[auth] Error verificando hint:", (e as Error).message);
+      }
+    }
+
+    if (!token) {
+      return null;
+    }
+
+    // Prioridad 2: DB
+    try {
+      await asegurarEsquemaCore();
+      const rows = await db
+        .select({ user: users })
+        .from(sessions)
+        .innerJoin(users, eq(users.id, sessions.userId))
+        .where(and(eq(sessions.token, token), gt(sessions.expiresAt, new Date())))
+        .limit(1);
+
+      const row = rows[0];
+      if (row?.user?.activo) {
+        return toSessionUser(row.user);
+      }
     } catch (e) {
-      console.warn("[auth] Error verificando hint:", (e as Error).message);
+      console.warn(
+        "[auth] DB lookup falló, intentando demo por token no disponible:",
+        (e as Error).message?.slice(0, 150),
+      );
+      // Sin base de datos no existe el mapeo token → usuario, así que la sesión
+      // sólo puede resolverse con la cookie firmada que se revisó arriba.
     }
-  }
 
-  if (!token) {
-    console.log("[auth] No hay token, retornando null");
     return null;
-  }
-
-  // Prioridad 2: DB
-  try {
-    await asegurarEsquemaCore();
-    const rows = await db
-      .select({ user: users })
-      .from(sessions)
-      .innerJoin(users, eq(users.id, sessions.userId))
-      .where(and(eq(sessions.token, token), gt(sessions.expiresAt, new Date())))
-      .limit(1);
-
-    const row = rows[0];
-    if (row?.user?.activo) {
-      console.log(`[auth] Usuario via DB: ${row.user.email}`);
-      return toSessionUser(row.user);
-    }
-  } catch (e) {
-    console.warn("[auth] DB lookup falló, intentando demo por token no disponible:", (e as Error).message?.slice(0, 150));
-    // En modo demo, no tenemos mapping token->user, pero el hint ya debió funcionar
-    // Si llegamos aquí, es que hint falló, intentar buscar en demo store por si hay alguna sesión previa
-    // No podemos mapear token a usuario en demo, así que retornamos null
-    // Pero logueamos para debug
-  }
-
-  console.log("[auth] No se pudo obtener usuario, retornando null");
-  return null;
-});
+  },
+);

@@ -125,7 +125,11 @@ export default async function ClasesPage() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {misClases.map(({ curso, inscritos }) => (
-            <Link key={curso.id} href={`/panel/clases/${curso.id}`} className="tarjeta overflow-hidden">
+            <Link
+              key={curso.id}
+              href={`/panel/clases/${curso.id}`}
+              className="tarjeta overflow-hidden"
+            >
               <div className="h-2" style={{ backgroundColor: curso.color }} />
               <div className="p-5">
                 <div className="flex items-center justify-between gap-2">
@@ -141,29 +145,29 @@ export default async function ClasesPage() {
                   {curso.semestre}° {curso.grupo} · {curso.turno}
                 </p>
                 {(() => {
-                    const estado = estadoDeClase(curso);
-                    const horario = textoHorario(curso);
-                    return (
-                      <>
-                        {estado ? (
-                          <span
-                            className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-black ${
-                              estado === "En clase ahora"
-                                ? "bg-emerald-100 text-emerald-800"
-                                : estado.startsWith("Empieza")
-                                  ? "bg-amber-100 text-amber-800"
-                                  : "bg-slate-100 text-slate-600"
-                            }`}
-                          >
-                            {estado}
-                          </span>
-                        ) : null}
-                        {horario ? (
-                          <p className="mt-1 text-[11px] font-semibold text-slate-400">{horario}</p>
-                        ) : null}
-                      </>
-                    );
-                  })()}
+                  const estado = estadoDeClase(curso);
+                  const horario = textoHorario(curso);
+                  return (
+                    <>
+                      {estado ? (
+                        <span
+                          className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-black ${
+                            estado === "En clase ahora"
+                              ? "bg-emerald-100 text-emerald-800"
+                              : estado.startsWith("Empieza")
+                                ? "bg-amber-100 text-amber-800"
+                                : "bg-slate-100 text-slate-600"
+                          }`}
+                        >
+                          {estado}
+                        </span>
+                      ) : null}
+                      {horario ? (
+                        <p className="mt-1 text-[11px] font-semibold text-slate-400">{horario}</p>
+                      ) : null}
+                    </>
+                  );
+                })()}
                 {curso.modulo ? (
                   <p className="mt-2 text-[11px] font-semibold text-slate-400">
                     Módulo {curso.modulo}: {NOMBRE_MODULO[curso.modulo]}

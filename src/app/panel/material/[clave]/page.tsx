@@ -45,7 +45,9 @@ export default async function MaterialPage({ params }: Props) {
       <article className="tarjeta overflow-hidden">
         <header className="border-b border-slate-200 bg-slate-50 p-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`rounded-md px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide ${COLOR_TIPO[material.tipo] ?? "bg-slate-100 text-slate-700"}`}>
+            <span
+              className={`rounded-md px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide ${COLOR_TIPO[material.tipo] ?? "bg-slate-100 text-slate-700"}`}
+            >
               {ETIQUETA_MATERIAL[material.tipo]}
             </span>
             <span className="text-[11px] font-bold text-slate-500">
@@ -168,7 +170,9 @@ export default async function MaterialPage({ params }: Props) {
                 href={`/panel/material/${m.clave}`}
                 className="rounded-xl border border-slate-200 p-3 transition hover:border-inst-300"
               >
-                <span className={`rounded-md px-2 py-0.5 text-[10px] font-black uppercase ${COLOR_TIPO[m.tipo] ?? "bg-slate-100"}`}>
+                <span
+                  className={`rounded-md px-2 py-0.5 text-[10px] font-black uppercase ${COLOR_TIPO[m.tipo] ?? "bg-slate-100"}`}
+                >
                   {ETIQUETA_MATERIAL[m.tipo]}
                 </span>
                 <p className="mt-1 text-sm font-bold text-slate-800">{m.titulo}</p>

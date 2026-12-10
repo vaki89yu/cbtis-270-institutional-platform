@@ -122,7 +122,10 @@ export async function crearReactivoAction(
       detalle: `${clave}: ${validacion.datos.enunciado.slice(0, 120)}`,
     });
   } catch (error) {
-    console.warn("[banco] Sin base de datos, guardando reactivo en modo demo:", (error as Error).message?.slice(0, 160));
+    console.warn(
+      "[banco] Sin base de datos, guardando reactivo en modo demo:",
+      (error as Error).message?.slice(0, 160),
+    );
     demoCrearReactivo({
       cuestionarioClave: clave,
       enunciado: validacion.datos.enunciado,

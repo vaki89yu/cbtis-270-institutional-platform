@@ -31,7 +31,15 @@ const NOMBRES_MODULOS: Record<string, string> = {
   "5": "Cotiza costos de la cadena de suministro",
 };
 
-function Boton({ children, className = "btn-primario", pendingText = "Procesando..." }: { children: React.ReactNode; className?: string; pendingText?: string }) {
+function Boton({
+  children,
+  className = "btn-primario",
+  pendingText = "Procesando...",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  pendingText?: string;
+}) {
   const { pending } = useFormStatus();
   return (
     <button type="submit" disabled={pending} className={className}>
@@ -42,15 +50,31 @@ function Boton({ children, className = "btn-primario", pendingText = "Procesando
 
 function Estado({ estado }: { estado: ActionState }) {
   if (estado.error) {
-    return <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-semibold text-rose-700">{estado.error}</p>;
+    return (
+      <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-semibold text-rose-700">
+        {estado.error}
+      </p>
+    );
   }
   if (estado.ok) {
-    return <p className="rounded-xl border border-inst-200 bg-inst-50 px-3.5 py-2.5 text-sm font-semibold text-inst-800">{estado.ok}</p>;
+    return (
+      <p className="rounded-xl border border-inst-200 bg-inst-50 px-3.5 py-2.5 text-sm font-semibold text-inst-800">
+        {estado.ok}
+      </p>
+    );
   }
   return null;
 }
 
-function Campo({ label, children, helper }: { label: string; children: React.ReactNode; helper?: string }) {
+function Campo({
+  label,
+  children,
+  helper,
+}: {
+  label: string;
+  children: React.ReactNode;
+  helper?: string;
+}) {
   return (
     <label className="block">
       <span className="mb-1.5 block text-sm font-semibold text-slate-700">{label}</span>
@@ -77,6 +101,7 @@ export function RegistroProfesional({
   const [moduloNum, setModuloNum] = useState("1");
   const [submoduloNum, setSubmoduloNum] = useState("1");
   const [emailOtp, setEmailOtp] = useState(googleEmail);
+  const [emailGooglePrevio, setEmailGooglePrevio] = useState(googleEmail);
 
   const [otpState, setOtpState] = useState<ActionState>({});
   const [otpLoading, setOtpLoading] = useState(false);
@@ -90,11 +115,14 @@ export function RegistroProfesional({
       const res = await fetch(`/api/docentes?t=${Date.now()}`, { cache: "no-store" });
       const data = (await res.json()) as { ok?: boolean; docentes?: Docente[] };
       if (data.ok && data.docentes) setDocentesLive(data.docentes);
-    } catch { /* silencioso */ }
+    } catch {
+      /* silencioso */
+    }
   }, []);
 
+  // La lista de docentes llega del servidor y se refresca sola mientras el
+  // formulario está abierto, por si alguien se registra en paralelo.
   useEffect(() => {
-    cargarDocentes();
     const intervalo = setInterval(cargarDocentes, 5000);
     const alVolver = () => cargarDocentes();
     window.addEventListener("focus", alVolver);
@@ -104,14 +132,12 @@ export function RegistroProfesional({
     };
   }, [cargarDocentes]);
 
-  useEffect(() => {
-    if (tipo === "estudiante") cargarDocentes();
-  }, [tipo, cargarDocentes]);
-
-  // Sincronizar email si viene de Google
-  useEffect(() => {
-    if (googleEmail) setEmailOtp(googleEmail);
-  }, [googleEmail]);
+  // Si el correo verificado con Google cambia (por ejemplo al volver del
+  // consentimiento), se refleja en el campo sin pasar por un efecto.
+  if (googleEmail && googleEmail !== emailGooglePrevio) {
+    setEmailGooglePrevio(googleEmail);
+    setEmailOtp(googleEmail);
+  }
 
   const docentesSugeridos = useMemo(
     () =>
@@ -152,7 +178,6 @@ export function RegistroProfesional({
   }
 
   async function pedirOtp() {
-    console.log("[OTP] Solicitando código para:", emailOtp);
     if (!emailOtp || !emailOtp.includes("@")) {
       setOtpState({ error: "Escribe un correo válido primero." });
       return;
@@ -167,7 +192,6 @@ export function RegistroProfesional({
         body: JSON.stringify({ email: emailOtp }),
         credentials: "same-origin",
       });
-      console.log("[OTP] Respuesta status:", res.status);
       const data = (await res.json()) as {
         ok?: boolean;
         error?: string;
@@ -175,7 +199,6 @@ export function RegistroProfesional({
         modo?: string;
         codigo?: string;
       };
-      console.log("[OTP] Data:", data);
       if (!res.ok || !data.ok) {
         setOtpState({ error: data.error ?? "No se pudo generar el código." });
         return;
@@ -183,16 +206,20 @@ export function RegistroProfesional({
       if (data.codigo) {
         setCodigoDemo(data.codigo);
         setOtpState({
-          ok: data.modo === "demo" 
-            ? `Modo demo: tu código es ${data.codigo}. Ya puedes usarlo abajo.`
-            : data.message ?? "Código enviado. Revisa tu correo.",
+          ok:
+            data.modo === "demo"
+              ? `Modo demo: tu código es ${data.codigo}. Ya puedes usarlo abajo.`
+              : (data.message ?? "Código enviado. Revisa tu correo."),
         });
       } else {
         setOtpState({ ok: data.message ?? "Código enviado. Revisa tu correo." });
       }
     } catch (err) {
       console.error("[OTP] Error fetch:", err);
-      setOtpState({ error: "No se pudo conectar para generar el código. Intenta nuevamente. Verifica que el correo sea válido." });
+      setOtpState({
+        error:
+          "No se pudo conectar para generar el código. Intenta nuevamente. Verifica que el correo sea válido.",
+      });
     } finally {
       setOtpLoading(false);
     }
@@ -205,8 +232,8 @@ export function RegistroProfesional({
           <span className="auth-kicker">Sistema Escolar</span>
           <h2 className="mt-5 text-2xl font-bold leading-tight">Alta en la Plataforma</h2>
           <p className="mt-3 text-sm leading-relaxed text-white/80">
-            Registro institucional para la comunidad de Logística. Selecciona tu perfil, verifica tu correo
-            y vincula tus asignaturas escolares.
+            Registro institucional para la comunidad de Logística. Selecciona tu perfil, verifica tu
+            correo y vincula tus asignaturas escolares.
           </p>
           <div className="mt-6 grid grid-cols-3 gap-2">
             {[
@@ -214,15 +241,19 @@ export function RegistroProfesional({
               ["Paso 2", "Completar"],
               ["Paso 3", "Ingresar"],
             ].map(([paso, texto]) => (
-              <div key={paso} className="rounded-xl border border-white/12 bg-white/8 p-3 text-center">
+              <div
+                key={paso}
+                className="rounded-xl border border-white/12 bg-white/8 p-3 text-center"
+              >
                 <p className="text-[11px] font-bold text-sky-200">{paso}</p>
                 <p className="mt-0.5 text-xs font-semibold text-white/90">{texto}</p>
               </div>
             ))}
           </div>
           <div className="mt-5 rounded-2xl border border-sky-200/25 bg-white/10 p-4 text-xs leading-relaxed text-white/80">
-            <strong className="text-sky-200">Grupos escolares:</strong> E y F en turnos matutino y vespertino.
-            Alumnos eligen a su docente; docentes configuran submódulos y grupos a su cargo.
+            <strong className="text-sky-200">Grupos escolares:</strong> E y F en turnos matutino y
+            vespertino. Alumnos eligen a su docente; docentes configuran submódulos y grupos a su
+            cargo.
           </div>
         </div>
 
@@ -251,16 +282,21 @@ export function RegistroProfesional({
               />
             </Campo>
             <p className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
-              El código de verificación se envía únicamente a tu correo electrónico. En modo demo se muestra aquí mismo.
+              El código de verificación se envía únicamente a tu correo electrónico. En modo demo se
+              muestra aquí mismo.
             </p>
             <Estado estado={otpState} />
             {codigoDemo ? (
               <div className="rounded-xl border-2 border-blue-300 bg-blue-50 px-4 py-4">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-blue-700">
-                  <span className="inline-flex items-center gap-1.5"><Icono nombre="verificado" tamano={14} /> Código generado</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Icono nombre="verificado" tamano={14} /> Código generado
+                  </span>
                 </p>
                 <div className="mt-2 flex items-center justify-between gap-3">
-                  <span className="text-3xl font-black tracking-[0.3em] text-blue-900">{codigoDemo}</span>
+                  <span className="text-3xl font-black tracking-[0.3em] text-blue-900">
+                    {codigoDemo}
+                  </span>
                   <button
                     type="button"
                     onClick={() => autocompletarOtp(codigoDemo)}
@@ -269,7 +305,9 @@ export function RegistroProfesional({
                     Usar código
                   </button>
                 </div>
-                <p className="mt-2 text-xs text-blue-600">Click en "Usar código" para autocompletar abajo</p>
+                <p className="mt-2 text-xs text-blue-600">
+                  Da clic en «Usar código» para llenar el campo de abajo.
+                </p>
               </div>
             ) : null}
             <button
@@ -287,7 +325,9 @@ export function RegistroProfesional({
                 </span>
               )}
             </button>
-            <p className="text-[11px] text-slate-400 text-center">Si el botón no responde, verifica que el correo tenga @ y dominio</p>
+            <p className="text-[11px] text-slate-400 text-center">
+              Si el botón no responde, verifica que el correo tenga @ y dominio
+            </p>
           </div>
         </div>
 
@@ -305,8 +345,9 @@ export function RegistroProfesional({
           <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">
             <p className="font-black">Continúa con OTP</p>
             <p className="mt-1 text-xs leading-relaxed">
-              Para esta versión rápida, escribe tu correo y solicita el código OTP. Cuando se agreguen
-              credenciales Google OAuth reales, este mismo botón iniciará sesión automáticamente.
+              Para esta versión rápida, escribe tu correo y solicita el código OTP. Cuando se
+              agreguen credenciales Google OAuth reales, este mismo botón iniciará sesión
+              automáticamente.
             </p>
           </div>
         ) : null}
@@ -317,11 +358,19 @@ export function RegistroProfesional({
           <div className="absolute -right-10 -top-14 h-32 w-32 rounded-full bg-inst-200/40 blur-2xl" />
           <div className="relative flex items-start justify-between gap-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-blue-700">Formulario Oficial</p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Información del Usuario</h2>
-              <p className="mt-1.5 text-sm text-slate-600">Elige si eres estudiante o docente para completar los datos correspondientes.</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-blue-700">
+                Formulario Oficial
+              </p>
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                Información del Usuario
+              </h2>
+              <p className="mt-1.5 text-sm text-slate-600">
+                Elige si eres estudiante o docente para completar los datos correspondientes.
+              </p>
             </div>
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-inst-700 shadow-sm ring-1 ring-slate-200"><Icono nombre="check" tamano={20} /></div>
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-inst-700 shadow-sm ring-1 ring-slate-200">
+              <Icono nombre="check" tamano={20} />
+            </div>
           </div>
         </div>
 
@@ -333,10 +382,16 @@ export function RegistroProfesional({
               className={`group rounded-2xl border p-4 text-left transition ${tipo === "estudiante" ? "border-sky-300 bg-gradient-to-br from-sky-50 to-white shadow-md ring-1 ring-sky-200/50" : "border-slate-200 bg-white/80 hover:border-sky-200 hover:bg-sky-50/50"}`}
             >
               <span className="flex items-center gap-3">
-                <span className={`flex h-11 w-11 items-center justify-center rounded-xl text-lg font-bold shadow-sm ${tipo === "estudiante" ? "bg-sky-300 text-white" : "bg-slate-100 text-slate-500"}`}>A</span>
+                <span
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl text-lg font-bold shadow-sm ${tipo === "estudiante" ? "bg-sky-300 text-white" : "bg-slate-100 text-slate-500"}`}
+                >
+                  A
+                </span>
                 <span>
                   <span className="block text-base font-semibold text-slate-900">Alumno</span>
-                  <span className="mt-0.5 block text-xs font-semibold text-slate-600">Control escolar y docente a cargo</span>
+                  <span className="mt-0.5 block text-xs font-semibold text-slate-600">
+                    Control escolar y docente a cargo
+                  </span>
                 </span>
               </span>
             </button>
@@ -346,10 +401,16 @@ export function RegistroProfesional({
               className={`group rounded-2xl border p-4 text-left transition ${tipo === "docente" ? "border-sky-300 bg-gradient-to-br from-sky-50 to-white shadow-md ring-1 ring-sky-200/50" : "border-slate-200 bg-white/80 hover:border-sky-200 hover:bg-sky-50/50"}`}
             >
               <span className="flex items-center gap-3">
-                <span className={`flex h-11 w-11 items-center justify-center rounded-xl text-lg font-bold shadow-sm ${tipo === "docente" ? "bg-sky-300 text-white" : "bg-slate-100 text-slate-500"}`}>D</span>
+                <span
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl text-lg font-bold shadow-sm ${tipo === "docente" ? "bg-sky-300 text-white" : "bg-slate-100 text-slate-500"}`}
+                >
+                  D
+                </span>
                 <span>
                   <span className="block text-base font-semibold text-slate-900">Docente</span>
-                  <span className="mt-0.5 block text-xs font-semibold text-slate-600">Módulos, grupos y turnos</span>
+                  <span className="mt-0.5 block text-xs font-semibold text-slate-600">
+                    Módulos, grupos y turnos
+                  </span>
                 </span>
               </span>
             </button>
@@ -359,7 +420,17 @@ export function RegistroProfesional({
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <Campo label="Nombre completo">
-                <input name="nombre" required defaultValue={googleName} className="campo" placeholder={tipo === "docente" ? "Mtra. Pamela Gómez Hernández" : "Josué Roberto Hernández López"} />
+                <input
+                  name="nombre"
+                  required
+                  defaultValue={googleName}
+                  className="campo"
+                  placeholder={
+                    tipo === "docente"
+                      ? "Mtra. Pamela Gómez Hernández"
+                      : "Josué Roberto Hernández López"
+                  }
+                />
               </Campo>
             </div>
 
@@ -381,13 +452,33 @@ export function RegistroProfesional({
                 Correo verificado. Completa tus datos de alumno o docente para guardar la cuenta.
               </div>
             ) : (
-              <Campo label="Código OTP" helper={codigoDemo ? `Usa: ${codigoDemo}` : "El mismo código que te llegó a tu correo."}>
-                <input ref={otpInputRef} name="otp" required={!googleVerified} inputMode="numeric" maxLength={6} className="campo tracking-[0.35em] font-bold" placeholder="123456" />
+              <Campo
+                label="Código OTP"
+                helper={
+                  codigoDemo ? `Usa: ${codigoDemo}` : "El mismo código que te llegó a tu correo."
+                }
+              >
+                <input
+                  ref={otpInputRef}
+                  name="otp"
+                  required={!googleVerified}
+                  inputMode="numeric"
+                  maxLength={6}
+                  className="campo tracking-[0.35em] font-bold"
+                  placeholder="123456"
+                />
               </Campo>
             )}
 
             <Campo label="Contraseña" helper="Mínimo 8 caracteres.">
-              <input name="password" type="password" required minLength={8} className="campo" placeholder="Contraseña " />
+              <input
+                name="password"
+                type="password"
+                required
+                minLength={8}
+                className="campo"
+                placeholder="Contraseña "
+              />
             </Campo>
 
             <Campo label="Teléfono de contacto">
@@ -396,7 +487,12 @@ export function RegistroProfesional({
 
             {tipo === "estudiante" ? (
               <Campo label="Turno">
-                <select name="turno" className="campo" value={turno} onChange={(e) => setTurno(e.target.value)}>
+                <select
+                  name="turno"
+                  className="campo"
+                  value={turno}
+                  onChange={(e) => setTurno(e.target.value)}
+                >
                   <option>Matutino</option>
                   <option>Vespertino</option>
                 </select>
@@ -407,15 +503,27 @@ export function RegistroProfesional({
 
             <div className={tipo === "estudiante" ? "grid grid-cols-2 gap-3" : ""}>
               <Campo label="Semestre">
-                <select name="semestre" className="campo" value={semestre} onChange={(e) => setSemestre(e.target.value)}>
+                <select
+                  name="semestre"
+                  className="campo"
+                  value={semestre}
+                  onChange={(e) => setSemestre(e.target.value)}
+                >
                   {[2, 3, 4, 5, 6].map((sem) => (
-                    <option key={sem} value={sem}>{sem}°</option>
+                    <option key={sem} value={sem}>
+                      {sem}°
+                    </option>
                   ))}
                 </select>
               </Campo>
               {tipo === "estudiante" ? (
                 <Campo label="Grupo">
-                  <select name="grupo" className="campo" value={grupo} onChange={(e) => setGrupo(e.target.value)}>
+                  <select
+                    name="grupo"
+                    className="campo"
+                    value={grupo}
+                    onChange={(e) => setGrupo(e.target.value)}
+                  >
                     {["A", "B", "C", "D", "E", "F"].map((g) => (
                       <option key={g} value={g}>
                         {g}
@@ -438,7 +546,9 @@ export function RegistroProfesional({
                     onChange={(e) => setModuloNum(e.target.value)}
                   >
                     {[1, 2, 3, 4, 5].map((m) => (
-                      <option key={m} value={m}>Módulo {m}</option>
+                      <option key={m} value={m}>
+                        Módulo {m}
+                      </option>
                     ))}
                   </select>
                 </Campo>
@@ -450,7 +560,9 @@ export function RegistroProfesional({
                     onChange={(e) => setSubmoduloNum(e.target.value)}
                   >
                     {[1, 2, 3, 4].map((s) => (
-                      <option key={s} value={s}>Submódulo {s}</option>
+                      <option key={s} value={s}>
+                        Submódulo {s}
+                      </option>
                     ))}
                   </select>
                 </Campo>
@@ -485,13 +597,22 @@ export function RegistroProfesional({
                   <input name="numeroControlEscolar" className="campo" placeholder="CE-270-014" />
                 </Campo>
                 <label className="sm:col-span-2 flex items-start gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
-                  <input type="checkbox" name="aceptoReglamento" required className="mt-1 h-4 w-4 rounded border-slate-300" />
-                  Acepto el reglamento, el uso académico de mis datos y el seguimiento por parte del docente responsable de Logística.
+                  <input
+                    type="checkbox"
+                    name="aceptoReglamento"
+                    required
+                    className="mt-1 h-4 w-4 rounded border-slate-300"
+                  />
+                  Acepto el reglamento, el uso académico de mis datos y el seguimiento por parte del
+                  docente responsable de Logística.
                 </label>
               </>
             ) : (
               <>
-                <Campo label="Nombre del módulo" helper="Se completa automáticamente según el módulo seleccionado.">
+                <Campo
+                  label="Nombre del módulo"
+                  helper="Se completa automáticamente según el módulo seleccionado."
+                >
                   <input
                     name="moduloNombre"
                     value={NOMBRES_MODULOS[moduloNum] ?? ""}
@@ -500,7 +621,11 @@ export function RegistroProfesional({
                   />
                 </Campo>
                 <Campo label="Nombre del submódulo">
-                  <input name="submoduloNombre" className="campo" placeholder="Control de inventarios y conteo cíclico" />
+                  <input
+                    name="submoduloNombre"
+                    className="campo"
+                    placeholder="Control de inventarios y conteo cíclico"
+                  />
                 </Campo>
 
                 <div className="sm:col-span-2 grid gap-3 sm:grid-cols-2">
@@ -509,7 +634,10 @@ export function RegistroProfesional({
                     <p className="mb-2 text-xs text-slate-500">Puedes marcar uno o los dos.</p>
                     <div className="flex gap-4">
                       {["A", "B", "C", "D", "E", "F"].map((g) => (
-                        <label key={g} className="flex items-center gap-2 text-sm font-medium text-slate-700">
+                        <label
+                          key={g}
+                          className="flex items-center gap-2 text-sm font-medium text-slate-700"
+                        >
                           <input
                             type="checkbox"
                             name="gruposResponsables"
@@ -529,7 +657,10 @@ export function RegistroProfesional({
                     <p className="mb-2 text-xs text-slate-500">Puedes marcar uno o los dos.</p>
                     <div className="flex gap-4">
                       {["Matutino", "Vespertino"].map((t) => (
-                        <label key={t} className="flex items-center gap-2 text-sm font-medium text-slate-700">
+                        <label
+                          key={t}
+                          className="flex items-center gap-2 text-sm font-medium text-slate-700"
+                        >
                           <input
                             type="checkbox"
                             name="turnosResponsables"
@@ -549,7 +680,10 @@ export function RegistroProfesional({
                   <p className="font-bold">Resumen de tu asignación</p>
                   <ul className="mt-2 space-y-1">
                     <li>
-                      Impartes <strong>Módulo {moduloNum} · Submódulo {submoduloNum}</strong>
+                      Impartes{" "}
+                      <strong>
+                        Módulo {moduloNum} · Submódulo {submoduloNum}
+                      </strong>
                     </li>
                     <li>
                       Semestre: <strong>{semestre}°</strong>
@@ -571,7 +705,8 @@ export function RegistroProfesional({
                     ) : (
                       <>
                         Recibirás registros, inicios de sesión y seguimiento de los alumnos de{" "}
-                        <strong>{semestre}° semestre</strong>, {gruposDocente.length > 1 ? "grupos" : "grupo"}{" "}
+                        <strong>{semestre}° semestre</strong>,{" "}
+                        {gruposDocente.length > 1 ? "grupos" : "grupo"}{" "}
                         <strong>{enTexto(gruposDocente, "")}</strong>,{" "}
                         {turnosDocente.length > 1 ? "turnos" : "turno"}{" "}
                         <strong>{enTexto(turnosDocente, "")}</strong>.

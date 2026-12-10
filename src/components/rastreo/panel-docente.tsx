@@ -50,8 +50,8 @@ export function PanelRastreoDocente({
               Cargar embarques al aula
             </h2>
             <p className="mt-1 text-sm text-slate-500">
-              Elige el aula una vez y crea embarques uno por uno o todo un módulo completo: el folio,
-              la ruta y los eventos se generan solos.
+              Elige el aula una vez y crea embarques uno por uno o todo un módulo completo: el
+              folio, la ruta y los eventos se generan solos.
             </p>
           </div>
           <label className="text-xs font-bold text-slate-600">
@@ -91,12 +91,17 @@ export function PanelRastreoDocente({
                   {delModulo.length} embarques del módulo
                 </p>
                 <p className="mt-0.5 text-[11px] text-slate-500">
-                  {yaCreados > 0 ? `${yaCreados} ya creados · no se duplican` : "Ninguno creado todavía"}
+                  {yaCreados > 0
+                    ? `${yaCreados} ya creados · no se duplican`
+                    : "Ninguno creado todavía"}
                 </p>
                 <form action={crearEmbarquesDelModuloAction} className="mt-3">
                   <input type="hidden" name="modulo" value={modulo} />
                   <input type="hidden" name="courseId" value={aulaId} />
-                  <BotonEnviar className="btn-primario w-full px-3 py-2 text-xs" pendienteTexto="Creando…">
+                  <BotonEnviar
+                    className="btn-primario w-full px-3 py-2 text-xs"
+                    pendienteTexto="Creando…"
+                  >
                     Crear todo el Módulo {modulo}
                   </BotonEnviar>
                 </form>
@@ -108,9 +113,7 @@ export function PanelRastreoDocente({
 
       {modulos.map((modulo) => (
         <section key={modulo} className="tarjeta p-6">
-          <h2 className="text-lg font-black text-slate-900">
-            Escenarios del Módulo {modulo}
-          </h2>
+          <h2 className="text-lg font-black text-slate-900">Escenarios del Módulo {modulo}</h2>
           <div className="mt-4 space-y-3">
             {escenarios
               .filter((e) => e.modulo === modulo)
@@ -134,7 +137,9 @@ export function PanelRastreoDocente({
                                 : "bg-sky-100 text-sky-800"
                             }`}
                           >
-                            {escenario.modoSugerido === "gps" ? "Conviene GPS real" : "Conviene simulado"}
+                            {escenario.modoSugerido === "gps"
+                              ? "Conviene GPS real"
+                              : "Conviene simulado"}
                           </span>
                           {shipmentId ? (
                             <a
@@ -150,7 +155,8 @@ export function PanelRastreoDocente({
                           {escenario.descripcion}
                         </p>
                         <p className="mt-1 text-[11px] font-semibold text-slate-400">
-                          {escenario.origen} → {escenario.destino} · {escenario.carga} · {escenario.unidad}
+                          {escenario.origen} → {escenario.destino} · {escenario.carga} ·{" "}
+                          {escenario.unidad}
                         </p>
                       </div>
                       <div className="shrink-0">

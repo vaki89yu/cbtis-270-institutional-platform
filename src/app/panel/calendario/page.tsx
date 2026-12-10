@@ -39,7 +39,10 @@ function chip(evento: EventoCalendario, estudiante: boolean) {
       className={`block truncate rounded-lg border px-1.5 py-1 text-[10px] font-semibold leading-tight ${color}`}
       title={`${evento.titulo} · ${evento.curso} · ${horaLocal(evento.fechaEntrega)} · ${estado}`}
     >
-      <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ backgroundColor: evento.color }} />
+      <span
+        className="mr-1 inline-block h-1.5 w-1.5 rounded-full align-middle"
+        style={{ backgroundColor: evento.color }}
+      />
       {evento.titulo}
     </Link>
   );
@@ -70,15 +73,19 @@ export default async function CalendarioPage({ searchParams }: Props) {
   }
 
   const celdas: Array<{ dia: number | null; clave: string; eventos: EventoCalendario[] }> = [];
-  for (let i = 0; i < primerDiaSemana; i += 1) celdas.push({ dia: null, clave: `vacio-${i}`, eventos: [] });
+  for (let i = 0; i < primerDiaSemana; i += 1)
+    celdas.push({ dia: null, clave: `vacio-${i}`, eventos: [] });
   for (let dia = 1; dia <= diasDelMes; dia += 1) {
     const clave = `${anio}-${String(numeroMes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
     celdas.push({ dia, clave, eventos: porDia.get(clave) ?? [] });
   }
-  while (celdas.length % 7 !== 0) celdas.push({ dia: null, clave: `fin-${celdas.length}`, eventos: [] });
+  while (celdas.length % 7 !== 0)
+    celdas.push({ dia: null, clave: `fin-${celdas.length}`, eventos: [] });
 
   const hoyClave = calendario.hoyClave;
-  const proximos = calendario.eventos.filter((evento) => !fechaVencida(evento.fechaEntrega)).slice(0, 6);
+  const proximos = calendario.eventos
+    .filter((evento) => !fechaVencida(evento.fechaEntrega))
+    .slice(0, 6);
 
   return (
     <div className="space-y-6">
@@ -123,7 +130,11 @@ export default async function CalendarioPage({ searchParams }: Props) {
               <span className="mb-1 block text-[11px] font-black uppercase tracking-wide text-slate-500">
                 Aula
               </span>
-              <select name="aula" defaultValue={calendario.aulaSeleccionada ?? ""} className="campo py-1.5 text-xs">
+              <select
+                name="aula"
+                defaultValue={calendario.aulaSeleccionada ?? ""}
+                className="campo py-1.5 text-xs"
+              >
                 <option value="">Todas mis aulas</option>
                 {calendario.aulas.map((fila) => (
                   <option key={fila.id} value={fila.id}>
@@ -136,7 +147,10 @@ export default async function CalendarioPage({ searchParams }: Props) {
               Filtrar
             </button>
             {calendario.aulaSeleccionada ? (
-              <Link href={`/panel/calendario?mes=${calendario.mes}`} className="text-xs font-bold text-inst-700 underline">
+              <Link
+                href={`/panel/calendario?mes=${calendario.mes}`}
+                className="text-xs font-bold text-inst-700 underline"
+              >
                 Quitar filtro
               </Link>
             ) : null}
@@ -146,8 +160,8 @@ export default async function CalendarioPage({ searchParams }: Props) {
 
       {calendario.sinBaseDeDatos ? (
         <div className="tarjeta p-6 text-sm text-slate-500">
-          El calendario necesita la base de datos del plantel. En el preview no hay conexión, así que
-          aparece vacío.
+          El calendario necesita la base de datos del plantel. En el preview no hay conexión, así
+          que aparece vacío.
         </div>
       ) : calendario.eventos.length === 0 ? (
         <div className="tarjeta p-10 text-center">
@@ -162,7 +176,10 @@ export default async function CalendarioPage({ searchParams }: Props) {
         <section className="tarjeta overflow-hidden">
           <div className="grid grid-cols-7 border-b border-slate-100 bg-slate-50">
             {DIAS.map((dia) => (
-              <div key={dia} className="px-2 py-2 text-center text-[10px] font-black uppercase tracking-wider text-slate-400">
+              <div
+                key={dia}
+                className="px-2 py-2 text-center text-[10px] font-black uppercase tracking-wider text-slate-400"
+              >
                 {dia}
               </div>
             ))}
@@ -172,7 +189,11 @@ export default async function CalendarioPage({ searchParams }: Props) {
               <div
                 key={celda.clave}
                 className={`min-h-24 border-b border-r border-slate-100 p-1.5 ${
-                  celda.dia === null ? "bg-slate-50/60" : celda.clave === hoyClave ? "bg-inst-50/50" : "bg-white"
+                  celda.dia === null
+                    ? "bg-slate-50/60"
+                    : celda.clave === hoyClave
+                      ? "bg-inst-50/50"
+                      : "bg-white"
                 }`}
               >
                 {celda.dia ? (
@@ -208,9 +229,14 @@ export default async function CalendarioPage({ searchParams }: Props) {
           </h2>
           <ul className="mt-3 divide-y divide-slate-100">
             {proximos.map((evento) => (
-              <li key={evento.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+              <li
+                key={evento.id}
+                className="flex flex-wrap items-center justify-between gap-2 py-2"
+              >
                 <Link href={`/panel/tareas/${evento.id}`} className="min-w-0">
-                  <span className="block truncate text-sm font-bold text-slate-800">{evento.titulo}</span>
+                  <span className="block truncate text-sm font-bold text-slate-800">
+                    {evento.titulo}
+                  </span>
                   <span className="block text-xs text-slate-500">
                     {evento.curso} · {horaLocal(evento.fechaEntrega)} · {evento.parcial}° parcial ·{" "}
                     {evento.puntos} puntos

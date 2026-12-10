@@ -58,7 +58,9 @@ export default async function UsuariosPage() {
           ] as const
         ).map(([etiqueta, valor]) => (
           <div key={etiqueta} className="tarjeta p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{etiqueta}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              {etiqueta}
+            </p>
             <p className="mt-1 text-3xl font-black text-inst-700">{valor}</p>
           </div>
         ))}
@@ -74,14 +76,30 @@ export default async function UsuariosPage() {
             botonClase="btn-primario w-full"
           >
             <input name="nombre" required className="campo" placeholder="Nombre completo" />
-            <input name="email" type="email" required className="campo" placeholder="correo@cbtis270.edu.mx" />
-            <input name="password" type="password" required className="campo" placeholder="Contraseña temporal" />
+            <input
+              name="email"
+              type="email"
+              required
+              className="campo"
+              placeholder="correo@cbtis270.edu.mx"
+            />
+            <input
+              name="password"
+              type="password"
+              required
+              className="campo"
+              placeholder="Contraseña temporal"
+            />
             <select name="rol" className="campo" defaultValue="docente">
               <option value="docente">Docente de Logística</option>
               <option value="estudiante">Estudiante</option>
               <option value="admin">Administración</option>
             </select>
-            <input name="matricula" className="campo" placeholder="Matrícula o número de empleado" />
+            <input
+              name="matricula"
+              className="campo"
+              placeholder="Matrícula o número de empleado"
+            />
             <select name="especialidad" className="campo" defaultValue="">
               <option value="">Sin módulo profesional asignado</option>
               {ESPECIALIDADES.map((e) => (
@@ -119,7 +137,11 @@ export default async function UsuariosPage() {
                     <td className="px-4 py-3">
                       <form action={cambiarRolAction} className="flex items-center gap-2">
                         <input type="hidden" name="userId" value={u.id} />
-                        <select name="rol" defaultValue={u.rol} className="rounded-lg border border-slate-300 px-2 py-1 text-xs">
+                        <select
+                          name="rol"
+                          defaultValue={u.rol}
+                          className="rounded-lg border border-slate-300 px-2 py-1 text-xs"
+                        >
                           <option value="estudiante">Estudiante</option>
                           <option value="docente">Docente de Logística</option>
                           <option value="admin">Admin</option>
@@ -154,7 +176,10 @@ export default async function UsuariosPage() {
                       )}
                     </td>
                     <td className="px-4 py-3">
-                      <form action={restablecerPasswordAction} className="flex items-center gap-1.5">
+                      <form
+                        action={restablecerPasswordAction}
+                        className="flex items-center gap-1.5"
+                      >
                         <input type="hidden" name="userId" value={u.id} />
                         <input
                           name="temporal"
@@ -168,7 +193,9 @@ export default async function UsuariosPage() {
                         </BotonEnviar>
                       </form>
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-500">{formatoFecha(u.createdAt)}</td>
+                    <td className="px-4 py-3 text-xs text-slate-500">
+                      {formatoFecha(u.createdAt)}
+                    </td>
                     <td className="px-4 py-3">
                       {u.id === admin.id ? (
                         <span className="text-xs font-semibold text-inst-700">Tu cuenta</span>
@@ -200,11 +227,16 @@ export default async function UsuariosPage() {
         </p>
         <div className="mt-4 divide-y divide-slate-100">
           {bitacora.map((b) => (
-            <div key={b.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs">
+            <div
+              key={b.id}
+              className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs"
+            >
               <div className="min-w-0">
                 <p className="font-bold text-slate-800">
                   {b.accion.replace(/_/g, " ")}
-                  {b.actor ? <span className="font-semibold text-slate-500"> · {b.actor}</span> : null}
+                  {b.actor ? (
+                    <span className="font-semibold text-slate-500"> · {b.actor}</span>
+                  ) : null}
                 </p>
                 {b.detalle ? <p className="truncate text-slate-500">{b.detalle}</p> : null}
               </div>

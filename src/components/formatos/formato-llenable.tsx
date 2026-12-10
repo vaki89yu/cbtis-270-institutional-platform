@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactElement } from "react";
+import { useMemo, useState, type ReactElement } from "react";
 import type { Campo, FormatoDinamico } from "@/lib/formatos/catalogo";
 import {
   GRUPOS,
@@ -21,6 +21,12 @@ import { abrirImprimible } from "@/lib/formatos/imprimible";
 import { Icono } from "@/components/iconos";
 
 type Datos = Record<string, string | string[]>;
+
+/** Datos de apoyo que los campos de selección necesitan para dibujarse. */
+type ContextoCampos = {
+  docentes: Array<{ id: number; nombre: string }>;
+  matricula: string;
+};
 
 type Props = {
   formato: FormatoDinamico;
@@ -52,6 +58,7 @@ function seleccionarCampo(
   campo: Campo,
   valor: unknown,
   onChange: (v: string | string[]) => void,
+  contexto: ContextoCampos,
 ): ReactElement {
   const v = String(valor ?? "");
   const inputClass = "campo w-full";
@@ -59,16 +66,39 @@ function seleccionarCampo(
   if (campo.tipo === "fecha") {
     const esFechaElaboracion = campo.id === "fecha";
     return (
-      <input type="date" value={v || hoy()} readOnly={esFechaElaboracion} onChange={(e) => onChange(e.target.value)} className={`${inputClass} ${esFechaElaboracion ? "cursor-not-allowed border-blue-200 bg-blue-50/80 text-slate-600" : ""}`} />
+      <input
+        type="date"
+        value={v || hoy()}
+        readOnly={esFechaElaboracion}
+        onChange={(e) => onChange(e.target.value)}
+        className={`${inputClass} ${esFechaElaboracion ? "cursor-not-allowed border-blue-200 bg-blue-50/80 text-slate-600" : ""}`}
+      />
     );
   }
 
   if (campo.tipo === "numero") {
-    return <input type="number" value={v} onChange={(e) => onChange(e.target.value)} placeholder={campo.placeholder} className={inputClass} inputMode="decimal" />;
+    return (
+      <input
+        type="number"
+        value={v}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={campo.placeholder}
+        className={inputClass}
+        inputMode="decimal"
+      />
+    );
   }
 
   if (campo.tipo === "textoLargo") {
-    return <textarea rows={3} value={v} onChange={(e) => onChange(e.target.value)} placeholder={campo.placeholder} className={inputClass} />;
+    return (
+      <textarea
+        rows={3}
+        value={v}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={campo.placeholder}
+        className={inputClass}
+      />
+    );
   }
 
   // Selección semántica por contenido del campo
@@ -81,29 +111,57 @@ function seleccionarCampo(
   const esDocente = es("docente") || campo.etiqueta.includes("Docente responsable");
   const esMatricula = id === "matricula";
   const esIncoterms = es("incoterms");
-  const esUnidadMedida = campo.etiqueta.includes("Unidad de medida") || es("unidad") || id === "umt";
+  const esUnidadMedida =
+    campo.etiqueta.includes("Unidad de medida") || es("unidad") || id === "umt";
   const esTransporte = es("transporte") && !es("transportista");
-  const esConfigVehicular = es("configvehicular") || campo.etiqueta.includes("Configuración vehicular");
+  const esConfigVehicular =
+    es("configvehicular") || campo.etiqueta.includes("Configuración vehicular");
   const esPrioridad = es("prioridad") || campo.etiqueta.includes("Prioridad");
   const esMoneda = es("moneda");
   const esEstado = es("estado") && !es("estadoFisico") && !es("estadoRecepcion");
   const esTipo = es("tipo") && !es("tipoSello") && !es("tipocomprobante");
   const esTipoSello = es("tiposello") || es("sello");
 
-  const lugarEntregaOAlmacen = es("almacen") || es("lugar_entrega") || campo.etiqueta.includes("Lugar de entrega") || campo.etiqueta.includes("Área / almacén");
+  const lugarEntregaOAlmacen =
+    es("almacen") ||
+    es("lugar_entrega") ||
+    campo.etiqueta.includes("Lugar de entrega") ||
+    campo.etiqueta.includes("Área / almacén");
 
   if (campo.tipo === "correo") {
-    return <input type="email" value={v} onChange={(e) => onChange(e.target.value)} placeholder={campo.placeholder} className={inputClass} inputMode="email" />;
+    return (
+      <input
+        type="email"
+        value={v}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={campo.placeholder}
+        className={inputClass}
+        inputMode="email"
+      />
+    );
   }
   if (campo.tipo === "telefono") {
-    return <input type="tel" value={v} onChange={(e) => onChange(e.target.value)} placeholder={campo.placeholder} className={inputClass} inputMode="tel" />;
+    return (
+      <input
+        type="tel"
+        value={v}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={campo.placeholder}
+        className={inputClass}
+        inputMode="tel"
+      />
+    );
   }
 
   if (esGrupo) {
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona</option>
-        {GRUPOS.map((x) => <option key={x} value={x}>{x}</option>)}
+        {GRUPOS.map((x) => (
+          <option key={x} value={x}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
@@ -112,7 +170,11 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona</option>
-        {SEMESTRES.map((x) => <option key={x} value={x}>{x}°</option>)}
+        {SEMESTRES.map((x) => (
+          <option key={x} value={x}>
+            {x}°
+          </option>
+        ))}
       </select>
     );
   }
@@ -121,7 +183,11 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona</option>
-        {TURNOS.map((x) => <option key={x} value={x}>{x}</option>)}
+        {TURNOS.map((x) => (
+          <option key={x} value={x}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
@@ -130,8 +196,10 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona el docente</option>
-        {docentesFromProps.map((d) => (
-          <option key={d.id} value={d.nombre}>{d.nombre}</option>
+        {contexto.docentes.map((d) => (
+          <option key={d.id} value={d.nombre}>
+            {d.nombre}
+          </option>
         ))}
       </select>
     );
@@ -140,7 +208,7 @@ function seleccionarCampo(
   if (esMatricula) {
     return (
       <input
-        value={v || matriculaAutom}
+        value={v || contexto.matricula}
         readOnly
         className={`${inputClass} cursor-not-allowed border-blue-200 bg-blue-50/70 text-slate-600`}
       />
@@ -151,7 +219,11 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona INCOTERM</option>
-        {INCOTERMS_2020.map((x) => <option key={x} value={x.split(" – ")[0]}>{x}</option>)}
+        {INCOTERMS_2020.map((x) => (
+          <option key={x} value={x.split(" – ")[0]}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
@@ -160,20 +232,30 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona unidad</option>
-        {UNIDADES_MEDIDA.map((x) => <option key={x} value={x}>{x}</option>)}
+        {UNIDADES_MEDIDA.map((x) => (
+          <option key={x} value={x}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
 
   const esGarantia = es("garantia") && !es("tipoSello");
-  const esCondicionesPago = es("condicionespago") || es("condicionpagou") || campo.etiqueta === "Condiciones de pago";
-  const esTiempoEntrega = es("tiempoentrega") || es("tiempoentregaq") || campo.etiqueta.includes("Tiempo de entrega");
+  const esCondicionesPago =
+    es("condicionespago") || es("condicionpagou") || campo.etiqueta === "Condiciones de pago";
+  const esTiempoEntrega =
+    es("tiempoentrega") || es("tiempoentregaq") || campo.etiqueta.includes("Tiempo de entrega");
 
   if (esGarantia) {
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona garantía</option>
-        {GARANTIAS_OFERTA.map((x) => <option key={x} value={x}>{x}</option>)}
+        {GARANTIAS_OFERTA.map((x) => (
+          <option key={x} value={x}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
@@ -182,7 +264,11 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona condición de pago</option>
-        {CONDICIONES_PAGO.map((x) => <option key={x} value={x}>{x}</option>)}
+        {CONDICIONES_PAGO.map((x) => (
+          <option key={x} value={x}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
@@ -191,7 +277,11 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona tiempo de entrega</option>
-        {TIEMPOS_ENTREGA.map((x) => <option key={x} value={x}>{x}</option>)}
+        {TIEMPOS_ENTREGA.map((x) => (
+          <option key={x} value={x}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
@@ -200,7 +290,11 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona medio</option>
-        {MEDIOS_TRANSPORTE.map((x) => <option key={x} value={x}>{x}</option>)}
+        {MEDIOS_TRANSPORTE.map((x) => (
+          <option key={x} value={x}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
@@ -209,7 +303,11 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona configuración</option>
-        {CONFIGURACIONES_VEHICULARES.map((x) => <option key={x} value={x}>{x}</option>)}
+        {CONFIGURACIONES_VEHICULARES.map((x) => (
+          <option key={x} value={x}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
@@ -218,7 +316,11 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona prioridad</option>
-        {PRIORIDADES.map((x) => <option key={x} value={x}>{x}</option>)}
+        {PRIORIDADES.map((x) => (
+          <option key={x} value={x}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
@@ -227,7 +329,11 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona moneda</option>
-        {MONEDAS.map((x) => <option key={x} value={x}>{x}</option>)}
+        {MONEDAS.map((x) => (
+          <option key={x} value={x}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
@@ -236,7 +342,11 @@ function seleccionarCampo(
     return (
       <select value={v} onChange={(e) => onChange(e.target.value)} className={inputClass}>
         <option value="">Selecciona</option>
-        {ESTADOS_OT.map((x) => <option key={x} value={x}>{x}</option>)}
+        {ESTADOS_OT.map((x) => (
+          <option key={x} value={x}>
+            {x}
+          </option>
+        ))}
       </select>
     );
   }
@@ -264,30 +374,29 @@ function seleccionarCampo(
   );
 }
 
-let docentesFromProps: Array<{ id: number; nombre: string }> = [];
-let matriculaAutom = "";
+/** Datos con los que arranca el formato: lo que ya se conoce del alumno. */
+function datosIniciales(perfilUsuario: Props["perfilUsuario"]): Datos {
+  return {
+    alumno: perfilUsuario?.nombre ?? "",
+    matricula: matriculaDeUsuario(perfilUsuario),
+    grupo: perfilUsuario?.grupo || "",
+    semestre: perfilUsuario?.semestre || "",
+    turno: perfilUsuario?.turno || "",
+    fecha: hoy(),
+  };
+}
 
 export function FormatoLlenable({ formato, perfilUsuario, docentes }: Props) {
-  const [datos, setDatos] = useState<Datos>({});
+  const [datos, setDatos] = useState<Datos>(() => datosIniciales(perfilUsuario));
   const [loading, setLoading] = useState<"pdf" | "guardar" | null>(null);
   const [mensaje, setMensaje] = useState<{ tipo: "ok" | "error"; texto: string } | null>(null);
   const [faltantes, setFaltantes] = useState<string[]>([]);
 
-  docentesFromProps = docentes;
-  matriculaAutom = matriculaDeUsuario(perfilUsuario);
-
-  // precarga inteligente del perfil
-  useEffect(() => {
-    setDatos((prev) => ({
-      ...prev,
-      alumno: prev.alumno ?? perfilUsuario?.nombre ?? "",
-      matricula: prev.matricula ?? matriculaAutom,
-      grupo: prev.grupo ?? (perfilUsuario?.grupo || ""),
-      semestre: prev.semestre ?? (perfilUsuario?.semestre || ""),
-      turno: prev.turno ?? (perfilUsuario?.turno || ""),
-      fecha: prev.fecha ?? hoy(),
-    }));
-  }, [perfilUsuario]);
+  const matricula = matriculaDeUsuario(perfilUsuario);
+  const contextoCampos = useMemo<ContextoCampos>(
+    () => ({ docentes, matricula }),
+    [docentes, matricula],
+  );
 
   const setValor = (id: string, valor: string | string[]) => {
     setDatos((prev) => ({ ...prev, [id]: valor }));
@@ -340,8 +449,15 @@ export function FormatoLlenable({ formato, perfilUsuario, docentes }: Props) {
     const abierto = abrirImprimible(formato, datos);
     setMensaje(
       abierto
-        ? { tipo: "ok", texto: "Se abrió la vista imprimible. Usa Imprimir y luego Guardar como PDF." }
-        : { tipo: "error", texto: "Tu navegador bloqueó la ventana emergente. Permite las ventanas emergentes e inténtalo de nuevo." },
+        ? {
+            tipo: "ok",
+            texto: "Se abrió la vista imprimible. Usa Imprimir y luego Guardar como PDF.",
+          }
+        : {
+            tipo: "error",
+            texto:
+              "Tu navegador bloqueó la ventana emergente. Permite las ventanas emergentes e inténtalo de nuevo.",
+          },
     );
   }
 
@@ -400,7 +516,9 @@ export function FormatoLlenable({ formato, perfilUsuario, docentes }: Props) {
       {/* Secciones */}
       {formato.secciones.map((seccion, si) => (
         <section key={si} className="tarjeta-azul tarjeta-estatica rounded-2xl p-5 text-white">
-          <h3 className="text-xs font-black uppercase tracking-wider text-sky-200">{seccion.titulo}</h3>
+          <h3 className="text-xs font-black uppercase tracking-wider text-sky-200">
+            {seccion.titulo}
+          </h3>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {seccion.campos.map((campo) => {
               const valor = datos[campo.id];
@@ -434,7 +552,7 @@ export function FormatoLlenable({ formato, perfilUsuario, docentes }: Props) {
                             {columnas.map((_, ci) => (
                               <td key={ci} className="border border-white/15 p-0">
                                 <input
-                                  value={((arr[fi] ?? "").split("|")[ci] ?? "")}
+                                  value={(arr[fi] ?? "").split("|")[ci] ?? ""}
                                   onChange={(e) => setFila(campo.id, fi, ci, e.target.value)}
                                   className="w-full bg-white/95 px-2 py-1.5 text-slate-800 outline-none focus:bg-white focus:ring-1 focus:ring-sky-300"
                                 />
@@ -451,9 +569,10 @@ export function FormatoLlenable({ formato, perfilUsuario, docentes }: Props) {
               return (
                 <label key={campo.id} className={`block ${colClass(campo.ancho ?? 1)}`}>
                   <span className="mb-1.5 block text-xs font-semibold text-white">
-                    {campo.etiqueta} {campo.requerido ? <span className="text-amber-300">*</span> : ""}
+                    {campo.etiqueta}{" "}
+                    {campo.requerido ? <span className="text-amber-300">*</span> : ""}
                   </span>
-                  {seleccionarCampo(campo, valor, (v) => setValor(campo.id, v))}
+                  {seleccionarCampo(campo, valor, (v) => setValor(campo.id, v), contextoCampos)}
                 </label>
               );
             })}
@@ -463,7 +582,9 @@ export function FormatoLlenable({ formato, perfilUsuario, docentes }: Props) {
 
       {/* Instrucciones */}
       <section className="tarjeta p-5">
-        <h3 className="text-sm font-black uppercase tracking-wider text-inst-700">Instrucciones de llenado</h3>
+        <h3 className="text-sm font-black uppercase tracking-wider text-inst-700">
+          Instrucciones de llenado
+        </h3>
         <ul className="mt-3 space-y-1.5">
           {formato.instrucciones.map((t, i) => (
             <li key={i} className="flex items-start gap-2 text-xs leading-relaxed text-slate-600">
@@ -492,9 +613,7 @@ export function FormatoLlenable({ formato, perfilUsuario, docentes }: Props) {
         ) : null}
 
         {faltantes.length > 0 ? (
-          <p className="mb-3 text-xs text-rose-600">
-            Campos pendientes: {faltantes.join(" · ")}
-          </p>
+          <p className="mb-3 text-xs text-rose-600">Campos pendientes: {faltantes.join(" · ")}</p>
         ) : null}
 
         <div className="flex flex-wrap gap-2">
@@ -526,8 +645,8 @@ export function FormatoLlenable({ formato, perfilUsuario, docentes }: Props) {
           </button>
         </div>
         <p className="mt-2 text-[11px] text-slate-500">
-          La vista imprimible incluye membrete institucional, marca de agua, folio, dictamen, observaciones,
-          sello y bloque de firmas del CBTIS No. 270 (CCT 08DCT0270T).
+          La vista imprimible incluye membrete institucional, marca de agua, folio, dictamen,
+          observaciones, sello y bloque de firmas del CBTIS No. 270 (CCT 08DCT0270T).
         </p>
       </div>
     </div>

@@ -23,7 +23,10 @@ function anchoDeColumna(tabla: TablaExportable, indice: number) {
   return Math.min(Math.max(largo + 2, 10), 60);
 }
 
-async function generarXlsx(tabla: TablaExportable, meta: { usuario: string }): Promise<ArrayBuffer> {
+async function generarXlsx(
+  tabla: TablaExportable,
+  meta: { usuario: string },
+): Promise<ArrayBuffer> {
   const ExcelJS = (await import("exceljs")).default;
   const libro = new ExcelJS.Workbook();
   libro.creator = "CBTIS No. 270 · Plataforma de Logística";
@@ -40,7 +43,8 @@ async function generarXlsx(tabla: TablaExportable, meta: { usuario: string }): P
   hoja.getCell(1, 1).alignment = { vertical: "middle" };
 
   hoja.mergeCells(2, 1, 2, columnas);
-  hoja.getCell(2, 1).value = `Generado el ${new Date().toLocaleString("es-MX")} por ${meta.usuario}`;
+  hoja.getCell(2, 1).value =
+    `Generado el ${new Date().toLocaleString("es-MX")} por ${meta.usuario}`;
   hoja.getCell(2, 1).font = { size: 10, color: { argb: "FF64748B" } };
 
   const filaEncabezado = hoja.getRow(4);
@@ -77,7 +81,10 @@ async function generarXlsx(tabla: TablaExportable, meta: { usuario: string }): P
   // `writeBuffer` devuelve un Buffer de Node: se copia a un ArrayBuffer limpio
   // para poder responderlo tal cual desde el route handler.
   const buffer = Buffer.from(await libro.xlsx.writeBuffer());
-  return buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
+  return buffer.buffer.slice(
+    buffer.byteOffset,
+    buffer.byteOffset + buffer.byteLength,
+  ) as ArrayBuffer;
 }
 
 export async function GET(request: Request, contexto: Contexto) {

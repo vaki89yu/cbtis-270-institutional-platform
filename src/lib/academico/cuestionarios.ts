@@ -101,8 +101,14 @@ const Q_M1_P1 = Q({
     },
     {
       id: "M1P1-04",
-      enunciado: "¿Cuál es el documento con el que arranca formalmente un proceso de compra interno?",
-      opciones: ["Orden de compra", "Factura del proveedor", "Requisición de materiales", "Cotización"],
+      enunciado:
+        "¿Cuál es el documento con el que arranca formalmente un proceso de compra interno?",
+      opciones: [
+        "Orden de compra",
+        "Factura del proveedor",
+        "Requisición de materiales",
+        "Cotización",
+      ],
       correcta: 2,
       explicacion:
         "El usuario solicita mediante una requisición; compras convierte esa requisición en cotización, comparación y, finalmente, orden de compra.",
@@ -135,7 +141,8 @@ const Q_M1_P1 = Q({
     },
     {
       id: "M1P1-07",
-      enunciado: "¿Qué efecto tiene el nearshoring en las compras de una maquiladora de Ciudad Juárez?",
+      enunciado:
+        "¿Qué efecto tiene el nearshoring en las compras de una maquiladora de Ciudad Juárez?",
       opciones: [
         "Obliga a importar todos los insumos desde Asia",
         "Elimina la necesidad de evaluar proveedores",
@@ -173,7 +180,8 @@ const Q_M1_P2 = Q({
   preguntas: [
     {
       id: "M1P2-01",
-      enunciado: "Antes de decidir a qué proveedor comprar, el cuadro comparativo debe incluir como mínimo:",
+      enunciado:
+        "Antes de decidir a qué proveedor comprar, el cuadro comparativo debe incluir como mínimo:",
       opciones: [
         "Precio, tiempo de entrega, condiciones de pago y garantía",
         "Sólo el precio final con IVA",
@@ -225,7 +233,8 @@ const Q_M1_P2 = Q({
     },
     {
       id: "M1P2-05",
-      enunciado: "Una orden de compra con subtotal de $10,000 y una tasa de IVA del 16% da un total de:",
+      enunciado:
+        "Una orden de compra con subtotal de $10,000 y una tasa de IVA del 16% da un total de:",
       opciones: ["$10,160", "$11,600", "$16,000", "$10,600"],
       correcta: 1,
       explicacion: "IVA = 10,000 × 0.16 = 1,600. Total = 10,000 + 1,600 = $11,600.",
@@ -245,7 +254,8 @@ const Q_M1_P2 = Q({
     },
     {
       id: "M1P2-07",
-      enunciado: "Un proveedor ofrece al comprador un viaje con todos los gastos pagados a cambio de mantener el contrato. Según un código de conducta de compras, se debe:",
+      enunciado:
+        "Un proveedor ofrece al comprador un viaje con todos los gastos pagados a cambio de mantener el contrato. Según un código de conducta de compras, se debe:",
       opciones: [
         "Aceptar y no comentarlo, porque no es dinero",
         "Rechazar el regalo, declararlo por escrito y evaluar al proveedor con los criterios objetivos",
@@ -283,7 +293,8 @@ const Q_M1_P3 = Q({
   preguntas: [
     {
       id: "M1P3-01",
-      enunciado: "Bajo el INCOTERM «FOB El Paso», ¿quién paga el flete principal hasta Ciudad Juárez?",
+      enunciado:
+        "Bajo el INCOTERM «FOB El Paso», ¿quién paga el flete principal hasta Ciudad Juárez?",
       opciones: [
         "El vendedor, hasta el almacén del comprador",
         "El comprador, a partir de que la mercancía está a bordo en el punto convenido",
@@ -361,8 +372,14 @@ const Q_M1_P3 = Q({
     },
     {
       id: "M1P3-07",
-      enunciado: "El documento que ampara el transporte de mercancías en territorio nacional, con su complemento electrónico, es:",
-      opciones: ["La Carta Porte", "El pedimento", "El conocimiento de embarque", "El certificado de origen"],
+      enunciado:
+        "El documento que ampara el transporte de mercancías en territorio nacional, con su complemento electrónico, es:",
+      opciones: [
+        "La Carta Porte",
+        "El pedimento",
+        "El conocimiento de embarque",
+        "El certificado de origen",
+      ],
       correcta: 0,
       explicacion:
         "La Carta Porte ampara el transporte y la tenencia legal de la mercancía durante el traslado en México.",
@@ -649,10 +666,12 @@ const Q_M2_P3 = Q({
     },
     {
       id: "M2P3-03",
-      enunciado: "Si en un mes se vendieron 1,200 piezas y el inventario promedio fue de 300 piezas, la rotación mensual es:",
+      enunciado:
+        "Si en un mes se vendieron 1,200 piezas y el inventario promedio fue de 300 piezas, la rotación mensual es:",
       opciones: ["0.25 veces", "4 veces", "900 veces", "1,500 veces"],
       correcta: 1,
-      explicacion: "1,200 ÷ 300 = 4 veces por mes: el inventario se renovó cuatro veces en el periodo.",
+      explicacion:
+        "1,200 ÷ 300 = 4 veces por mes: el inventario se renovó cuatro veces en el periodo.",
     },
     {
       id: "M2P3-04",
@@ -695,10 +714,12 @@ const Q_M2_P3 = Q({
     },
     {
       id: "M2P3-07",
-      enunciado: "Si la demanda diaria es de 40 piezas, el tiempo de entrega es de 5 días y el stock de seguridad es de 30 piezas, el punto de reorden es:",
+      enunciado:
+        "Si la demanda diaria es de 40 piezas, el tiempo de entrega es de 5 días y el stock de seguridad es de 30 piezas, el punto de reorden es:",
       opciones: ["200 piezas", "230 piezas", "170 piezas", "350 piezas"],
       correcta: 1,
-      explicacion: "(40 × 5) + 30 = 200 + 30 = 230 piezas. Al llegar a ese nivel se emite la orden de compra.",
+      explicacion:
+        "(40 × 5) + 30 = 200 + 30 = 230 piezas. Al llegar a ese nivel se emite la orden de compra.",
     },
     {
       id: "M2P3-08",
@@ -737,7 +758,8 @@ const Q_M3_P1 = Q({
         "El depósito fiscal",
       ],
       correcta: 1,
-      explicacion: "A1 es la clave de pedimento de las operaciones definitivas de comercio exterior.",
+      explicacion:
+        "A1 es la clave de pedimento de las operaciones definitivas de comercio exterior.",
     },
     {
       id: "M3P1-02",
@@ -844,7 +866,8 @@ const Q_M3_P2 = Q({
   preguntas: [
     {
       id: "M3P2-01",
-      enunciado: "En términos generales, el orden de menor a mayor costo por tonelada-kilómetro en transporte de carga es:",
+      enunciado:
+        "En términos generales, el orden de menor a mayor costo por tonelada-kilómetro en transporte de carga es:",
       opciones: [
         "Marítimo, ferroviario, carretero, aéreo",
         "Aéreo, carretero, ferroviario, marítimo",
@@ -886,7 +909,8 @@ const Q_M3_P2 = Q({
         "Una tarima estándar",
       ],
       correcta: 1,
-      explicacion: "TEU (Twenty-foot Equivalent Unit) es la unidad con la que se mide la capacidad de buques y puertos.",
+      explicacion:
+        "TEU (Twenty-foot Equivalent Unit) es la unidad con la que se mide la capacidad de buques y puertos.",
     },
     {
       id: "M3P2-05",
@@ -967,7 +991,8 @@ const Q_M3_P3 = Q({
     },
     {
       id: "M3P3-02",
-      enunciado: "El Derecho de Trámite Aduanero (DTA) en importación definitiva se calcula, por regla general, como:",
+      enunciado:
+        "El Derecho de Trámite Aduanero (DTA) en importación definitiva se calcula, por regla general, como:",
       opciones: [
         "Una cuota fija por caja",
         "El 8 al millar sobre el valor en aduana de la mercancía",
@@ -1137,10 +1162,12 @@ const Q_M4_P1 = Q({
     },
     {
       id: "M4P1-06",
-      enunciado: "Si una ruta hace 62 entregas en un día con un costo operativo de $4,650, el costo por entrega es:",
+      enunciado:
+        "Si una ruta hace 62 entregas en un día con un costo operativo de $4,650, el costo por entrega es:",
       opciones: ["$75", "$13.30", "$133", "$46.50"],
       correcta: 0,
-      explicacion: "4,650 ÷ 62 = $75 por entrega. Ese número es el que se usa para fijar la tarifa de última milla.",
+      explicacion:
+        "4,650 ÷ 62 = $75 por entrega. Ese número es el que se usa para fijar la tarifa de última milla.",
     },
     {
       id: "M4P1-07",
@@ -1260,7 +1287,8 @@ const Q_M4_P2 = Q({
     },
     {
       id: "M4P2-07",
-      enunciado: "Cuando un cliente reporta que su pedido no llegó, la primera acción del área de servicio es:",
+      enunciado:
+        "Cuando un cliente reporta que su pedido no llegó, la primera acción del área de servicio es:",
       opciones: [
         "Pedirle que espere una semana",
         "Verificar el rastreo y la POD, abrir folio de incidencia y dar una respuesta con plazo",
@@ -1350,14 +1378,16 @@ const Q_M4_P3 = Q({
     },
     {
       id: "M4P3-05",
-      enunciado: "Si en el mes se hicieron 480 entregas y 444 llegaron dentro de la ventana, el indicador de entregas a tiempo es:",
+      enunciado:
+        "Si en el mes se hicieron 480 entregas y 444 llegaron dentro de la ventana, el indicador de entregas a tiempo es:",
       opciones: ["92.5%", "85%", "96%", "88%"],
       correcta: 0,
       explicacion: "444 ÷ 480 = 0.925 → 92.5% de entregas a tiempo.",
     },
     {
       id: "M4P3-06",
-      enunciado: "La ventaja de una prueba de entrega digital con fotografía y firma en pantalla es:",
+      enunciado:
+        "La ventaja de una prueba de entrega digital con fotografía y firma en pantalla es:",
       opciones: [
         "Que cuesta más que el papel",
         "Que queda disponible de inmediato para facturar y para resolver reclamaciones",
@@ -1424,24 +1454,33 @@ const Q_M5_P1 = Q({
     {
       id: "M5P1-02",
       enunciado: "La renta del almacén es, normalmente:",
-      opciones: ["Un costo variable", "Un costo fijo", "Una inversión de capital", "Un gasto financiero"],
+      opciones: [
+        "Un costo variable",
+        "Un costo fijo",
+        "Una inversión de capital",
+        "Un gasto financiero",
+      ],
       correcta: 1,
       explicacion:
         "La renta no cambia con el volumen manejado en el mes: es el ejemplo clásico de costo fijo de la operación.",
     },
     {
       id: "M5P1-03",
-      enunciado: "Si el costo mensual de operar el almacén es de $180,000 y se manejan 1,200 tarimas, el costo por tarima es:",
+      enunciado:
+        "Si el costo mensual de operar el almacén es de $180,000 y se manejan 1,200 tarimas, el costo por tarima es:",
       opciones: ["$150", "$1,500", "$216", "$60"],
       correcta: 0,
-      explicacion: "180,000 ÷ 1,200 = $150 por tarima al mes. Ese dato es la base de la tarifa de almacenaje.",
+      explicacion:
+        "180,000 ÷ 1,200 = $150 por tarima al mes. Ese dato es la base de la tarifa de almacenaje.",
     },
     {
       id: "M5P1-04",
-      enunciado: "La depreciación de un montacargas de $480,000 con vida útil de 8 años y valor de rescate nulo es, en línea recta:",
+      enunciado:
+        "La depreciación de un montacargas de $480,000 con vida útil de 8 años y valor de rescate nulo es, en línea recta:",
       opciones: ["$60,000 por año", "$48,000 por año", "$4,000 por año", "$96,000 por año"],
       correcta: 0,
-      explicacion: "480,000 ÷ 8 = $60,000 anuales. Convertido a horas de operación, se integra en la tarifa del servicio.",
+      explicacion:
+        "480,000 ÷ 8 = $60,000 anuales. Convertido a horas de operación, se integra en la tarifa del servicio.",
     },
     {
       id: "M5P1-05",
@@ -1458,17 +1497,20 @@ const Q_M5_P1 = Q({
     },
     {
       id: "M5P1-06",
-      enunciado: "Si un operador gana $220 por hora y en una jornada de 8 horas surte 55 pedidos, el costo de mano de obra por pedido es:",
+      enunciado:
+        "Si un operador gana $220 por hora y en una jornada de 8 horas surte 55 pedidos, el costo de mano de obra por pedido es:",
       opciones: ["$32", "$4", "$27.50", "$17.60"],
       correcta: 0,
       explicacion: "220 × 8 = 1,760; 1,760 ÷ 55 = $32 de mano de obra por pedido.",
     },
     {
       id: "M5P1-07",
-      enunciado: "Con un rendimiento de 3.2 km por litro y un diésel a $24.50 el litro, el costo de combustible por kilómetro es aproximadamente:",
+      enunciado:
+        "Con un rendimiento de 3.2 km por litro y un diésel a $24.50 el litro, el costo de combustible por kilómetro es aproximadamente:",
       opciones: ["$7.66", "$3.20", "$24.50", "$78.40"],
       correcta: 0,
-      explicacion: "24.50 ÷ 3.2 = $7.66 por kilómetro. Multiplicado por los kilómetros de la ruta da el combustible del viaje.",
+      explicacion:
+        "24.50 ÷ 3.2 = $7.66 por kilómetro. Multiplicado por los kilómetros de la ruta da el combustible del viaje.",
     },
     {
       id: "M5P1-08",
@@ -1510,7 +1552,8 @@ const Q_M5_P2 = Q({
     },
     {
       id: "M5P2-02",
-      enunciado: "Con costos fijos de $90,000, precio de $450 por servicio y costo variable de $300, el punto de equilibrio es:",
+      enunciado:
+        "Con costos fijos de $90,000, precio de $450 por servicio y costo variable de $300, el punto de equilibrio es:",
       opciones: ["600 servicios", "200 servicios", "300 servicios", "900 servicios"],
       correcta: 0,
       explicacion: "90,000 ÷ (450 − 300) = 90,000 ÷ 150 = 600 servicios al mes.",
@@ -1552,7 +1595,12 @@ const Q_M5_P2 = Q({
     {
       id: "M5P2-06",
       enunciado: "Comprar una flotilla propia es una decisión de tipo:",
-      opciones: ["Opex (gasto operativo)", "Capex (inversión de capital)", "Costo hundido", "Gasto financiero"],
+      opciones: [
+        "Opex (gasto operativo)",
+        "Capex (inversión de capital)",
+        "Costo hundido",
+        "Gasto financiero",
+      ],
       correcta: 1,
       explicacion:
         "Comprar activos es capex e implica depreciación y riesgo; rentar a un 3PL convierte ese gasto en opex y da flexibilidad.",
@@ -1636,10 +1684,12 @@ const Q_M5_P3 = Q({
     },
     {
       id: "M5P3-04",
-      enunciado: "Un embarque de 1,250 km con un costo total de $18,750 tiene un costo por kilómetro de:",
+      enunciado:
+        "Un embarque de 1,250 km con un costo total de $18,750 tiene un costo por kilómetro de:",
       opciones: ["$15", "$1.5", "$23.4", "$150"],
       correcta: 0,
-      explicacion: "18,750 ÷ 1,250 = $15 por kilómetro. Con ese dato se cotizan rutas equivalentes.",
+      explicacion:
+        "18,750 ÷ 1,250 = $15 por kilómetro. Con ese dato se cotizan rutas equivalentes.",
     },
     {
       id: "M5P3-05",
@@ -1656,14 +1706,16 @@ const Q_M5_P3 = Q({
     },
     {
       id: "M5P3-06",
-      enunciado: "Si la venta mensual es de $2,400,000 y el costo logístico total de $288,000, el costo logístico representa:",
+      enunciado:
+        "Si la venta mensual es de $2,400,000 y el costo logístico total de $288,000, el costo logístico representa:",
       opciones: ["12% de la venta", "8% de la venta", "15% de la venta", "1.2% de la venta"],
       correcta: 0,
       explicacion: "288,000 ÷ 2,400,000 = 0.12 → 12% de la venta.",
     },
     {
       id: "M5P3-07",
-      enunciado: "Al auditar diez facturas de flete se detectan $37,500 cobrados de más. La acción correcta es:",
+      enunciado:
+        "Al auditar diez facturas de flete se detectan $37,500 cobrados de más. La acción correcta es:",
       opciones: [
         "Aceptarlas para no pelear con el transportista",
         "Emitir la nota de cargo con el detalle por factura y recuperar el importe en la siguiente liquidación",
@@ -1787,13 +1839,25 @@ export function calificarCuestionario(clave: string, respuestas: number[]) {
 /** Retroalimentación corta según el resultado. */
 export function veredicto(calificacion: number): { texto: string; clase: string } {
   if (calificacion >= 90) {
-    return { texto: "Dominio del tema: listo para aplicarlo en la operación.", clase: "text-emerald-800" };
+    return {
+      texto: "Dominio del tema: listo para aplicarlo en la operación.",
+      clase: "text-emerald-800",
+    };
   }
   if (calificacion >= 70) {
-    return { texto: "Buen resultado. Revisa los reactivos fallados y vuelve a intentarlo.", clase: "text-inst-800" };
+    return {
+      texto: "Buen resultado. Revisa los reactivos fallados y vuelve a intentarlo.",
+      clase: "text-inst-800",
+    };
   }
   if (calificacion >= 60) {
-    return { texto: "Aprobado justo: hace falta repasar el material del módulo.", clase: "text-amber-800" };
+    return {
+      texto: "Aprobado justo: hace falta repasar el material del módulo.",
+      clase: "text-amber-800",
+    };
   }
-  return { texto: "Aún no acreditas. Lee el material del módulo y repite el cuestionario.", clase: "text-rose-800" };
+  return {
+    texto: "Aún no acreditas. Lee el material del módulo y repite el cuestionario.",
+    clase: "text-rose-800",
+  };
 }

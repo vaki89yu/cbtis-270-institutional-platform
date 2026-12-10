@@ -127,7 +127,9 @@ export function planearAvisos(entrada: {
     if (!yaVencio && fecha > horizonte) continue;
     if (yaVencio && fecha < pisoVencidas) continue;
 
-    const titulo = yaVencio ? `Entrega vencida · ${tarea.titulo}` : `Cierra pronto · ${tarea.titulo}`;
+    const titulo = yaVencio
+      ? `Entrega vencida · ${tarea.titulo}`
+      : `Cierra pronto · ${tarea.titulo}`;
     const cuando = fechaLegible(tarea.fechaEntrega);
     const contenido = yaVencio
       ? `No registramos tu entrega de "${tarea.titulo}" en ${tarea.curso}. La fecha límite fue el ${cuando}. Sube tu evidencia o habla con tu docente.`
@@ -220,7 +222,13 @@ async function inscritosDeCursos(courseIds: number[]): Promise<InscritoRecordato
     })
     .from(enrollments)
     .innerJoin(users, eq(users.id, enrollments.studentId))
-    .where(and(inArray(enrollments.courseId, courseIds), eq(users.activo, true), eq(users.rol, "estudiante")));
+    .where(
+      and(
+        inArray(enrollments.courseId, courseIds),
+        eq(users.activo, true),
+        eq(users.rol, "estudiante"),
+      ),
+    );
 }
 
 async function entregasDeTareas(assignmentIds: number[]): Promise<EntregaRecordatorio[]> {
@@ -231,7 +239,11 @@ async function entregasDeTareas(assignmentIds: number[]): Promise<EntregaRecorda
     .where(inArray(submissions.assignmentId, assignmentIds));
 }
 
-async function avisosRecientes(desde: Date, titulos: string[], userIds: number[]): Promise<Set<string>> {
+async function avisosRecientes(
+  desde: Date,
+  titulos: string[],
+  userIds: number[],
+): Promise<Set<string>> {
   if (titulos.length === 0 || userIds.length === 0) return new Set();
   const filas = await db
     .select({ userId: notifications.userId, titulo: notifications.titulo })
@@ -273,7 +285,9 @@ async function enviarAvisos(
         });
         if (resultado.sent) correos += 1;
       } catch (error) {
-        mensajes.push(`Correo falló para ${aviso.email}: ${(error as Error).message?.slice(0, 80)}`);
+        mensajes.push(
+          `Correo falló para ${aviso.email}: ${(error as Error).message?.slice(0, 80)}`,
+        );
       }
     }
   }
@@ -315,7 +329,14 @@ async function resumenSemanalDocentes(
         lte(assignments.fechaEntrega, new Date(ahora.getTime() + VENTANA_POR_VENCER_HORAS * HORA)),
       ),
     )
-    .groupBy(users.id, users.nombre, users.email, courses.nombre, assignments.titulo, assignments.fechaEntrega);
+    .groupBy(
+      users.id,
+      users.nombre,
+      users.email,
+      courses.nombre,
+      assignments.titulo,
+      assignments.fechaEntrega,
+    );
 
   const porDocente = new Map<
     number,
@@ -325,9 +346,13 @@ async function resumenSemanalDocentes(
   for (const fila of tareas) {
     const pendientes = Math.max(0, (fila.inscritos ?? 0) - (fila.entregas ?? 0));
     if (pendientes === 0) continue;
-    const actual =
-      porDocente.get(fila.docenteId) ??
-      { nombre: fila.docente, email: fila.email, pendientes: 0, vencidas: 0, tareas: [] as string[] };
+    const actual = porDocente.get(fila.docenteId) ?? {
+      nombre: fila.docente,
+      email: fila.email,
+      pendientes: 0,
+      vencidas: 0,
+      tareas: [] as string[],
+    };
     actual.pendientes += pendientes;
     const vencida = fila.fechaEntrega.getTime() <= ahora.getTime();
     if (vencida) actual.vencidas += pendientes;
@@ -368,7 +393,9 @@ async function resumenSemanalDocentes(
         });
         if (resultado.sent) correos += 1;
       } catch (error) {
-        mensajes.push(`Correo semanal falló para ${datos.email}: ${(error as Error).message?.slice(0, 80)}`);
+        mensajes.push(
+          `Correo semanal falló para ${datos.email}: ${(error as Error).message?.slice(0, 80)}`,
+        );
       }
     }
   }
@@ -381,11 +408,13 @@ async function resumenSemanalDocentes(
 
 /* ------------------------------- EJECUCIÓN -------------------------------- */
 
-export async function ejecutarRecordatorios(opciones: {
-  semanal?: boolean;
-  soloDiario?: boolean;
-  soloSemanal?: boolean;
-} = {}): Promise<ResultadoRecordatorios> {
+export async function ejecutarRecordatorios(
+  opciones: {
+    semanal?: boolean;
+    soloDiario?: boolean;
+    soloSemanal?: boolean;
+  } = {},
+): Promise<ResultadoRecordatorios> {
   const ahora = new Date();
   const modo: ResultadoRecordatorios["modo"] = opciones.soloSemanal
     ? "semanal"
@@ -428,7 +457,10 @@ export async function ejecutarRecordatorios(opciones: {
       return {
         ...vacio,
         sinBaseDeDatos: true,
-        mensajes: ["No hay conexión con PostgreSQL: no se envió el resumen semanal.", `Detalle: ${mensaje}`],
+        mensajes: [
+          "No hay conexión con PostgreSQL: no se envió el resumen semanal.",
+          `Detalle: ${mensaje}`,
+        ],
       };
     }
   }
@@ -440,7 +472,11 @@ export async function ejecutarRecordatorios(opciones: {
     const entregas = await entregasDeTareas(tareas.map((t) => t.id));
 
     const titulos = [
-      ...new Set(tareas.map((t) => `Cierra pronto · ${t.titulo}`).concat(tareas.map((t) => `Entrega vencida · ${t.titulo}`))),
+      ...new Set(
+        tareas
+          .map((t) => `Cierra pronto · ${t.titulo}`)
+          .concat(tareas.map((t) => `Entrega vencida · ${t.titulo}`)),
+      ),
     ];
     const yaAvisados = await avisosRecientes(
       new Date(ahora.getTime() - VENTANA_DEDUPE_HORAS * HORA),
@@ -450,7 +486,11 @@ export async function ejecutarRecordatorios(opciones: {
 
     const plan = planearAvisos({ tareas, inscritos, entregas, yaAvisados, ahora });
 
-    const porVencer = await enviarAvisos(plan.porVencer, "Por vencer (48 h)", MAX_CORREOS_POR_EJECUCION);
+    const porVencer = await enviarAvisos(
+      plan.porVencer,
+      "Por vencer (48 h)",
+      MAX_CORREOS_POR_EJECUCION,
+    );
     const correosRestantes = Math.max(0, MAX_CORREOS_POR_EJECUCION - porVencer.correos);
     const vencidas = await enviarAvisos(plan.vencidas, "Vencidas", correosRestantes);
 
@@ -499,10 +539,7 @@ export async function ejecutarRecordatorios(opciones: {
     return {
       ...vacio,
       sinBaseDeDatos: true,
-      mensajes: [
-        "No hay conexión con PostgreSQL: el cron no envió avisos.",
-        `Detalle: ${mensaje}`,
-      ],
+      mensajes: ["No hay conexión con PostgreSQL: el cron no envió avisos.", `Detalle: ${mensaje}`],
     };
   }
 }

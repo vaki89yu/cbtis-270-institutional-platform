@@ -44,7 +44,11 @@ export function RefrescoVivo({
       {activo ? etiqueta : "Actualización pausada"}
       {activo && ultima ? (
         <span className="font-semibold opacity-70">
-          {ultima.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+          {ultima.toLocaleTimeString("es-MX", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          })}
         </span>
       ) : null}
     </button>

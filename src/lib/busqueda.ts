@@ -46,7 +46,10 @@ function coincide(texto: string, q: string) {
   return texto.toLowerCase().includes(q.toLowerCase());
 }
 
-export async function buscarGlobal(qOriginal: string, user: SesionAula): Promise<ResultadoBusqueda> {
+export async function buscarGlobal(
+  qOriginal: string,
+  user: SesionAula,
+): Promise<ResultadoBusqueda> {
   const q = qOriginal.trim().slice(0, 60);
   const vacio: ResultadoBusqueda = { q, total: 0, grupos: [] };
   if (q.length < 2) return vacio;
@@ -57,7 +60,14 @@ export async function buscarGlobal(qOriginal: string, user: SesionAula): Promise
   /* --------------------------------- AULAS -------------------------------- */
   try {
     const visibles = user.rol === "admin" ? null : await aulasAdministradasPor(user);
-    let filas: Array<{ id: number; nombre: string; clave: string; semestre: number; grupo: string; turno: string }> = [];
+    let filas: Array<{
+      id: number;
+      nombre: string;
+      clave: string;
+      semestre: number;
+      grupo: string;
+      turno: string;
+    }> = [];
 
     if (user.rol === "estudiante") {
       filas = await db
@@ -89,7 +99,9 @@ export async function buscarGlobal(qOriginal: string, user: SesionAula): Promise
           turno: courses.turno,
         })
         .from(courses)
-        .where(or(ilike(courses.nombre, like), ilike(courses.clave, like), ilike(courses.aula, like)))
+        .where(
+          or(ilike(courses.nombre, like), ilike(courses.clave, like), ilike(courses.aula, like)),
+        )
         .limit(LIMITE);
     } else if ((visibles ?? []).length > 0) {
       filas = await db
@@ -141,7 +153,12 @@ export async function buscarGlobal(qOriginal: string, user: SesionAula): Promise
         const filas =
           user.rol === "admin"
             ? await db
-                .select({ id: users.id, nombre: users.nombre, email: users.email, matricula: users.matricula })
+                .select({
+                  id: users.id,
+                  nombre: users.nombre,
+                  email: users.email,
+                  matricula: users.matricula,
+                })
                 .from(users)
                 .where(and(eq(users.rol, "estudiante"), filtroTexto))
                 .limit(LIMITE)
@@ -154,7 +171,13 @@ export async function buscarGlobal(qOriginal: string, user: SesionAula): Promise
                 })
                 .from(users)
                 .innerJoin(enrollments, eq(enrollments.studentId, users.id))
-                .where(and(eq(users.rol, "estudiante"), inArray(enrollments.courseId, visibles ?? []), filtroTexto))
+                .where(
+                  and(
+                    eq(users.rol, "estudiante"),
+                    inArray(enrollments.courseId, visibles ?? []),
+                    filtroTexto,
+                  ),
+                )
                 .limit(LIMITE);
 
         if (filas.length > 0) {
@@ -256,7 +279,9 @@ export async function buscarGlobal(qOriginal: string, user: SesionAula): Promise
       const filas = await db
         .select({ id: users.id, nombre: users.nombre, email: users.email, rol: users.rol })
         .from(users)
-        .where(or(ilike(users.nombre, like), ilike(users.email, like), ilike(users.matricula, like)))
+        .where(
+          or(ilike(users.nombre, like), ilike(users.email, like), ilike(users.matricula, like)),
+        )
         .limit(LIMITE);
       if (filas.length > 0) {
         grupos.push({

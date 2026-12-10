@@ -8,7 +8,10 @@ export async function registrarActividad(userId: number | null, accion: string, 
   try {
     await db.insert(userActivity).values({ userId, accion, detalle: detalle ?? null });
   } catch (error) {
-    console.warn("No se pudo registrar la actividad (no bloqueante):", (error as Error).message?.slice(0, 150));
+    console.warn(
+      "No se pudo registrar la actividad (no bloqueante):",
+      (error as Error).message?.slice(0, 150),
+    );
   }
 }
 
@@ -30,7 +33,10 @@ export async function crearNotificacion(
     try {
       demoCreateNotification({ userId, titulo, contenido, tipo });
     } catch (demoError) {
-      console.warn("No se pudo crear la notificación:", (demoError as Error).message?.slice(0, 150));
+      console.warn(
+        "No se pudo crear la notificación:",
+        (demoError as Error).message?.slice(0, 150),
+      );
     }
   }
 }
@@ -54,7 +60,11 @@ export async function docentesResponsables({
       .select({ docente: users, perfil: teacherProfiles })
       .from(teacherProfiles)
       .innerJoin(users, eq(users.id, teacherProfiles.userId))
-      .where(condiciones.length > 0 ? and(...condiciones, eq(teacherProfiles.recibeNotificaciones, true)) : eq(teacherProfiles.recibeNotificaciones, true));
+      .where(
+        condiciones.length > 0
+          ? and(...condiciones, eq(teacherProfiles.recibeNotificaciones, true))
+          : eq(teacherProfiles.recibeNotificaciones, true),
+      );
 
     const lista = (valores: string | null | undefined, fallback: string | null | undefined) => {
       const base = valores ?? fallback ?? "";
@@ -64,12 +74,13 @@ export async function docentesResponsables({
         .filter(Boolean);
     };
 
-    const mapa = new Map<number, typeof rows[number]>();
+    const mapa = new Map<number, (typeof rows)[number]>();
     for (const row of rows) {
       const turnos = lista(row.perfil.turnosResponsables, row.perfil.turnoResponsable);
       const grupos = lista(row.perfil.gruposResponsables, row.perfil.grupoResponsable);
       const turnoOk = !turno || turnos.length === 0 || turnos.includes(turno);
-      const grupoOk = !grupo || grupos.length === 0 || grupos.includes(grupo) || grupos.includes("Todos");
+      const grupoOk =
+        !grupo || grupos.length === 0 || grupos.includes(grupo) || grupos.includes("Todos");
       if (turnoOk && grupoOk) mapa.set(row.docente.id, row);
     }
 
@@ -81,7 +92,7 @@ export async function docentesResponsables({
           .leftJoin(teacherProfiles, eq(teacherProfiles.userId, users.id))
           .where(eq(users.id, tutorDocenteId))
           .limit(1);
-        if (tutor[0]) mapa.set(tutorDocenteId, tutor[0] as typeof rows[number]);
+        if (tutor[0]) mapa.set(tutorDocenteId, tutor[0] as (typeof rows)[number]);
       } catch {}
     }
 
@@ -89,16 +100,28 @@ export async function docentesResponsables({
   } catch (error) {
     // Respaldo demo: se usan los docentes registrados en el almacén local para
     // que el aviso llegue aunque no haya base de datos.
-    console.warn("[docentesResponsables] DB no disponible, modo demo:", (error as Error).message?.slice(0, 150));
+    console.warn(
+      "[docentesResponsables] DB no disponible, modo demo:",
+      (error as Error).message?.slice(0, 150),
+    );
     try {
       const docentesDemo = demoGetAllDocentes().filter((d) => {
-        const turnoOk = !turno || !d.turno || d.turno.split(",").map((t) => t.trim()).includes(turno);
+        const turnoOk =
+          !turno ||
+          !d.turno ||
+          d.turno
+            .split(",")
+            .map((t) => t.trim())
+            .includes(turno);
         const semestreOk = !semestre || !d.semestre || d.semestre === semestre;
         const grupoOk =
           !grupo ||
           !d.grupo ||
           d.grupo === "Todos" ||
-          d.grupo.split(",").map((g) => g.trim()).includes(grupo);
+          d.grupo
+            .split(",")
+            .map((g) => g.trim())
+            .includes(grupo);
         return turnoOk && semestreOk && grupoOk;
       });
       const seleccion = tutorDocenteId
@@ -148,7 +171,10 @@ export async function notificarDocentesRegistroAlumno({
       `Alumno registrado y notificado a ${docentes.length} docente(s) responsable(s).`,
     );
   } catch (error) {
-    console.warn("[notificarRegistro] Error no bloqueante:", (error as Error).message?.slice(0, 150));
+    console.warn(
+      "[notificarRegistro] Error no bloqueante:",
+      (error as Error).message?.slice(0, 150),
+    );
   }
 }
 
@@ -179,8 +205,15 @@ export async function notificarDocentesInicioSesion(alumnoId: number) {
       );
     }
 
-    await registrarActividad(alumnoId, "inicio_sesion", `Notificación enviada a ${docentes.length} docente(s).`);
+    await registrarActividad(
+      alumnoId,
+      "inicio_sesion",
+      `Notificación enviada a ${docentes.length} docente(s).`,
+    );
   } catch (error) {
-    console.warn("No se pudo notificar el inicio de sesión (no bloqueante):", (error as Error).message?.slice(0, 150));
+    console.warn(
+      "No se pudo notificar el inicio de sesión (no bloqueante):",
+      (error as Error).message?.slice(0, 150),
+    );
   }
 }

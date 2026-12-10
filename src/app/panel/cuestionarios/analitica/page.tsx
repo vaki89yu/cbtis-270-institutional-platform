@@ -46,8 +46,7 @@ export default async function AnaliticaPage({ searchParams }: Props) {
   const data = await analiticaDeCuestionarios(intentos, clavePedida ? [clavePedida] : undefined);
   const detalle = clavePedida ? (data.porCuestionario[0] ?? null) : null;
 
-  const alcance =
-    user.rol === "admin" ? "todo el plantel" : "los alumnos inscritos en tus aulas";
+  const alcance = user.rol === "admin" ? "todo el plantel" : "los alumnos inscritos en tus aulas";
 
   return (
     <div className="space-y-6">
@@ -66,9 +65,18 @@ export default async function AnaliticaPage({ searchParams }: Props) {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <BotonExportar tipo="analitica" params={{ clave: clavePedida }} etiqueta="Exportar" compacto />
+          <BotonExportar
+            tipo="analitica"
+            params={{ clave: clavePedida }}
+            etiqueta="Exportar"
+            compacto
+          />
           <Link
-            href={clavePedida ? `/panel/cuestionarios/banco?clave=${clavePedida}` : "/panel/cuestionarios/banco"}
+            href={
+              clavePedida
+                ? `/panel/cuestionarios/banco?clave=${clavePedida}`
+                : "/panel/cuestionarios/banco"
+            }
             className="btn-secundario px-3.5 py-2 text-xs"
           >
             Editar el banco de reactivos
@@ -105,7 +113,10 @@ export default async function AnaliticaPage({ searchParams }: Props) {
         </div>
       </div>
 
-      <form className="tarjeta flex flex-wrap items-end gap-3 p-4" action="/panel/cuestionarios/analitica">
+      <form
+        className="tarjeta flex flex-wrap items-end gap-3 p-4"
+        action="/panel/cuestionarios/analitica"
+      >
         <label htmlFor="clave" className="min-w-0 flex-1">
           <span className="mb-1.5 block text-xs font-black uppercase tracking-wide text-slate-500">
             Alcance
@@ -145,7 +156,9 @@ export default async function AnaliticaPage({ searchParams }: Props) {
                 <span
                   className={`rounded-full px-3 py-1 ${colorDeAcierto(detalle.porcentajeAcierto)}`}
                 >
-                  {detalle.porcentajeAcierto === null ? "sin datos" : `${detalle.porcentajeAcierto}% acierto`}
+                  {detalle.porcentajeAcierto === null
+                    ? "sin datos"
+                    : `${detalle.porcentajeAcierto}% acierto`}
                 </span>
                 <span className="rounded-full bg-inst-50 px-3 py-1 text-inst-800">
                   promedio {detalle.promedio ?? "—"}
@@ -264,7 +277,9 @@ export default async function AnaliticaPage({ searchParams }: Props) {
                         <td className="py-2 pr-3 text-center text-xs font-bold text-slate-700">
                           {fila.intentos}
                         </td>
-                        <td className="py-2 pr-3 text-center text-xs text-slate-500">{fila.alumnos}</td>
+                        <td className="py-2 pr-3 text-center text-xs text-slate-500">
+                          {fila.alumnos}
+                        </td>
                         <td className="py-2 pr-3 text-center text-xs font-bold text-slate-700">
                           {fila.promedio ?? "—"}
                         </td>
@@ -318,7 +333,8 @@ function ReactivosDificiles({
     <section className="tarjeta p-6">
       <h2 className="text-lg font-black text-slate-900">{titulo}</h2>
       <p className="mt-1 text-sm text-slate-500">
-        Reactivos con menos de 60% de acierto y al menos dos intentos: candidatos a repasar en clase.
+        Reactivos con menos de 60% de acierto y al menos dos intentos: candidatos a repasar en
+        clase.
       </p>
       <ol className="mt-3 space-y-2">
         {reactivos.map((reactivo) => (
@@ -338,7 +354,9 @@ function ReactivosDificiles({
               <span className="font-bold text-slate-500">
                 {reactivo.aciertos}/{reactivo.intentos}
               </span>
-              <span className={`rounded-full px-2 py-0.5 font-black ${colorDeAcierto(reactivo.porcentaje)}`}>
+              <span
+                className={`rounded-full px-2 py-0.5 font-black ${colorDeAcierto(reactivo.porcentaje)}`}
+              >
                 {reactivo.porcentaje}%
               </span>
             </span>

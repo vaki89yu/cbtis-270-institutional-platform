@@ -54,7 +54,9 @@ function mmss(segundos: number) {
  */
 export function Examen({ cuestionario }: { cuestionario: CuestionarioPublico }) {
   const total = cuestionario.preguntas.length;
-  const [respuestas, setRespuestas] = useState<number[]>(() => Array.from({ length: total }, () => -1));
+  const [respuestas, setRespuestas] = useState<number[]>(() =>
+    Array.from({ length: total }, () => -1),
+  );
   const [segundos, setSegundos] = useState(cuestionario.minutos * 60);
   const [resultado, setResultado] = useState<Resultado | null>(null);
   const [enviando, setEnviando] = useState(false);
@@ -129,7 +131,9 @@ export function Examen({ cuestionario }: { cuestionario: CuestionarioPublico }) 
             <p className="mt-1 text-sm font-bold text-slate-600">
               {aciertos} de {resultado.total} reactivos correctos
             </p>
-            <p className={`mt-2 text-sm font-semibold ${resultado.veredicto?.clase ?? "text-slate-600"}`}>
+            <p
+              className={`mt-2 text-sm font-semibold ${resultado.veredicto?.clase ?? "text-slate-600"}`}
+            >
               {resultado.veredicto?.texto}
             </p>
           </div>
@@ -156,7 +160,9 @@ export function Examen({ cuestionario }: { cuestionario: CuestionarioPublico }) 
               <div className="flex items-start gap-3">
                 <span
                   className={`mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black ${
-                    reactivo.acierto ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+                    reactivo.acierto
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "bg-rose-100 text-rose-800"
                   }`}
                 >
                   {indice + 1}
@@ -242,7 +248,9 @@ export function Examen({ cuestionario }: { cuestionario: CuestionarioPublico }) 
           </p>
         ) : null}
         {error ? (
-          <p className="mt-2 rounded-lg bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700">{error}</p>
+          <p className="mt-2 rounded-lg bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700">
+            {error}
+          </p>
         ) : null}
       </div>
 
