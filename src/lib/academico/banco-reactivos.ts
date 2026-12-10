@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Banco de reactivos ampliado por el docente.
  *
  * El catálogo oficial (120 reactivos) sigue viviendo en `cuestionarios.ts` y no

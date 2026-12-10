@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Catálogo precargado de actividades del plan de estudios de Logística.
  *
  * El docente no captura nada: entra al aula, ve las actividades que

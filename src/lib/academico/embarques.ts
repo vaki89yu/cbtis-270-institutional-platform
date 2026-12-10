@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Catálogo precargado de escenarios de rastreo GPS.
  *
  * Misma filosofía que `actividades.ts` y `materiales.ts`: el docente no dibuja

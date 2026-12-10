@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Consulta de la bitácora de auditoría.
  *
  * `audit_log` se llena desde todas las acciones sensibles de la plataforma

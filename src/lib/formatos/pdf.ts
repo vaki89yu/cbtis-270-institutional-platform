@@ -1,3 +1,8 @@
+/**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { PDFDocument, StandardFonts, degrees, rgb } from "pdf-lib";
 import { obtenerFormato } from "@/lib/formatos/catalogo";
 

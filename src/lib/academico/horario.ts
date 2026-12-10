@@ -1,3 +1,8 @@
+/**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 /** Utilidades de horario del aula. */
 
 export const DIAS: Record<string, string> = {

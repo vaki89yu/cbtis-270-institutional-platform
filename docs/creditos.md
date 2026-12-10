@@ -14,10 +14,12 @@ institucionales del área.
 
 ## Autoría
 
-Desarrollo, diseño y contenido académico: **CBTIS No. 270**.
+**Josue Vaca Valencia** — desarrollo, arquitectura, diseño de interfaz y contenido académico
+de la plataforma. Docente del plantel.
 
-Los datos del autor que deben acompañar el registro de la obra se consignan en el expediente
-institucional del proyecto.
+Obra desarrollada para el CBTIS No. 270, Ciudad Juárez, Chihuahua, México.
+
+Contacto: josue.vaca.valencia2427@cbtis270.edu.mx
 
 ## Contenido académico
 

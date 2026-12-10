@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Reporte de grupo: una hoja por aula con el avance de cada alumno.
  *
  * Pensado para la junta de academia y para la entrega a orientación: promedio

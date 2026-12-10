@@ -3,18 +3,17 @@
 **Plataforma de Logística del CBTIS No. 270**
 Ciudad Juárez, Chihuahua, México
 
-© 2025–2026, Centro de Bachillerato Tecnológico Industrial y de Servicios No. 270.
-Todos los derechos reservados.
+© 2026, Josue Vaca Valencia. Todos los derechos reservados.
 
 ## 1. Titularidad
 
 El código fuente, la arquitectura, los textos, los catálogos del plan de estudios, los
 formatos institucionales, los documentos generados y el material gráfico de esta plataforma
-son obra original desarrollada para el CBTIS No. 270 y se encuentran protegidos por la Ley
-Federal del Derecho de Autor.
+son obra de **Josue Vaca Valencia**, desarrollada para el Centro de Bachillerato Tecnológico
+Industrial y de Servicios No. 270, y se encuentran protegidos por la Ley Federal del Derecho
+de Autor.
 
-La titularidad de los derechos patrimoniales y los datos del autor constan en
-[docs/creditos.md](docs/creditos.md).
+Los datos completos de autoría constan en [docs/creditos.md](docs/creditos.md).
 
 ## 2. Usos permitidos
 
@@ -24,7 +23,7 @@ La titularidad de los derechos patrimoniales y los datos del autor constan en
 
 ## 3. Usos no permitidos
 
-Sin autorización previa y por escrito del titular queda prohibido:
+Sin autorización previa y por escrito del autor queda prohibido:
 
 1. Copiar, reproducir, distribuir o publicar el código o la aplicación, en todo o en parte.
 2. Vender, rentar o ceder la plataforma, o incorporarla a otro producto o servicio.
@@ -47,7 +46,9 @@ institucional.
 
 ## 6. Contacto
 
-Centro de Bachillerato Tecnológico Industrial y de Servicios No. 270
+Autor: Josue Vaca Valencia · josue.vaca.valencia2427@cbtis270.edu.mx
+
+Institución: Centro de Bachillerato Tecnológico Industrial y de Servicios No. 270
 Calle Soneto No. 156, Col. Carlos Castillo Peraza, C.P. 32575
 Ciudad Juárez, Chihuahua, México
 contacto@cbtis270.edu.mx

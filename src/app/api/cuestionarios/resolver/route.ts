@@ -1,3 +1,8 @@
+/**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { getCurrentUser } from "@/lib/auth";
 import { calificarRespuestas, veredicto } from "@/lib/academico/cuestionarios";
 import { cuestionarioConExtras } from "@/lib/academico/banco-reactivos";

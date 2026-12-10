@@ -1,5 +1,10 @@
 "use client";
 
+/**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { Icono, type NombreIcono } from "@/components/iconos";
 import { useValorAlmacenado } from "@/lib/hooks/use-valor-almacenado";
 

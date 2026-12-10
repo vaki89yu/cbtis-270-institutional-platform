@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Material de lectura y apoyo precargado del plan de estudios de Logística.
  *
  * Misma filosofía que las actividades: el docente no captura nada, entra al

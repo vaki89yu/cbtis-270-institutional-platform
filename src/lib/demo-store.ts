@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Almacenamiento demo en memoria + archivo para cuando no hay DB
  * Permite que login y registro funcionen sin PostgreSQL
  */

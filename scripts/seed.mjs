@@ -1,3 +1,8 @@
+/**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { randomBytes, scryptSync } from "node:crypto";
 import { readFileSync } from "node:fs";
 import pg from "pg";

@@ -128,5 +128,6 @@ public             recursos estáticos, formatos descargables e iconos
 
 ## Autoría y licencia
 
-Proyecto institucional del CBTIS No. 270. Los términos de uso y el aviso de derechos se
-encuentran en [LICENSE.md](LICENSE.md); los créditos, en [docs/creditos.md](docs/creditos.md).
+© 2026 Josue Vaca Valencia. Obra desarrollada para el CBTIS No. 270. Los términos de uso y el
+aviso de derechos se encuentran en [LICENSE.md](LICENSE.md); los créditos completos, en
+[docs/creditos.md](docs/creditos.md).

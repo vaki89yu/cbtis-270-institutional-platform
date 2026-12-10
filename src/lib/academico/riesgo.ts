@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Alerta temprana. Detecta al alumno que se está quedando atrás antes de que
  * sea tarde, con las reglas que pide control escolar:
  *   · 3 faltas seguidas o 20% de inasistencia

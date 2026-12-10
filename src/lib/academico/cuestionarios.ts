@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Banco de cuestionarios autocalificables del plan de estudios de Logística.
  *
  * Quince evaluaciones —una por cada parcial de los cinco módulos DGETI— con

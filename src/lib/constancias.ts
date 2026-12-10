@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Constancia de estudios y kardex académico.
  *
  * Junta los datos que ya usa el expediente (inscripción, calificaciones por

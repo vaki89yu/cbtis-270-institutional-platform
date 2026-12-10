@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Capa de datos de Notificaciones y Mensajes internos.
  *
  * Los apartados de comunicación consultaban la base de datos directamente, de

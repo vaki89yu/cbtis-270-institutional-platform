@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Permisos para documentos oficiales de un alumno (constancia, kardex,
  * justificantes). Dirección ve todo; el docente sólo a quien tutoriza o a los
  * alumnos de sus aulas (titular o co-docente); el estudiante sólo los suyos.

@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Lógica del aula: quién pertenece a ella y qué está pasando dentro.
  *
  * Regla institucional: el alumno NO se inscribe solo. Pertenece al aula cuando

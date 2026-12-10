@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Capa de datos de los cuestionarios autocalificables.
  *
  * Guarda intentos, historial y mejor marca. Las respuestas correctas del banco

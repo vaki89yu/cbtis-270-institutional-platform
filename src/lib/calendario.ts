@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Calendario de entregas.
  *
  * Reúne las actividades con fecha de entrega del mes visible, ya filtradas por

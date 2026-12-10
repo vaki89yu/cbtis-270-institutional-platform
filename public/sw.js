@@ -1,3 +1,8 @@
+/**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 const CACHE = "cbtis270-v1";
 const PRECACHE = ["/", "/login", "/registro", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 

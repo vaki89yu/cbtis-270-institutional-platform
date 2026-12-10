@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Capa de datos del rastreo GPS de embarques.
  *
  * Aquí vive todo lo que toca la base: crear embarques desde el catálogo,

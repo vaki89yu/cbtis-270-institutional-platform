@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Consulta para tutores por enlace personal.
  *
  * Decisión de producto: el tutor no crea cuenta ni contraseña. Dirección o el

@@ -1,4 +1,9 @@
 /**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Catálogo de plantillas Excel descargables de la Biblioteca de Formatos.
  *
  * Cada plantilla se adscribe al módulo profesional que la utiliza, para que el

@@ -1,5 +1,10 @@
 "use client";
 
+/**
+ * Plataforma de Logística · CBTIS No. 270
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
