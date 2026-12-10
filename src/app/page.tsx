@@ -137,6 +137,22 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* BANDA DE MARCA */}
+        <section className="bg-[#060d1a]">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+            <figure className="overflow-hidden rounded-[26px] shadow-2xl ring-1 ring-white/10">
+              <Image
+                src="/marca/portada-jemcis.webp"
+                alt="JEMCIS SYSTEM · Logística inteligente, sin límites"
+                width={1536}
+                height={1024}
+                sizes="(max-width: 1024px) 100vw, 1152px"
+                className="h-auto w-full"
+              />
+            </figure>
+          </div>
+        </section>
+
         {/* PLAN DE ESTUDIOS */}
         <section id="modulos" className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
           <Revelar>
