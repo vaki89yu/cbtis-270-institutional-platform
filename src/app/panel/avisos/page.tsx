@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import type { Metadata } from "next";
 import { BotonEnviar, FormEstado } from "@/components/form-estado";
 import { avisosRecientes } from "@/lib/consultas";
@@ -7,11 +12,7 @@ import {
   eliminarAvisoAction,
 } from "@/lib/actions/plataforma";
 import { fechaVencida, formatoFechaHora, requireRole } from "@/lib/guards";
-import {
-  desactivarBannerAction,
-  guardarBannerAction,
-  obtenerBanner,
-} from "@/lib/actions/banner";
+import { desactivarBannerAction, guardarBannerAction, obtenerBanner } from "@/lib/actions/banner";
 
 export const metadata: Metadata = { title: "Avisos" };
 export const dynamic = "force-dynamic";
@@ -46,8 +47,8 @@ export default async function AvisosPage() {
           <div>
             <h2 className="text-lg font-bold text-slate-900">Aviso urgente en la portada</h2>
             <p className="text-xs text-slate-500">
-              Franja superior temporal para suspensiones, cambios de horario o emergencias. Se muestra
-              en la página principal pública mientras esté activo.
+              Franja superior temporal para suspensiones, cambios de horario o emergencias. Se
+              muestra en la página principal pública mientras esté activo.
             </p>
           </div>
           <span
@@ -82,14 +83,22 @@ export default async function AvisosPage() {
             <label htmlFor="b-nivel" className="mb-1.5 block text-sm font-semibold text-slate-700">
               Nivel
             </label>
-            <select id="b-nivel" name="nivel" defaultValue={banner?.nivel ?? "info"} className="campo">
+            <select
+              id="b-nivel"
+              name="nivel"
+              defaultValue={banner?.nivel ?? "info"}
+              className="campo"
+            >
               <option value="info">Informativo (azul)</option>
               <option value="alerta">Alerta (ámbar)</option>
               <option value="urgente">Urgente (rojo)</option>
             </select>
           </div>
           <div className="md:col-span-2">
-            <label htmlFor="b-mensaje" className="mb-1.5 block text-sm font-semibold text-slate-700">
+            <label
+              htmlFor="b-mensaje"
+              className="mb-1.5 block text-sm font-semibold text-slate-700"
+            >
               Mensaje
             </label>
             <textarea
@@ -146,10 +155,19 @@ export default async function AvisosPage() {
               <label htmlFor="titulo" className="mb-1.5 block text-sm font-semibold text-slate-700">
                 Título
               </label>
-              <input id="titulo" name="titulo" required className="campo" placeholder="Visita industrial al CEDIS" />
+              <input
+                id="titulo"
+                name="titulo"
+                required
+                className="campo"
+                placeholder="Visita industrial al CEDIS"
+              />
             </div>
             <div>
-              <label htmlFor="categoria" className="mb-1.5 block text-sm font-semibold text-slate-700">
+              <label
+                htmlFor="categoria"
+                className="mb-1.5 block text-sm font-semibold text-slate-700"
+              >
                 Categoría
               </label>
               <select id="categoria" name="categoria" className="campo" defaultValue="General">
@@ -161,7 +179,10 @@ export default async function AvisosPage() {
               </select>
             </div>
             <div>
-              <label htmlFor="contenido" className="mb-1.5 block text-sm font-semibold text-slate-700">
+              <label
+                htmlFor="contenido"
+                className="mb-1.5 block text-sm font-semibold text-slate-700"
+              >
                 Contenido
               </label>
               <textarea
@@ -174,7 +195,10 @@ export default async function AvisosPage() {
               />
             </div>
             <div>
-              <label htmlFor="publicarEn" className="mb-1.5 block text-sm font-semibold text-slate-700">
+              <label
+                htmlFor="publicarEn"
+                className="mb-1.5 block text-sm font-semibold text-slate-700"
+              >
                 Publicar el <span className="font-normal text-slate-400">(opcional)</span>
               </label>
               <input
@@ -185,12 +209,17 @@ export default async function AvisosPage() {
                 aria-describedby="ayuda-publicar-en"
               />
               <p id="ayuda-publicar-en" className="mt-1 text-xs text-slate-500">
-                Si eliges una fecha futura, el aviso queda guardado pero oculto hasta ese momento. Se
-                interpreta en hora de Ciudad Juárez.
+                Si eliges una fecha futura, el aviso queda guardado pero oculto hasta ese momento.
+                Se interpreta en hora de Ciudad Juárez.
               </p>
             </div>
             <label className="flex items-center gap-2 text-sm text-slate-600">
-              <input type="checkbox" name="publicado" defaultChecked className="h-4 w-4 rounded border-slate-300" />
+              <input
+                type="checkbox"
+                name="publicado"
+                defaultChecked
+                className="h-4 w-4 rounded border-slate-300"
+              />
               Publicar en el portal público
             </label>
           </FormEstado>
@@ -214,7 +243,9 @@ export default async function AvisosPage() {
                   <span className="flex flex-wrap items-center gap-2">
                     <span
                       className={`rounded-full px-3 py-1 text-[11px] font-bold ${
-                        aviso.publicado ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
+                        aviso.publicado
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-slate-100 text-slate-500"
                       }`}
                     >
                       {aviso.publicado ? "Publicado" : "Borrador"}

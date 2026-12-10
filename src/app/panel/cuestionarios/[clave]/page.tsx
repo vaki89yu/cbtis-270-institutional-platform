@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -66,7 +71,9 @@ export default async function CuestionarioPage({ params }: Props) {
 
           {historial.length > 0 ? (
             <div className="w-full max-w-xs rounded-2xl border border-slate-200 p-4">
-              <p className="text-xs font-black uppercase tracking-wide text-inst-700">Tu historial</p>
+              <p className="text-xs font-black uppercase tracking-wide text-inst-700">
+                Tu historial
+              </p>
               <p className="mt-1 text-sm text-slate-600">
                 {historial.length} {historial.length === 1 ? "intento" : "intentos"} · mejor marca{" "}
                 <strong className="text-slate-900">{mejor}</strong>

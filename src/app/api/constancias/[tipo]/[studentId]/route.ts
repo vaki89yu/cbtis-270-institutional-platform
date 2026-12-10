@@ -1,6 +1,16 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { getCurrentUser } from "@/lib/auth";
 import { registrarAuditoria } from "@/lib/auditoria";
-import { datosConstancia, folioDe, tipoConstanciaValido, type TipoConstancia } from "@/lib/constancias";
+import {
+  datosConstancia,
+  folioDe,
+  tipoConstanciaValido,
+  type TipoConstancia,
+} from "@/lib/constancias";
 import { generarConstanciaEstudiosPdf, generarKardexPdf } from "@/lib/formatos/constancia";
 import { puedeVerDocumentoAlumno } from "@/lib/permisos-documentos";
 
@@ -66,7 +76,7 @@ export async function GET(
     detalle: `${tipo === "kardex" ? "Kardex" : "Constancia de estudios"} · folio ${datos.folio}`,
   });
 
-  const nombreArchivo = `CBTIS270-${tipo}-${datos.alumno.matricula ?? studentId}.pdf`;
+  const nombreArchivo = `JEMCIS-${tipo}-${datos.alumno.matricula ?? studentId}.pdf`;
 
   return new Response(bytes.buffer as ArrayBuffer, {
     headers: {

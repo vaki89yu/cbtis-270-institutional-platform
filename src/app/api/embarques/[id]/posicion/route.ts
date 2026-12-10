@@ -1,8 +1,18 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { enrollments } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
-import { avanzarSimulacion, embarquePorId, estadoDeRastreo, registrarPosicionReal } from "@/lib/academico/rastreo";
+import {
+  avanzarSimulacion,
+  embarquePorId,
+  estadoDeRastreo,
+  registrarPosicionReal,
+} from "@/lib/academico/rastreo";
 
 export const dynamic = "force-dynamic";
 
@@ -58,7 +68,11 @@ export async function GET(_request: Request, { params }: Contexto) {
     return Response.json({ ok: true, modo: emb.modo, folio: emb.folio, ...estado });
   } catch (error) {
     return Response.json(
-      { ok: false, error: "No se pudo leer la posición.", detalle: (error as Error).message?.slice(0, 150) },
+      {
+        ok: false,
+        error: "No se pudo leer la posición.",
+        detalle: (error as Error).message?.slice(0, 150),
+      },
       { status: 500 },
     );
   }
@@ -86,7 +100,10 @@ export async function POST(request: Request, { params }: Contexto) {
   const esResponsable = user.rol === "admin" || emb.docenteId === user.id;
   if (!esOperador && !esResponsable) {
     return Response.json(
-      { ok: false, error: "Sólo el operador asignado puede compartir la ubicación de este embarque." },
+      {
+        ok: false,
+        error: "Sólo el operador asignado puede compartir la ubicación de este embarque.",
+      },
       { status: 403 },
     );
   }
@@ -116,7 +133,11 @@ export async function POST(request: Request, { params }: Contexto) {
     return Response.json({ ok: true, ...estado });
   } catch (error) {
     return Response.json(
-      { ok: false, error: "No se pudo guardar la posición.", detalle: (error as Error).message?.slice(0, 150) },
+      {
+        ok: false,
+        error: "No se pudo guardar la posición.",
+        detalle: (error as Error).message?.slice(0, 150),
+      },
       { status: 500 },
     );
   }

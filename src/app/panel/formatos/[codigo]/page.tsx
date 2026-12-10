@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -45,8 +50,11 @@ export default async function FormatoLlenablePage({ params }: Props) {
           <Icono nombre="candado" tamano={36} className="mx-auto text-slate-400" />
           <h1 className="mt-3 text-lg font-black text-slate-900">Formato no disponible todavía</h1>
           <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
-            El formato <strong>{formato.codigo} · {formato.titulo}</strong> pertenece al{" "}
-            {NOMBRE_MODULO[formato.modulo]} y tu docente tutor aún no lo libera para tu
+            El formato{" "}
+            <strong>
+              {formato.codigo} · {formato.titulo}
+            </strong>{" "}
+            pertenece al {NOMBRE_MODULO[formato.modulo]} y tu docente tutor aún no lo libera para tu
             semestre y grupo.
           </p>
           <Link href="/panel/formatos" className="btn-secundario mt-5 inline-flex">
@@ -94,7 +102,9 @@ export default async function FormatoLlenablePage({ params }: Props) {
           {NOMBRE_MODULO[formato.modulo]}
         </span>
         <h1 className="mt-3 text-2xl font-black leading-tight sm:text-3xl">{formato.titulo}</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-sky-50/90">{formato.descripcion}</p>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-sky-50/90">
+          {formato.descripcion}
+        </p>
         <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold">
           <span className="rounded-full bg-white/20 px-3 py-1 ring-1 ring-white/30">
             {formato.secciones.length} secciones

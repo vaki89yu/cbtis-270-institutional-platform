@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { db } from "@/db";
 import { formatosLlenados } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
@@ -29,7 +34,11 @@ export async function POST(request: Request) {
       codigo,
       datos: JSON.stringify(body.datos ?? {}),
     });
-    await registrarActividad(user.id, "formato_guardado", `Formato ${codigo} guardado en la plataforma.`);
+    await registrarActividad(
+      user.id,
+      "formato_guardado",
+      `Formato ${codigo} guardado en la plataforma.`,
+    );
     return Response.json({ ok: true, message: "Formato guardado en tu expediente." });
   } catch {
     return Response.json({ ok: false, error: "No se pudo guardar el formato." }, { status: 500 });

@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import { Icono } from "@/components/iconos";
 import type { Metadata } from "next";
@@ -16,7 +21,8 @@ export const dynamic = "force-dynamic";
 export default async function AlmacenPage() {
   const user = await requireUser();
   const practicas = await practicasAlmacen(user.rol === "docente" ? user.id : undefined);
-  const misClases = user.rol === "docente" || user.rol === "admin" ? await clasesDelDocente(user.id) : [];
+  const misClases =
+    user.rol === "docente" || user.rol === "admin" ? await clasesDelDocente(user.id) : [];
 
   return (
     <div className="space-y-6">
@@ -27,7 +33,8 @@ export default async function AlmacenPage() {
           </span>
           <h1 className="mt-2 text-2xl font-black text-slate-900">Almacén Escuela (Edificio C)</h1>
           <p className="text-sm text-slate-500">
-            Centro de simulación industrial para prácticas de estiba, picking, conteo cíclico y operación de montacargas.
+            Centro de simulación industrial para prácticas de estiba, picking, conteo cíclico y
+            operación de montacargas.
           </p>
         </div>
         {user.rol !== "estudiante" ? (
@@ -40,15 +47,30 @@ export default async function AlmacenPage() {
         <div className="flex items-start gap-3">
           <Icono nombre="alerta" tamano={26} className="mt-0.5 shrink-0 text-amber-700" />
           <div>
-            <h2 className="text-sm font-bold text-amber-900">Equipo de Protección Personal (EPP) Obligatorio</h2>
+            <h2 className="text-sm font-bold text-amber-900">
+              Equipo de Protección Personal (EPP) Obligatorio
+            </h2>
             <p className="mt-1 text-xs leading-relaxed text-amber-800">
-              Conforme a la norma <strong>NOM-006-STPS-2014</strong>, queda estrictamente prohibido ingresar al Almacén Escuela sin:
+              Conforme a la norma <strong>NOM-006-STPS-2014</strong>, queda estrictamente prohibido
+              ingresar al Almacén Escuela sin:
             </p>
             <ul className="mt-2 grid gap-2 sm:grid-cols-4 text-xs font-semibold text-amber-900">
-              <li className="flex items-center gap-2"><Icono nombre="chaleco" tamano={17} className="shrink-0" /> Chaleco reflejante reglamentario</li>
-              <li className="flex items-center gap-2"><Icono nombre="calzado" tamano={17} className="shrink-0" /> Calzado con casquillo de acero</li>
-              <li className="flex items-center gap-2"><Icono nombre="casco" tamano={17} className="shrink-0" /> Casco de seguridad en racks altos</li>
-              <li className="flex items-center gap-2"><Icono nombre="guantes" tamano={17} className="shrink-0" /> Guantes para manejo de tarimas</li>
+              <li className="flex items-center gap-2">
+                <Icono nombre="chaleco" tamano={17} className="shrink-0" /> Chaleco reflejante
+                reglamentario
+              </li>
+              <li className="flex items-center gap-2">
+                <Icono nombre="calzado" tamano={17} className="shrink-0" /> Calzado con casquillo de
+                acero
+              </li>
+              <li className="flex items-center gap-2">
+                <Icono nombre="casco" tamano={17} className="shrink-0" /> Casco de seguridad en
+                racks altos
+              </li>
+              <li className="flex items-center gap-2">
+                <Icono nombre="guantes" tamano={17} className="shrink-0" /> Guantes para manejo de
+                tarimas
+              </li>
             </ul>
           </div>
         </div>
@@ -84,7 +106,9 @@ export default async function AlmacenPage() {
                         </span>
                         <h3 className="text-lg font-bold text-slate-900">{practica.titulo}</h3>
                       </div>
-                      <span className={`rounded-full px-3 py-1 text-xs font-bold uppercase ${estadoBadge}`}>
+                      <span
+                        className={`rounded-full px-3 py-1 text-xs font-bold uppercase ${estadoBadge}`}
+                      >
                         {practica.estado.replace("_", " ")}
                       </span>
                     </div>
@@ -109,10 +133,12 @@ export default async function AlmacenPage() {
                         <strong className="text-slate-900">Objetivo:</strong> {practica.objetivo}
                       </p>
                       <p>
-                        <strong className="text-slate-900">Equipos a utilizar:</strong> {practica.equiposUtilizados}
+                        <strong className="text-slate-900">Equipos a utilizar:</strong>{" "}
+                        {practica.equiposUtilizados}
                       </p>
                       <p>
-                        <strong className="text-slate-900">EPP requerido:</strong> {practica.equipoSeguridadObligatorio}
+                        <strong className="text-slate-900">EPP requerido:</strong>{" "}
+                        {practica.equipoSeguridadObligatorio}
                       </p>
                     </div>
 
@@ -167,7 +193,9 @@ export default async function AlmacenPage() {
                   botonClase="btn-primario w-full"
                 >
                   <select name="courseId" required className="campo" defaultValue="">
-                    <option value="" disabled>Selecciona la asignatura</option>
+                    <option value="" disabled>
+                      Selecciona la asignatura
+                    </option>
                     {misClases.map(({ curso }) => (
                       <option key={curso.id} value={curso.id}>
                         {curso.nombre} ({curso.semestre}° {curso.grupo})
@@ -175,21 +203,60 @@ export default async function AlmacenPage() {
                     ))}
                   </select>
 
-                  <input name="titulo" required className="campo" placeholder="Título de la práctica (ej. Picking por lote)" />
-                  <textarea name="objetivo" rows={2} required className="campo" placeholder="Objetivo pedagógico de la práctica" />
-                  
-                  <select name="areaAlmacen" className="campo" defaultValue="Zona de Racks y Estantería A">
-                    <option value="Zona de Racks y Estantería A">Zona de Racks y Estantería A</option>
-                    <option value="Muelle de Embarque y Descarga">Muelle de Embarque y Descarga</option>
-                    <option value="Patio de Maniobras y Tráfico">Patio de Maniobras y Tráfico</option>
-                    <option value="Área de Emplayado y Paletizado">Área de Emplayado y Paletizado</option>
+                  <input
+                    name="titulo"
+                    required
+                    className="campo"
+                    placeholder="Título de la práctica (ej. Picking por lote)"
+                  />
+                  <textarea
+                    name="objetivo"
+                    rows={2}
+                    required
+                    className="campo"
+                    placeholder="Objetivo pedagógico de la práctica"
+                  />
+
+                  <select
+                    name="areaAlmacen"
+                    className="campo"
+                    defaultValue="Zona de Racks y Estantería A"
+                  >
+                    <option value="Zona de Racks y Estantería A">
+                      Zona de Racks y Estantería A
+                    </option>
+                    <option value="Muelle de Embarque y Descarga">
+                      Muelle de Embarque y Descarga
+                    </option>
+                    <option value="Patio de Maniobras y Tráfico">
+                      Patio de Maniobras y Tráfico
+                    </option>
+                    <option value="Área de Emplayado y Paletizado">
+                      Área de Emplayado y Paletizado
+                    </option>
                   </select>
 
                   <input type="datetime-local" name="fechaPractica" required className="campo" />
-                  
+
                   <div className="grid grid-cols-2 gap-2">
-                    <input type="number" name="duracionMinutos" defaultValue={100} min={30} step={10} className="campo" placeholder="Minutos" />
-                    <input type="number" name="cupoMaximo" defaultValue={30} min={10} max={45} className="campo" placeholder="Cupo máx." />
+                    <input
+                      type="number"
+                      name="duracionMinutos"
+                      defaultValue={100}
+                      min={30}
+                      step={10}
+                      className="campo"
+                      placeholder="Minutos"
+                    />
+                    <input
+                      type="number"
+                      name="cupoMaximo"
+                      defaultValue={30}
+                      min={10}
+                      max={45}
+                      className="campo"
+                      placeholder="Cupo máx."
+                    />
                   </div>
 
                   <input
@@ -207,7 +274,9 @@ export default async function AlmacenPage() {
             </div>
           ) : (
             <div className="tarjeta p-6 space-y-3">
-              <h3 className="font-bold text-slate-900 text-sm uppercase tracking-wider">Normas de Convivencia en Almacén</h3>
+              <h3 className="font-bold text-slate-900 text-sm uppercase tracking-wider">
+                Normas de Convivencia en Almacén
+              </h3>
               <ul className="text-xs space-y-2 text-slate-600">
                 <li>• No correr ni jugar en pasillos con montacargas en movimiento.</li>
                 <li>• Respetar la delimitación de líneas amarillas de paso peatonal.</li>
@@ -219,12 +288,23 @@ export default async function AlmacenPage() {
 
           {/* Ficha técnica del almacén */}
           <div className="tarjeta p-6">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">Ficha del Almacén Escuela</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              Ficha del Almacén Escuela
+            </h3>
             <div className="mt-3 space-y-2 text-xs text-slate-600">
-              <p><strong>Ubicación:</strong> Edificio C · Planta Baja</p>
-              <p><strong>Capacidad de almacenamiento:</strong> 40 posiciones de tarima estándar</p>
-              <p><strong>Equipamiento activo:</strong> 1 Montacargas contrabalanceado eléctrico, 2 Transpaletas hidráulicas de 2.5 t, 8 Lectores de código de barras 2D</p>
-              <p><strong>Software:</strong> Plataforma Institucional CBTIS 270</p>
+              <p>
+                <strong>Ubicación:</strong> Edificio C · Planta Baja
+              </p>
+              <p>
+                <strong>Capacidad de almacenamiento:</strong> 40 posiciones de tarima estándar
+              </p>
+              <p>
+                <strong>Equipamiento activo:</strong> 1 Montacargas contrabalanceado eléctrico, 2
+                Transpaletas hidráulicas de 2.5 t, 8 Lectores de código de barras 2D
+              </p>
+              <p>
+                <strong>Software:</strong> JEMCIS SYSTEM
+              </p>
             </div>
           </div>
         </section>

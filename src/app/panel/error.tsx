@@ -1,5 +1,10 @@
 "use client";
 
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import { useEffect } from "react";
 

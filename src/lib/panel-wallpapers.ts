@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Wallpapers institucionales de logística real para cada sección del panel.
  * Cada apartado del panel muestra una banda fotográfica de contexto industrial
  * más una marca de agua sutil del mismo entorno en el lienzo de trabajo.

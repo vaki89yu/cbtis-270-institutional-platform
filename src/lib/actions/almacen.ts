@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 "use server";
 
 import { revalidatePath } from "next/cache";
@@ -17,7 +22,8 @@ export async function programarPracticaAlmacenAction(
   const courseId = Number(formData.get("courseId"));
   const titulo = String(formData.get("titulo") ?? "").trim();
   const objetivo = String(formData.get("objetivo") ?? "").trim();
-  const areaAlmacen = String(formData.get("areaAlmacen") ?? "").trim() || "Zona de Racks y Estantería A";
+  const areaAlmacen =
+    String(formData.get("areaAlmacen") ?? "").trim() || "Zona de Racks y Estantería A";
   const equipos = String(formData.get("equiposUtilizados") ?? "").trim();
   const seguridad = String(formData.get("equipoSeguridadObligatorio") ?? "").trim();
   const fechaStr = String(formData.get("fechaPractica") ?? "").trim();
@@ -28,11 +34,7 @@ export async function programarPracticaAlmacenAction(
     return { error: "Completa los campos obligatorios de la práctica de almacén." };
   }
 
-  const [curso] = await db
-    .select()
-    .from(courses)
-    .where(eq(courses.id, courseId))
-    .limit(1);
+  const [curso] = await db.select().from(courses).where(eq(courses.id, courseId)).limit(1);
 
   if (!curso) return { error: "Aula no encontrada." };
   if (user.rol !== "admin" && curso.docenteId !== user.id) {
@@ -47,8 +49,10 @@ export async function programarPracticaAlmacenAction(
     titulo,
     objetivo,
     areaAlmacen,
-    equiposUtilizados: equipos || "Montacargas contrabalanceado, transpaleta hidráulica, lector de código de barras",
-    equipoSeguridadObligatorio: seguridad || "Chaleco reflejante, calzado con casquillo de protección, guantes de carnaza",
+    equiposUtilizados:
+      equipos || "Montacargas contrabalanceado, transpaleta hidráulica, lector de código de barras",
+    equipoSeguridadObligatorio:
+      seguridad || "Chaleco reflejante, calzado con casquillo de protección, guantes de carnaza",
     fechaPractica,
     duracionMinutos,
     cupoMaximo,
@@ -71,7 +75,11 @@ export async function actualizarEstadoPracticaAction(formData: FormData) {
   const practicaId = Number(formData.get("practicaId"));
   const nuevoEstado = String(formData.get("estado") ?? "");
 
-  if (!Number.isFinite(practicaId) || !["programada", "en_curso", "concluida"].includes(nuevoEstado)) return;
+  if (
+    !Number.isFinite(practicaId) ||
+    !["programada", "en_curso", "concluida"].includes(nuevoEstado)
+  )
+    return;
 
   const [p] = await db
     .select()

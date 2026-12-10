@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Permisos de aula con varios docentes.
  *
  * `courses.docente_id` sigue siendo el docente principal (dueño del aula), pero

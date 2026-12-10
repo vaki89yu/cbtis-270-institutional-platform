@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { getCurrentUser } from "@/lib/auth";
 import { registrarAuditoria } from "@/lib/auditoria";
 import { generarReporteGrupoPdf } from "@/lib/formatos/reporte-grupo";
@@ -8,22 +13,25 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 /** Reporte de grupo en PDF. Sólo dirección y los docentes del aula. */
-export async function GET(
-  _request: Request,
-  contexto: { params: Promise<{ courseId: string }> },
-) {
+export async function GET(_request: Request, contexto: { params: Promise<{ courseId: string }> }) {
   const { courseId: idTexto } = await contexto.params;
   const courseId = Number(idTexto);
 
   const user = await getCurrentUser();
   if (!user) {
-    return Response.json({ ok: false, error: "Inicia sesión para descargar el reporte." }, { status: 401 });
+    return Response.json(
+      { ok: false, error: "Inicia sesión para descargar el reporte." },
+      { status: 401 },
+    );
   }
   if (!Number.isFinite(courseId) || courseId <= 0) {
     return Response.json({ ok: false, error: "Aula inválida." }, { status: 400 });
   }
   if (!(await puedeAdministrarAula(user, courseId))) {
-    return Response.json({ ok: false, error: "No tienes permiso para este aula." }, { status: 403 });
+    return Response.json(
+      { ok: false, error: "No tienes permiso para este aula." },
+      { status: 403 },
+    );
   }
 
   let datos;
@@ -55,7 +63,7 @@ export async function GET(
   return new Response(bytes.buffer as ArrayBuffer, {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="CBTIS270-reporte-${datos.curso.clave}.pdf"`,
+      "Content-Disposition": `attachment; filename="JEMCIS-reporte-${datos.curso.clave}.pdf"`,
       "Cache-Control": "no-store",
     },
   });

@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import type { Metadata } from "next";
 import { BotonEnviar } from "@/components/form-estado";
 import { listarNotificaciones } from "@/lib/comunicacion-datos";
@@ -27,8 +32,8 @@ export default async function NotificacionesPage() {
         <div>
           <h1 className="text-2xl font-black text-slate-900">Notificaciones</h1>
           <p className="text-sm text-slate-500">
-            Registro de avisos automáticos: alumnos registrados, inicios de sesión, mensajes y eventos
-            de seguimiento académico.
+            Registro de avisos automáticos: alumnos registrados, inicios de sesión, mensajes y
+            eventos de seguimiento académico.
           </p>
         </div>
         {sinLeer > 0 ? (
@@ -64,7 +69,9 @@ export default async function NotificacionesPage() {
                     ) : null}
                   </div>
                   <p className="mt-1 whitespace-pre-line text-sm text-slate-700">{n.contenido}</p>
-                  <p className="mt-2 text-xs text-slate-500">{formatoFechaHora(n.createdAt)} · {n.tipo}</p>
+                  <p className="mt-2 text-xs text-slate-500">
+                    {formatoFechaHora(n.createdAt)} · {n.tipo}
+                  </p>
                 </div>
                 {!n.leida ? (
                   <form action={marcarNotificacionLeidaAction}>

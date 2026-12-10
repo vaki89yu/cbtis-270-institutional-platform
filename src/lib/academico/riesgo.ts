@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Alerta temprana. Detecta al alumno que se está quedando atrás antes de que
  * sea tarde, con las reglas que pide control escolar:
  *   · 3 faltas seguidas o 20% de inasistencia
@@ -59,7 +64,7 @@ export function evaluarRiesgo(datos: {
     puntos += datos.sinEntregar >= 4 ? 2 : 1;
   }
   if (datos.promedio !== null && datos.promedio < 70) {
-    motivos.push(`promedio de ${Math.round(datos.promedio / 10 * 10) / 10}`);
+    motivos.push(`promedio de ${Math.round((datos.promedio / 10) * 10) / 10}`);
     puntos += 2;
   }
 
@@ -127,7 +132,11 @@ async function calcularAlumnosEnRiesgo(opciones?: {
     .orderBy(desc(attendances.fecha));
 
   const inscripciones = await db
-    .select({ studentId: enrollments.studentId, courseId: enrollments.courseId, curso: courses.nombre })
+    .select({
+      studentId: enrollments.studentId,
+      courseId: enrollments.courseId,
+      curso: courses.nombre,
+    })
     .from(enrollments)
     .innerJoin(courses, eq(courses.id, enrollments.courseId))
     .where(inArray(enrollments.studentId, ids));
@@ -150,7 +159,12 @@ async function calcularAlumnosEnRiesgo(opciones?: {
             calificacion: submissions.calificacion,
           })
           .from(submissions)
-          .where(inArray(submissions.assignmentId, tareas.map((t) => t.id)))
+          .where(
+            inArray(
+              submissions.assignmentId,
+              tareas.map((t) => t.id),
+            ),
+          )
       : [];
 
   const resultado: AlumnoEnRiesgo[] = alumnos.map((al) => {
@@ -186,7 +200,12 @@ async function calcularAlumnosEnRiesgo(opciones?: {
     const promedio =
       notas.length > 0 ? Math.round(notas.reduce((a, b) => a + b, 0) / notas.length) : null;
 
-    const { nivel, motivos } = evaluarRiesgo({ faltasSeguidas, porcentajeAsistencia, sinEntregar, promedio });
+    const { nivel, motivos } = evaluarRiesgo({
+      faltasSeguidas,
+      porcentajeAsistencia,
+      sinEntregar,
+      promedio,
+    });
 
     return {
       id: al.id,

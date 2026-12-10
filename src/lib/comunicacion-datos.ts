@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Capa de datos de Notificaciones y Mensajes internos.
  *
  * Los apartados de comunicación consultaban la base de datos directamente, de
@@ -10,7 +15,13 @@
 
 import { and, desc, eq, or } from "drizzle-orm";
 import { db } from "@/db";
-import { internalMessages, notifications, studentProfiles, teacherProfiles, users } from "@/db/schema";
+import {
+  internalMessages,
+  notifications,
+  studentProfiles,
+  teacherProfiles,
+  users,
+} from "@/db/schema";
 import {
   demoCreateMessage,
   demoCreateNotification,
@@ -31,7 +42,11 @@ export type UsuarioSesion = {
 };
 
 /** Ejecuta la consulta contra la DB y, si falla, usa el respaldo demo. */
-async function conRespaldo<T>(consulta: () => Promise<T>, respaldo: () => T, etiqueta: string): Promise<T> {
+async function conRespaldo<T>(
+  consulta: () => Promise<T>,
+  respaldo: () => T,
+  etiqueta: string,
+): Promise<T> {
   try {
     return await consulta();
   } catch (error) {
@@ -179,7 +194,13 @@ export async function marcarMensajeLeido(id: number, userId: number) {
 /* ------------------------------ DESTINATARIOS ------------------------------ */
 
 type Destinatario = {
-  usuario: { id: number; nombre: string; rol: string; semestre: number | null; turno: string | null };
+  usuario: {
+    id: number;
+    nombre: string;
+    rol: string;
+    semestre: number | null;
+    turno: string | null;
+  };
   perfilAlumno: { grupo: string } | null;
   perfilDocente: unknown | null;
 };
@@ -231,9 +252,7 @@ export async function listarDestinatarios(user: UsuarioSesion): Promise<Destinat
       const tutorId = perfilAlumno[0]?.tutorDocenteId ?? null;
 
       return (await seleccionDestinatarios().where(
-        tutorId
-          ? or(eq(users.rol, "admin"), eq(users.id, tutorId))
-          : eq(users.rol, "admin"),
+        tutorId ? or(eq(users.rol, "admin"), eq(users.id, tutorId)) : eq(users.rol, "admin"),
       )) as unknown as Destinatario[];
     },
     () => demoListarDestinatarios(user) as unknown as Destinatario[],

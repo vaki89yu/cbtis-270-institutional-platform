@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { and, desc, eq, isNull, lte, or } from "drizzle-orm";
 import { db } from "@/db";
 import { announcements } from "@/db/schema";
@@ -36,14 +41,16 @@ export async function GET() {
         {
           id: 1,
           titulo: "Bienvenidos a la Plataforma de Logística",
-          contenido: "Plataforma institucional del CBTIS 270 para la carrera técnica en Logística. Consulta tus aulas y entrega evidencias.",
+          contenido:
+            "JEMCIS SYSTEM, plataforma institucional del CBTIS No. 270 para la carrera técnica en Logística. Consulta tus aulas y entrega evidencias.",
           categoria: "General",
           fecha: new Date().toISOString(),
         },
         {
           id: 2,
           titulo: "Modo demostración activo",
-          contenido: "La plataforma funciona en modo demo sin base de datos. Registra tu cuenta y podrás acceder al panel.",
+          contenido:
+            "La plataforma funciona en modo demo sin base de datos. Registra tu cuenta y podrás acceder al panel.",
           categoria: "General",
           fecha: new Date().toISOString(),
         },

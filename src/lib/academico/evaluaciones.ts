@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Capa de datos de los cuestionarios autocalificables.
  *
  * Guarda intentos, historial y mejor marca. Las respuestas correctas del banco
@@ -33,7 +38,10 @@ async function consultaSegura<T>(consulta: () => Promise<T>, respaldo: T): Promi
     return await consulta();
   } catch (error) {
     if (!avisoDado) {
-      console.warn("[evaluaciones] Sin base de datos, modo demo:", (error as Error).message?.slice(0, 160));
+      console.warn(
+        "[evaluaciones] Sin base de datos, modo demo:",
+        (error as Error).message?.slice(0, 160),
+      );
       avisoDado = true;
     }
     return respaldo;
@@ -182,7 +190,15 @@ export async function resultadosPorDocente(docenteId: number) {
         .where(eq(courses.docenteId, docenteId)),
     [] as Array<{ id: number; nombre: string }>,
   );
-  if (aulas.length === 0) return { aulas, filas: [] as Array<{ intento: typeof quizAttempts.$inferSelect; alumno: string; aula: string | null }> };
+  if (aulas.length === 0)
+    return {
+      aulas,
+      filas: [] as Array<{
+        intento: typeof quizAttempts.$inferSelect;
+        alumno: string;
+        aula: string | null;
+      }>,
+    };
 
   // Alumnos inscritos en alguna de sus aulas
   const inscritos = await consultaSegura(

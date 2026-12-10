@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import { cookies } from "next/headers";
 import type { Metadata } from "next";
@@ -81,7 +86,7 @@ export default async function FormatosPage() {
   const conBaseDeDatos = esDocencia ? await persistenciaReal() : true;
 
   // Aviso de la última acción (cookie efímera que escribe la server action)
-  const avisoCrudo = (await cookies()).get("cbtis270_formatos_aviso")?.value;
+  const avisoCrudo = (await cookies()).get("jemcis_formatos_aviso")?.value;
   const aviso = avisoCrudo
     ? (() => {
         const [tipo, ...resto] = decodeURIComponent(avisoCrudo).split("|");
@@ -116,7 +121,9 @@ export default async function FormatosPage() {
         <span className="rounded-full bg-inst-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-inst-700">
           Herramientas de industria
         </span>
-        <h1 className="mt-2 text-2xl font-black text-slate-900">Biblioteca de Formatos Logísticos</h1>
+        <h1 className="mt-2 text-2xl font-black text-slate-900">
+          Biblioteca de Formatos Logísticos
+        </h1>
         <p className="text-sm text-slate-500">
           Dos modos de trabajo: <strong>llenar en línea</strong> y descargar en PDF con membrete
           institucional, o descargar la plantilla Excel completa de cada formato.
@@ -133,7 +140,6 @@ export default async function FormatosPage() {
             {ambitoD.origen === "confirmado" ? " (Ámbito confirmado por ti.)" : ""}
           </p>
         ) : null}
-
       </div>
 
       {/* Resultado de la última habilitación */}
@@ -145,7 +151,11 @@ export default async function FormatosPage() {
               : "border-rose-300 bg-rose-50 text-rose-800"
           }`}
         >
-          <Icono nombre={aviso.tipo === "ok" ? "verificado" : "alerta"} tamano={16} className="mt-0.5 shrink-0" />
+          <Icono
+            nombre={aviso.tipo === "ok" ? "verificado" : "alerta"}
+            tamano={16}
+            className="mt-0.5 shrink-0"
+          />
           {aviso.texto}
         </p>
       ) : null}
@@ -175,7 +185,10 @@ export default async function FormatosPage() {
             formatos que habilites se liberarán a ese semestre y grupo, para los alumnos que te
             eligieron como docente.
           </p>
-          <form action={confirmarAmbitoDocenteAction} className="mt-4 flex flex-wrap items-end gap-3">
+          <form
+            action={confirmarAmbitoDocenteAction}
+            className="mt-4 flex flex-wrap items-end gap-3"
+          >
             <label className="text-xs font-bold text-slate-600">
               Semestre
               <select
@@ -395,10 +408,10 @@ export default async function FormatosPage() {
       ) : null}
 
       <div className="tarjeta tarjeta-estatica p-5 text-xs text-slate-600">
-        <strong className="text-slate-900">Nota institucional:</strong> Los formatos fueron elaborados por
-        la Plataforma de Logística del CBTIS No. 270 (CCT 08DCT0270T, Ciudad Juárez, Chihuahua) con fines
-        exclusivamente académicos. Cada PDF generado incluye membrete institucional, folio, bloque de firmas
-        y control de páginas.
+        <strong className="text-slate-900">Nota institucional:</strong> Los formatos fueron
+        elaborados con JEMCIS SYSTEM para el CBTIS No. 270 (CCT 08DCT0270T, Ciudad Juárez,
+        Chihuahua) con fines exclusivamente académicos. Cada PDF generado incluye membrete
+        institucional, folio, bloque de firmas y control de páginas.
       </div>
 
       <Link href="/panel" className="btn-secundario inline-flex">

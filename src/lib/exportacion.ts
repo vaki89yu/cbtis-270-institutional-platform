@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Motor de exportación de la plataforma.
  *
  * Cada pantalla que dirección necesita en papel o en hoja de cálculo tiene aquí
@@ -15,13 +20,7 @@
 import { alias } from "drizzle-orm/pg-core";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
-import {
-  attendances,
-  courses,
-  enrollments,
-  studentProfiles,
-  users,
-} from "@/db/schema";
+import { attendances, courses, enrollments, studentProfiles, users } from "@/db/schema";
 import type { SessionUser } from "@/lib/auth";
 import { alumnosDelAula, concentradoCalificaciones } from "@/lib/academico/aula";
 import { analiticaDeCuestionarios, intentosParaAnalitica } from "@/lib/academico/analitica";
@@ -85,12 +84,15 @@ async function cursoPermitido(user: SessionUser, courseId: number) {
 }
 
 function nombreArchivoBase(tipo: TipoExportacion) {
-  return `CBTIS270-${tipo}`;
+  return `JEMCIS-${tipo}`;
 }
 
 /* ------------------------------ CALIFICACIONES ------------------------------ */
 
-async function exportarCalificaciones(user: SessionUser, params: URLSearchParams): Promise<ResultadoExportacion> {
+async function exportarCalificaciones(
+  user: SessionUser,
+  params: URLSearchParams,
+): Promise<ResultadoExportacion> {
   const courseId = Number(params.get("aula"));
   const curso = await cursoPermitido(user, courseId);
   if (!curso) return { ok: false, status: 404, error: "Aula no encontrada o sin permiso." };
@@ -109,13 +111,7 @@ async function exportarCalificaciones(user: SessionUser, params: URLSearchParams
     const validas = calificaciones.filter((c): c is number => typeof c === "number");
     const promedio =
       validas.length === 0 ? null : Math.round(validas.reduce((a, b) => a + b, 0) / validas.length);
-    return [
-      indice + 1,
-      alumno.nombre,
-      alumno.matricula ?? "",
-      ...calificaciones,
-      promedio,
-    ];
+    return [indice + 1, alumno.nombre, alumno.matricula ?? "", ...calificaciones, promedio];
   });
 
   return {
@@ -132,7 +128,10 @@ async function exportarCalificaciones(user: SessionUser, params: URLSearchParams
 
 /* -------------------------------- ASISTENCIAS -------------------------------- */
 
-async function exportarAsistencias(user: SessionUser, params: URLSearchParams): Promise<ResultadoExportacion> {
+async function exportarAsistencias(
+  user: SessionUser,
+  params: URLSearchParams,
+): Promise<ResultadoExportacion> {
   const courseId = Number(params.get("aula"));
   const curso = await cursoPermitido(user, courseId);
   if (!curso) return { ok: false, status: 404, error: "Aula no encontrada o sin permiso." };
@@ -198,7 +197,10 @@ async function exportarAsistencias(user: SessionUser, params: URLSearchParams): 
 
 /* ---------------------------------- ALUMNOS ---------------------------------- */
 
-async function exportarAlumnos(user: SessionUser, params: URLSearchParams): Promise<ResultadoExportacion> {
+async function exportarAlumnos(
+  user: SessionUser,
+  params: URLSearchParams,
+): Promise<ResultadoExportacion> {
   const courseId = Number(params.get("aula"));
 
   // Con aula: la lista del grupo, tal como la ve el docente.
@@ -212,7 +214,14 @@ async function exportarAlumnos(user: SessionUser, params: URLSearchParams): Prom
         titulo: `Lista del grupo · ${curso.nombre}`,
         hoja: "Alumnos",
         encabezados: ["#", "Alumno", "Matrícula", "Correo", "Grupo", "Semestre"],
-        filas: alumnos.map((a, i) => [i + 1, a.nombre, a.matricula ?? "", a.email, a.grupo ?? "", a.semestre ?? ""]),
+        filas: alumnos.map((a, i) => [
+          i + 1,
+          a.nombre,
+          a.matricula ?? "",
+          a.email,
+          a.grupo ?? "",
+          a.semestre ?? "",
+        ]),
         nota: `Aula ${curso.clave} · ${curso.semestre}° ${curso.grupo} · ${curso.turno}.`,
       },
     };
@@ -286,7 +295,18 @@ async function exportarAlumnos(user: SessionUser, params: URLSearchParams): Prom
     tabla: {
       titulo: user.rol === "admin" ? "Padrón de alumnos del plantel" : "Alumnos de mis aulas",
       hoja: "Alumnos",
-      encabezados: ["#", "Alumno", "Matrícula", "Correo", "Semestre", "Grupo", "Turno", "Docente tutor", "Teléfono", "Activo"],
+      encabezados: [
+        "#",
+        "Alumno",
+        "Matrícula",
+        "Correo",
+        "Semestre",
+        "Grupo",
+        "Turno",
+        "Docente tutor",
+        "Teléfono",
+        "Activo",
+      ],
       filas: filasCrudas.map((f, i) => [
         i + 1,
         f.nombre,
@@ -299,7 +319,10 @@ async function exportarAlumnos(user: SessionUser, params: URLSearchParams): Prom
         f.telefono ?? "",
         f.activo ? "Sí" : "No",
       ]),
-      nota: user.rol === "admin" ? "Incluye cuentas dadas de baja." : "Sólo alumnos inscritos en tus aulas.",
+      nota:
+        user.rol === "admin"
+          ? "Incluye cuentas dadas de baja."
+          : "Sólo alumnos inscritos en tus aulas.",
     },
   };
 }
@@ -356,7 +379,18 @@ async function exportarUsuarios(user: SessionUser): Promise<ResultadoExportacion
     tabla: {
       titulo: "Padrón de usuarios de la plataforma",
       hoja: "Usuarios",
-      encabezados: ["#", "Nombre", "Correo", "Rol", "Matrícula", "Semestre", "Turno", "Activo", "Correo verificado", "Alta"],
+      encabezados: [
+        "#",
+        "Nombre",
+        "Correo",
+        "Rol",
+        "Matrícula",
+        "Semestre",
+        "Turno",
+        "Activo",
+        "Correo verificado",
+        "Alta",
+      ],
       filas: filasCrudas.map((u, i) => [
         i + 1,
         u.nombre,
@@ -376,7 +410,10 @@ async function exportarUsuarios(user: SessionUser): Promise<ResultadoExportacion
 
 /* --------------------------------- ANALÍTICA -------------------------------- */
 
-async function exportarAnalitica(user: SessionUser, params: URLSearchParams): Promise<ResultadoExportacion> {
+async function exportarAnalitica(
+  user: SessionUser,
+  params: URLSearchParams,
+): Promise<ResultadoExportacion> {
   if (user.rol === "estudiante") return SIN_PERMISO;
 
   const clave = params.get("clave")?.trim();
@@ -442,7 +479,19 @@ async function exportarPracticas(user: SessionUser): Promise<ResultadoExportacio
     tabla: {
       titulo: "Agenda de prácticas · Almacén Escuela (Edificio C)",
       hoja: "Practicas",
-      encabezados: ["#", "Fecha", "Práctica", "Aula", "Docente", "Área", "Equipos", "EPP", "Estado", "Duración (min)", "Cupo"],
+      encabezados: [
+        "#",
+        "Fecha",
+        "Práctica",
+        "Aula",
+        "Docente",
+        "Área",
+        "Equipos",
+        "EPP",
+        "Estado",
+        "Duración (min)",
+        "Cupo",
+      ],
       filas: practicas.map((p, i) => [
         i + 1,
         new Date(p.practica.fechaPractica).toLocaleString("es-MX"),
@@ -511,7 +560,10 @@ async function exportarEmbarques(user: SessionUser): Promise<ResultadoExportacio
 
 /* --------------------------------- BITÁCORA --------------------------------- */
 
-async function exportarBitacora(user: SessionUser, params: URLSearchParams): Promise<ResultadoExportacion> {
+async function exportarBitacora(
+  user: SessionUser,
+  params: URLSearchParams,
+): Promise<ResultadoExportacion> {
   if (user.rol !== "admin") return SIN_PERMISO;
 
   const resultado = await consultarBitacora({
@@ -573,18 +625,28 @@ export async function construirExportacion(
         return { ok: false, status: 400, error: "Tipo de exportación desconocido." };
     }
   } catch (error) {
-    console.warn("[exportar] Falló el armado de la tabla:", (error as Error).message?.slice(0, 200));
+    console.warn(
+      "[exportar] Falló el armado de la tabla:",
+      (error as Error).message?.slice(0, 200),
+    );
     return { ok: false, status: 500, error: "No se pudo generar el archivo." };
   }
 }
 
-export function nombreDeArchivo(tipo: TipoExportacion, extension: "xlsx" | "csv", params?: URLSearchParams) {
+export function nombreDeArchivo(
+  tipo: TipoExportacion,
+  extension: "xlsx" | "csv",
+  params?: URLSearchParams,
+) {
   const aula = params?.get("aula");
   const sufijo = aula ? `-aula${aula}` : "";
   const ahora = new Date();
   const marca = `${ahora.getFullYear()}${String(ahora.getMonth() + 1).padStart(2, "0")}${String(
     ahora.getDate(),
-  ).padStart(2, "0")}-${String(ahora.getHours()).padStart(2, "0")}${String(ahora.getMinutes()).padStart(2, "0")}`;
+  ).padStart(
+    2,
+    "0",
+  )}-${String(ahora.getHours()).padStart(2, "0")}${String(ahora.getMinutes()).padStart(2, "0")}`;
   return `${nombreArchivoBase(tipo)}${sufijo}-${marca}.${extension}`;
 }
 

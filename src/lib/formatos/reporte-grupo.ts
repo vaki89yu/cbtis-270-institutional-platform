@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Reporte de grupo en PDF: una hoja por aula con el avance de cada alumno.
  */
 
@@ -9,7 +14,8 @@ const INSTITUCION = {
   plantel: "CENTRO DE BACHILLERATO TECNOLÓGICO INDUSTRIAL Y DE SERVICIOS No. 270",
   dependencia: "SECRETARÍA DE EDUCACIÓN PÚBLICA · DGETI · DGPT",
   carrera: "Carrera Técnica en Logística · CCT 08DCT0270T",
-  direccion: "Calle Soneto No. 156, Col. Carlos Castillo Peraza · C.P. 32575 · Ciudad Juárez, Chihuahua",
+  direccion:
+    "Calle Soneto No. 156, Col. Carlos Castillo Peraza · C.P. 32575 · Ciudad Juárez, Chihuahua",
 };
 
 const AZUL = rgb(0.114, 0.357, 0.835);
@@ -56,20 +62,55 @@ function fechaHora(fecha: Date) {
 
 function encabezado(page: PDFPage, normal: PDFFont, negrita: PDFFont, titulo: string) {
   let y = ALTO - MARGEN;
-  page.drawText(limpiar(INSTITUCION.plantel), { x: MARGEN, y, size: 9, font: negrita, color: NEGRO, maxWidth: ANCHO - MARGEN * 2 });
+  page.drawText(limpiar(INSTITUCION.plantel), {
+    x: MARGEN,
+    y,
+    size: 9,
+    font: negrita,
+    color: NEGRO,
+    maxWidth: ANCHO - MARGEN * 2,
+  });
   y -= 11;
-  page.drawText(limpiar(INSTITUCION.dependencia), { x: MARGEN, y, size: 7.2, font: normal, color: GRIS_CLARO });
+  page.drawText(limpiar(INSTITUCION.dependencia), {
+    x: MARGEN,
+    y,
+    size: 7.2,
+    font: normal,
+    color: GRIS_CLARO,
+  });
   y -= 10;
-  page.drawText(limpiar(INSTITUCION.carrera), { x: MARGEN, y, size: 7.6, font: negrita, color: AZUL });
+  page.drawText(limpiar(INSTITUCION.carrera), {
+    x: MARGEN,
+    y,
+    size: 7.6,
+    font: negrita,
+    color: AZUL,
+  });
   y -= 8;
-  page.drawText(limpiar(INSTITUCION.direccion), { x: MARGEN, y, size: 6.6, font: normal, color: GRIS_CLARO });
+  page.drawText(limpiar(INSTITUCION.direccion), {
+    x: MARGEN,
+    y,
+    size: 6.6,
+    font: normal,
+    color: GRIS_CLARO,
+  });
   y -= 10;
-  page.drawLine({ start: { x: MARGEN, y }, end: { x: ANCHO - MARGEN, y }, thickness: 1.4, color: AZUL });
+  page.drawLine({
+    start: { x: MARGEN, y },
+    end: { x: ANCHO - MARGEN, y },
+    thickness: 1.4,
+    color: AZUL,
+  });
 
   y -= 24;
   page.drawText(limpiar(titulo), { x: MARGEN, y, size: 15, font: negrita, color: AZUL });
   y -= 14;
-  page.drawLine({ start: { x: MARGEN, y }, end: { x: MARGEN + 80, y }, thickness: 2.2, color: AZUL });
+  page.drawLine({
+    start: { x: MARGEN, y },
+    end: { x: MARGEN + 80, y },
+    thickness: 2.2,
+    color: AZUL,
+  });
   return y - 16;
 }
 
@@ -81,7 +122,14 @@ export async function generarReporteGrupoPdf(datos: ReporteGrupo): Promise<Uint8
   let y = encabezado(page, normal, negrita, "REPORTE DE GRUPO");
 
   const curso = datos.curso;
-  page.drawText(limpiar(`${curso.nombre}`), { x: MARGEN, y, size: 11, font: negrita, color: NEGRO, maxWidth: ANCHO - MARGEN * 2 });
+  page.drawText(limpiar(`${curso.nombre}`), {
+    x: MARGEN,
+    y,
+    size: 11,
+    font: negrita,
+    color: NEGRO,
+    maxWidth: ANCHO - MARGEN * 2,
+  });
   y -= 14;
   page.drawText(
     limpiar(
@@ -114,14 +162,42 @@ export async function generarReporteGrupoPdf(datos: ReporteGrupo): Promise<Uint8
   const anchoTarjeta = (ANCHO - MARGEN * 2 - 24) / 3;
   const tarjetas = [
     { etiqueta: "ALUMNOS", valor: String(datos.filas.length), color: AZUL },
-    { etiqueta: "PROMEDIO DEL GRUPO", valor: datos.promedioGrupo === null ? "—" : String(datos.promedioGrupo), color: NEGRO },
-    { etiqueta: "ENTREGAS PENDIENTES", valor: String(datos.pendientesTotales), color: datos.pendientesTotales > 0 ? ROJO : VERDE },
+    {
+      etiqueta: "PROMEDIO DEL GRUPO",
+      valor: datos.promedioGrupo === null ? "—" : String(datos.promedioGrupo),
+      color: NEGRO,
+    },
+    {
+      etiqueta: "ENTREGAS PENDIENTES",
+      valor: String(datos.pendientesTotales),
+      color: datos.pendientesTotales > 0 ? ROJO : VERDE,
+    },
   ];
   tarjetas.forEach((tarjeta, indice) => {
     const x = MARGEN + indice * (anchoTarjeta + 12);
-    page.drawRectangle({ x, y: y - 6, width: anchoTarjeta, height: 42, color: FONDO, borderColor: BORDE, borderWidth: 0.6 });
-    page.drawText(tarjeta.etiqueta, { x: x + 8, y: y + 24, size: 6.6, font: negrita, color: GRIS_CLARO });
-    page.drawText(tarjeta.valor, { x: x + 8, y: y + 6, size: 18, font: negrita, color: tarjeta.color });
+    page.drawRectangle({
+      x,
+      y: y - 6,
+      width: anchoTarjeta,
+      height: 42,
+      color: FONDO,
+      borderColor: BORDE,
+      borderWidth: 0.6,
+    });
+    page.drawText(tarjeta.etiqueta, {
+      x: x + 8,
+      y: y + 24,
+      size: 6.6,
+      font: negrita,
+      color: GRIS_CLARO,
+    });
+    page.drawText(tarjeta.valor, {
+      x: x + 8,
+      y: y + 6,
+      size: 18,
+      font: negrita,
+      color: tarjeta.color,
+    });
   });
 
   y -= 34;
@@ -148,12 +224,24 @@ export async function generarReporteGrupoPdf(datos: ReporteGrupo): Promise<Uint8
       borderWidth: 0.6,
     });
     for (const columna of columnas) {
-      pagina.drawText(columna.titulo, { x: columna.x, y: yFila - 8, size: 7.2, font: negrita, color: GRIS });
+      pagina.drawText(columna.titulo, {
+        x: columna.x,
+        y: yFila - 8,
+        size: 7.2,
+        font: negrita,
+        color: GRIS,
+      });
     }
     return yFila - 20;
   };
 
-  page.drawText(limpiar("Avance por alumno"), { x: MARGEN, y: y + 8, size: 8.6, font: negrita, color: NEGRO });
+  page.drawText(limpiar("Avance por alumno"), {
+    x: MARGEN,
+    y: y + 8,
+    size: 8.6,
+    font: negrita,
+    color: NEGRO,
+  });
   y = dibujarCabeceraTabla(page, y);
 
   let indiceFila = 0;
@@ -187,7 +275,12 @@ export async function generarReporteGrupoPdf(datos: ReporteGrupo): Promise<Uint8
       });
     });
 
-    page.drawLine({ start: { x: MARGEN, y: y - 5 }, end: { x: ANCHO - MARGEN, y: y - 5 }, thickness: 0.4, color: BORDE });
+    page.drawLine({
+      start: { x: MARGEN, y: y - 5 },
+      end: { x: ANCHO - MARGEN, y: y - 5 },
+      thickness: 0.4,
+      color: BORDE,
+    });
     y -= 15;
   }
 
@@ -219,14 +312,23 @@ Asistencia promedio del grupo: ${datos.asistenciaGrupo === null ? "sin registros
     thickness: 0.8,
     color: BORDE,
   });
-  page.drawText(limpiar(`Folio ${datos.folio}`), { x: MARGEN, y: pieY, size: 7, font: negrita, color: GRIS });
-  page.drawText(limpiar(`Emitido ${fechaHora(datos.emitidoEn)} · Plataforma institucional CBTIS No. 270`), {
+  page.drawText(limpiar(`Folio ${datos.folio}`), {
     x: MARGEN,
-    y: pieY - 9,
-    size: 6.4,
-    font: normal,
-    color: GRIS_CLARO,
+    y: pieY,
+    size: 7,
+    font: negrita,
+    color: GRIS,
   });
+  page.drawText(
+    limpiar(`Emitido ${fechaHora(datos.emitidoEn)} · Plataforma institucional CBTIS No. 270`),
+    {
+      x: MARGEN,
+      y: pieY - 9,
+      size: 6.4,
+      font: normal,
+      color: GRIS_CLARO,
+    },
+  );
 
   return pdf.save();
 }

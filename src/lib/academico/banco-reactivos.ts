@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Banco de reactivos ampliado por el docente.
  *
  * El catálogo oficial (120 reactivos) sigue viviendo en `cuestionarios.ts` y no
@@ -102,12 +107,16 @@ export async function reactivosExtraDeClave(clave: string): Promise<ReactivoExtr
     return filas.map(aReactivo);
   } catch {
     // Sin base disponible se usa el almacén demo en memoria.
-    return demoListarReactivos(clave).filter((r) => r.activa).map(aReactivoDemo);
+    return demoListarReactivos(clave)
+      .filter((r) => r.activa)
+      .map(aReactivoDemo);
   }
 }
 
 /** Todos los reactivos extra activos de varios cuestionarios (una sola consulta). */
-export async function reactivosExtraDeVarias(claves: string[]): Promise<Map<string, ReactivoExtra[]>> {
+export async function reactivosExtraDeVarias(
+  claves: string[],
+): Promise<Map<string, ReactivoExtra[]>> {
   const mapa = new Map<string, ReactivoExtra[]>();
   if (claves.length === 0) return mapa;
   try {
@@ -124,7 +133,9 @@ export async function reactivosExtraDeVarias(claves: string[]): Promise<Map<stri
   } catch {
     // Igual que arriba: sin base se usa el almacén demo.
     for (const clave of claves) {
-      const propios = demoListarReactivos(clave).filter((r) => r.activa).map(aReactivoDemo);
+      const propios = demoListarReactivos(clave)
+        .filter((r) => r.activa)
+        .map(aReactivoDemo);
       if (propios.length > 0) mapa.set(clave, propios);
     }
   }
@@ -147,7 +158,9 @@ export async function reactivosParaAdministrar(clave?: string): Promise<Reactivo
     return filas.map(aReactivo);
   } catch {
     const demo = demoListarReactivos(clave).map(aReactivoDemo);
-    return clave ? demo : demo.sort((a, b) => a.cuestionarioClave.localeCompare(b.cuestionarioClave));
+    return clave
+      ? demo
+      : demo.sort((a, b) => a.cuestionarioClave.localeCompare(b.cuestionarioClave));
   }
 }
 
@@ -190,7 +203,10 @@ export async function calificarConExtras(clave: string, respuestas: number[]) {
 }
 
 export type ValidacionReactivo =
-  | { ok: true; datos: { enunciado: string; opciones: string[]; correcta: number; explicacion: string } }
+  | {
+      ok: true;
+      datos: { enunciado: string; opciones: string[]; correcta: number; explicacion: string };
+    }
   | { ok: false; errores: string[] };
 
 /**
@@ -212,9 +228,7 @@ export function validarReactivo(entrada: {
     errores.push(`El enunciado no puede pasar de ${MAX_LARGO_ENUNCIADO} caracteres.`);
   }
 
-  const opciones = entrada.opciones
-    .map((o) => String(o ?? "").trim())
-    .filter((o) => o.length > 0);
+  const opciones = entrada.opciones.map((o) => String(o ?? "").trim()).filter((o) => o.length > 0);
 
   if (opciones.length < MIN_OPCIONES) {
     errores.push(`Escribe al menos ${MIN_OPCIONES} opciones.`);

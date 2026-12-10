@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 "use server";
 
 import { revalidatePath } from "next/cache";
@@ -57,7 +62,7 @@ export async function crearEmbarqueAction(formData: FormData) {
   if (!creado) {
     const jar = await cookies();
     jar.set(
-      "cbtis270_embarque_aviso",
+      "jemcis_embarque_aviso",
       "No se pudo crear el embarque: la plataforma no tiene conexión con la base de datos en este momento.",
       { path: "/", maxAge: 20 },
     );
@@ -78,7 +83,7 @@ export async function crearEmbarqueAction(formData: FormData) {
   }
 
   const jar = await cookies();
-  jar.set("cbtis270_embarque_aviso", `Embarque ${creado.folio} creado y listo para rastrear.`, {
+  jar.set("jemcis_embarque_aviso", `Embarque ${creado.folio} creado y listo para rastrear.`, {
     path: "/",
     maxAge: 20,
   });
@@ -154,7 +159,7 @@ export async function crearEmbarquesDelModuloAction(formData: FormData) {
 
   const jar = await cookies();
   jar.set(
-    "cbtis270_embarque_aviso",
+    "jemcis_embarque_aviso",
     creados > 0
       ? `${creados} embarques del Módulo ${modulo} creados: ${folios.join(", ")}.`
       : `Los ${delModulo.length} embarques del Módulo ${modulo} ya estaban creados.`,

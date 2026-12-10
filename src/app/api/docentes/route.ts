@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { teacherProfiles, users } from "@/db/schema";
@@ -23,13 +28,19 @@ export async function GET() {
 
     const docentes = rows.map(({ docente, perfil }) => {
       const gruposReales = perfil?.gruposResponsables
-        ? perfil.gruposResponsables.split(",").map((g) => g.trim()).filter(Boolean)
+        ? perfil.gruposResponsables
+            .split(",")
+            .map((g) => g.trim())
+            .filter(Boolean)
         : perfil?.grupoResponsable && perfil.grupoResponsable !== "Todos"
           ? [perfil.grupoResponsable]
           : null;
 
       const turnosReales = perfil?.turnosResponsables
-        ? perfil.turnosResponsables.split(",").map((t) => t.trim()).filter(Boolean)
+        ? perfil.turnosResponsables
+            .split(",")
+            .map((t) => t.trim())
+            .filter(Boolean)
         : perfil?.turnoResponsable
           ? [perfil.turnoResponsable]
           : null;

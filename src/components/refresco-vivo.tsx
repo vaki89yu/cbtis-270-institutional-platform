@@ -1,5 +1,10 @@
 "use client";
 
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -44,7 +49,11 @@ export function RefrescoVivo({
       {activo ? etiqueta : "Actualización pausada"}
       {activo && ultima ? (
         <span className="font-semibold opacity-70">
-          {ultima.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+          {ultima.toLocaleTimeString("es-MX", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+          })}
         </span>
       ) : null}
     </button>

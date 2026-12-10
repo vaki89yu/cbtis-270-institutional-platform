@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import { cookies } from "next/headers";
 import type { Metadata } from "next";
@@ -26,8 +31,8 @@ function leerJson<T>(value?: string): T | null {
 export default async function GooglePage() {
   const oauthOficial = await getGoogleCredentials();
   const jar = await cookies();
-  const lista = leerJson<Cuenta[]>(jar.get("cbtis270_saved_accounts_list")?.value) ?? [];
-  const cuenta = leerJson<Cuenta>(jar.get("cbtis270_saved_account")?.value);
+  const lista = leerJson<Cuenta[]>(jar.get("jemcis_saved_accounts_list")?.value) ?? [];
+  const cuenta = leerJson<Cuenta>(jar.get("jemcis_saved_account")?.value);
 
   return (
     <main className="auth-wallpaper flex min-h-screen items-center justify-center px-4 py-8 sm:py-12">
@@ -46,7 +51,10 @@ export default async function GooglePage() {
           <div className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-white via-sky-50/50 to-slate-50/50 px-7 pb-6 pt-8 sm:px-9">
             <div className="absolute -right-12 -top-14 h-36 w-36 rounded-full bg-sky-200/25 blur-3xl" />
             <div className="relative">
-              <div className="mb-6 flex items-center gap-1 text-2xl font-medium tracking-tight" aria-label="Google">
+              <div
+                className="mb-6 flex items-center gap-1 text-2xl font-medium tracking-tight"
+                aria-label="Google"
+              >
                 <span className="text-blue-600">G</span>
                 <span className="text-red-500">o</span>
                 <span className="text-yellow-500">o</span>
@@ -55,11 +63,14 @@ export default async function GooglePage() {
                 <span className="text-red-500">e</span>
               </div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-blue-700">
-                CBTIS No. 270 · Control de Acceso
+                JEMCIS SYSTEM · Control de acceso
               </p>
-              <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Acceso a la Plataforma</h1>
+              <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                Acceso a la Plataforma
+              </h1>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Selecciona tu cuenta registrada en este dispositivo o escribe tu correo para recibir el código de acceso institucional.
+                Selecciona tu cuenta registrada en este dispositivo o escribe tu correo para recibir
+                el código de acceso institucional.
               </p>
             </div>
           </div>
@@ -89,7 +100,8 @@ export default async function GooglePage() {
         </section>
 
         <p className="mt-5 text-center text-[11px] text-white/55">
-          Tus datos de acceso se protegen y solo las cuentas utilizadas quedan visibles en este dispositivo.
+          Tus datos de acceso se protegen y solo las cuentas utilizadas quedan visibles en este
+          dispositivo.
         </p>
       </div>
     </main>

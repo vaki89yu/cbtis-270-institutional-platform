@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Reporte de grupo: una hoja por aula con el avance de cada alumno.
  *
  * Pensado para la junta de academia y para la entrega a orientación: promedio
@@ -8,7 +13,15 @@
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { assignments, attendances, courses, enrollments, studentProfiles, submissions, users } from "@/db/schema";
+import {
+  assignments,
+  attendances,
+  courses,
+  enrollments,
+  studentProfiles,
+  submissions,
+  users,
+} from "@/db/schema";
 import { docentesDelAula } from "@/lib/permisos-aula";
 
 export type FilaReporteGrupo = {
@@ -90,7 +103,12 @@ export async function datosReporteGrupo(courseId: number): Promise<ReporteGrupo 
           promedio: sql<number | null>`round(avg(${submissions.calificacion}))::int`,
         })
         .from(submissions)
-        .where(and(inArray(submissions.assignmentId, idsTareas), sql`${submissions.calificacion} is not null`))
+        .where(
+          and(
+            inArray(submissions.assignmentId, idsTareas),
+            sql`${submissions.calificacion} is not null`,
+          ),
+        )
         .groupBy(submissions.studentId)
     : [];
 
@@ -128,7 +146,9 @@ export async function datosReporteGrupo(courseId: number): Promise<ReporteGrupo 
       matricula: alumno.matricula,
       promedio: promedioPorAlumno.get(alumno.id) ?? null,
       asistencia:
-        asistencia && asistencia.total > 0 ? Math.round((asistencia.validas / asistencia.total) * 100) : null,
+        asistencia && asistencia.total > 0
+          ? Math.round((asistencia.validas / asistencia.total) * 100)
+          : null,
       sesiones: asistencia?.total ?? 0,
       entregas: entregasAlumno,
       pendientes: Math.max(0, idsTareas.length - entregasAlumno),

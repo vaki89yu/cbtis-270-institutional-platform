@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import type { FormatoDinamico } from "@/lib/formatos/catalogo";
 
 type Datos = Record<string, string | string[]>;
@@ -41,8 +46,18 @@ function folio(codigo: string): string {
 function fechaLarga(): string {
   const d = new Date();
   const meses = [
-    "enero", "febrero", "marzo", "abril", "mayo", "junio",
-    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre",
   ];
   return `${d.getDate()} de ${meses[d.getMonth()]} de ${d.getFullYear()}`;
 }
@@ -495,7 +510,7 @@ export function generarHtmlImprimible(formato: FormatoDinamico, datos: Datos): s
     <div class="dictamen-cab">Dictamen institucional</div>
     <div class="dictamen-cuerpo">
       <p class="dictamen-texto">
-        El presente documento fue elaborado en la <strong>Plataforma Institucional de Logística del CBTIS No. 270</strong>
+        El presente documento fue elaborado en la <strong>JEMCIS SYSTEM</strong>
         (CCT ${INST.cct}) y refleja la información capturada por el estudiante responsable en el marco del
         <strong>Módulo ${formato.modulo}: ${esc(nombreModulo)}</strong>, correspondiente al plan de estudios de la
         <strong>${INST.carrera}</strong> de la ${INST.dgeti}.

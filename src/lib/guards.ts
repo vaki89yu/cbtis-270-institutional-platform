@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { redirect } from "next/navigation";
 import { getCurrentUser, type Rol, type SessionUser } from "@/lib/auth";
 

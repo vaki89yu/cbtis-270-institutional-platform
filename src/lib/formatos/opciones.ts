@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 /** Catálogos de opciones para los desplegables de los llenables logísticos */
 
 export const GRUPOS = ["E", "F"] as const;
@@ -31,7 +36,13 @@ export const UNIDADES_MEDIDA = [
   "MILLAR",
 ] as const;
 
-export const MEDIOS_TRANSPORTE = ["Carretero", "Ferroviario", "Aéreo", "Marítimo", "Multimodal"] as const;
+export const MEDIOS_TRANSPORTE = [
+  "Carretero",
+  "Ferroviario",
+  "Aéreo",
+  "Marítimo",
+  "Multimodal",
+] as const;
 
 export const CONFIGURACIONES_VEHICULARES = [
   "C2 – Tractocamión con semirremolque",
@@ -42,7 +53,14 @@ export const CONFIGURACIONES_VEHICULARES = [
   "T3S3 – Tracto semirremolque triple eje",
 ] as const;
 
-export const ESTADOS_OT = ["Borrador", "Emitida", "Aprobada", "Recepción parcial", "Recepción completa", "Cancelada"] as const;
+export const ESTADOS_OT = [
+  "Borrador",
+  "Emitida",
+  "Aprobada",
+  "Recepción parcial",
+  "Recepción completa",
+  "Cancelada",
+] as const;
 
 export const PRIORIDADES = ["Urgente", "Alta", "Normal", "Baja"] as const;
 
@@ -90,11 +108,45 @@ export const TIEMPOS_ENTREGA = [
   "Días de inventario",
 ] as const;
 
-export const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"] as const;
+export const MESES = [
+  "Enero",
+  "Febrero",
+  "Marzo",
+  "Abril",
+  "Mayo",
+  "Junio",
+  "Julio",
+  "Agosto",
+  "Septiembre",
+  "Octubre",
+  "Noviembre",
+  "Diciembre",
+] as const;
 
-export const MONEDAS = ["MXN – Peso mexicano", "USD – Dólar americano", "EUR – Euro", "CAD – Dólar canadiense"] as const;
+export const MONEDAS = [
+  "MXN – Peso mexicano",
+  "USD – Dólar americano",
+  "EUR – Euro",
+  "CAD – Dólar canadiense",
+] as const;
 
-export const TIPO_CAMBIO = ["8.50", "8.75", "9.00", "9.25", "9.50", "9.75", "10.00", "10.25", "10.50", "10.75", "11.00", "11.25", "11.50", "11.75", "12.00"] as const;
+export const TIPO_CAMBIO = [
+  "8.50",
+  "8.75",
+  "9.00",
+  "9.25",
+  "9.50",
+  "9.75",
+  "10.00",
+  "10.25",
+  "10.50",
+  "10.75",
+  "11.00",
+  "11.25",
+  "11.50",
+  "11.75",
+  "12.00",
+] as const;
 
 export const ADUANAS = [
   "070 · Adaptación de carga aérea",
@@ -102,8 +154,26 @@ export const ADUANAS = [
   "240 · Ciudad Juárez / El Paso",
 ] as const;
 
-export const TIPOS_COMPROBANTE = ["Factura", "Nota de venta", "Remisión", "B/L", "AWB", "Carta Porte", "Orden de compra"] as const;
+export const TIPOS_COMPROBANTE = [
+  "Factura",
+  "Nota de venta",
+  "Remisión",
+  "B/L",
+  "AWB",
+  "Carta Porte",
+  "Orden de compra",
+] as const;
 
-export const TIPOS_SELLO = ["Sello de seguridad numerado", "Sello RFID", "Sello plástico", "Sello metálico"] as const;
+export const TIPOS_SELLO = [
+  "Sello de seguridad numerado",
+  "Sello RFID",
+  "Sello plástico",
+  "Sello metálico",
+] as const;
 
-export const TIPOS_ENTREGA = ["Normal", "Urgente", "Refrigerado / cadena de frío", "Hazmat regulado"] as const;
+export const TIPOS_ENTREGA = [
+  "Normal",
+  "Urgente",
+  "Refrigerado / cadena de frío",
+  "Hazmat regulado",
+] as const;

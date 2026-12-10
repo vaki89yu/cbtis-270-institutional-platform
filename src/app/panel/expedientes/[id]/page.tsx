@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import { cookies, headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
@@ -12,7 +17,12 @@ import { riesgoDelAlumno } from "@/lib/academico/riesgo";
 import { expedienteCompletoEstudiante } from "@/lib/consultas";
 import { formatoFecha, formatoFechaHora, requireUser } from "@/lib/guards";
 import { crearEnlaceTutorAction, revocarEnlaceTutorAction } from "@/lib/actions/tutores";
-import { COOKIE_ENLACE_TUTOR, ETIQUETAS_TUTOR, estadoEnlace, listarEnlacesDelAlumno } from "@/lib/tutores";
+import {
+  COOKIE_ENLACE_TUTOR,
+  ETIQUETAS_TUTOR,
+  estadoEnlace,
+  listarEnlacesDelAlumno,
+} from "@/lib/tutores";
 
 export const metadata: Metadata = { title: "Ficha del Expediente Estudiantil" };
 export const dynamic = "force-dynamic";
@@ -51,18 +61,25 @@ export default async function ExpedienteDetallePage({ params }: Props) {
       if (token && Number(idDelFlash) === studentId) {
         const cabeceras = await headers();
         const host = cabeceras.get("x-forwarded-host") ?? cabeceras.get("host") ?? "localhost:3000";
-        const protocolo = cabeceras.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+        const protocolo =
+          cabeceras.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
         enlaceNuevo = `${protocolo}://${host}/consulta/${token}`;
       }
     }
   }
 
   // Sin base de datos (preview) la ficha se arma con lo que haya en el almacén demo.
-  let ultimasAsistencias: Array<{ id: number; fecha: Date; estado: string; curso: string | null }> = [];
+  let ultimasAsistencias: Array<{ id: number; fecha: Date; estado: string; curso: string | null }> =
+    [];
   let bitacora: Array<typeof userActivity.$inferSelect> = [];
   try {
     ultimasAsistencias = await db
-      .select({ id: attendances.id, fecha: attendances.fecha, estado: attendances.estado, curso: courses.nombre })
+      .select({
+        id: attendances.id,
+        fecha: attendances.fecha,
+        estado: attendances.estado,
+        curso: courses.nombre,
+      })
       .from(attendances)
       .leftJoin(courses, eq(courses.id, attendances.courseId))
       .where(eq(attendances.studentId, studentId))
@@ -85,7 +102,9 @@ export default async function ExpedienteDetallePage({ params }: Props) {
     {
       fecha: new Date(alumno.createdAt),
       titulo: "Se registró en la plataforma",
-      detalle: tutor ? `Eligió al Prof. ${tutor.nombre} como docente encargado` : "Sin docente encargado",
+      detalle: tutor
+        ? `Eligió al Prof. ${tutor.nombre} como docente encargado`
+        : "Sin docente encargado",
       color: "bg-inst-100 text-inst-800",
     },
     ...ultimasAsistencias.map((a) => ({
@@ -116,7 +135,10 @@ export default async function ExpedienteDetallePage({ params }: Props) {
             ? `Evidencia calificada: ${t.entrega!.calificacion}/${t.tarea.puntos}`
             : "Entregó una evidencia",
         detalle: t.tarea.titulo,
-        color: t.entrega!.calificacion != null ? "bg-sky-100 text-sky-800" : "bg-slate-100 text-slate-700",
+        color:
+          t.entrega!.calificacion != null
+            ? "bg-sky-100 text-sky-800"
+            : "bg-slate-100 text-slate-700",
       })),
     ...bitacora.map((b) => ({
       fecha: new Date(b.createdAt),
@@ -132,7 +154,8 @@ export default async function ExpedienteDetallePage({ params }: Props) {
   const promedio =
     calificadas.length > 0
       ? Math.round(
-          calificadas.reduce((acc, t) => acc + (t.entrega?.calificacion ?? 0), 0) / calificadas.length,
+          calificadas.reduce((acc, t) => acc + (t.entrega?.calificacion ?? 0), 0) /
+            calificadas.length,
         )
       : 0;
 
@@ -140,7 +163,10 @@ export default async function ExpedienteDetallePage({ params }: Props) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {user.rol !== "estudiante" ? (
-          <Link href="/panel/expedientes" className="text-sm font-semibold text-inst-700 hover:underline">
+          <Link
+            href="/panel/expedientes"
+            className="text-sm font-semibold text-inst-700 hover:underline"
+          >
             ← Volver al directorio de alumnos
           </Link>
         ) : (
@@ -184,13 +210,16 @@ export default async function ExpedienteDetallePage({ params }: Props) {
           <div>
             <span className="block font-bold text-slate-400 uppercase">Semestre y Grupo</span>
             <span className="mt-1 block text-sm font-bold text-slate-900">
-              {alumno.semestre ?? 3}° Semestre · Grupo {perfil?.grupo ?? "E"} ({alumno.turno ?? "Matutino"})
+              {alumno.semestre ?? 3}° Semestre · Grupo {perfil?.grupo ?? "E"} (
+              {alumno.turno ?? "Matutino"})
             </span>
           </div>
           <div>
-            <span className="block font-bold text-slate-400 uppercase">Docente / Tutor a Cargo</span>
+            <span className="block font-bold text-slate-400 uppercase">
+              Docente / Tutor a Cargo
+            </span>
             <span className="mt-1 block text-sm font-bold text-slate-900">
-              {tutor ? tutor.nombre : perfil?.tutorDocenteNombre ?? "Sin tutor asignado"}
+              {tutor ? tutor.nombre : (perfil?.tutorDocenteNombre ?? "Sin tutor asignado")}
             </span>
           </div>
           <div>
@@ -240,7 +269,9 @@ export default async function ExpedienteDetallePage({ params }: Props) {
 
       {/* Faltas con justificante descargable */}
       {(() => {
-        const faltas = ultimasAsistencias.filter((a) => a.estado === "falta" || a.estado === "justificado");
+        const faltas = ultimasAsistencias.filter(
+          (a) => a.estado === "falta" || a.estado === "justificado",
+        );
         if (faltas.length === 0) return null;
         return (
           <section className="tarjeta p-6">
@@ -258,7 +289,10 @@ export default async function ExpedienteDetallePage({ params }: Props) {
             </div>
             <ul className="mt-3 divide-y divide-slate-100">
               {faltas.slice(0, 6).map((falta) => (
-                <li key={falta.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                <li
+                  key={falta.id}
+                  className="flex flex-wrap items-center justify-between gap-2 py-2"
+                >
                   <span className="min-w-0 text-xs text-slate-600">
                     <span className="block text-sm font-bold text-slate-800">
                       {falta.curso ?? "Asignatura sin nombre"}
@@ -266,7 +300,9 @@ export default async function ExpedienteDetallePage({ params }: Props) {
                     {formatoFecha(falta.fecha)} ·{" "}
                     <span
                       className={
-                        falta.estado === "justificado" ? "font-bold text-sky-700" : "font-bold text-rose-700"
+                        falta.estado === "justificado"
+                          ? "font-bold text-sky-700"
+                          : "font-bold text-rose-700"
                       }
                     >
                       {falta.estado === "justificado" ? "Falta justificada" : "Falta"}
@@ -312,8 +348,8 @@ export default async function ExpedienteDetallePage({ params }: Props) {
                 Cópialo ahora: no se vuelve a mostrar
               </p>
               <p className="mt-1 text-xs text-emerald-900">
-                En la base de datos sólo se guarda el hash del token. Si se pierde, hay que revocarlo
-                y generar otro.
+                En la base de datos sólo se guarda el hash del token. Si se pierde, hay que
+                revocarlo y generar otro.
               </p>
               <CopiarEnlace url={enlaceNuevo} />
             </div>
@@ -351,7 +387,8 @@ export default async function ExpedienteDetallePage({ params }: Props) {
             </label>
             <label>
               <span className="mb-1.5 block text-[11px] font-black uppercase tracking-wide text-slate-500">
-                Correo del tutor <span className="font-normal lowercase text-slate-400">(opcional)</span>
+                Correo del tutor{" "}
+                <span className="font-normal lowercase text-slate-400">(opcional)</span>
               </span>
               <input
                 type="email"
@@ -385,7 +422,8 @@ export default async function ExpedienteDetallePage({ params }: Props) {
                       </p>
                       <p className="mt-0.5">
                         Creado {formatoFechaHora(enlace.createdAt)} por{" "}
-                        {enlace.creadoPorNombre ?? "el plantel"} · vence {formatoFechaHora(enlace.expiraEn)}
+                        {enlace.creadoPorNombre ?? "el plantel"} · vence{" "}
+                        {formatoFechaHora(enlace.expiraEn)}
                       </p>
                       {enlace.tutorEmail ? (
                         <p className="mt-0.5 text-slate-400">Enviado a {enlace.tutorEmail}</p>
@@ -437,19 +475,25 @@ export default async function ExpedienteDetallePage({ params }: Props) {
       {/* Tarjetas de Indicadores */}
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="tarjeta p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Asistencia Acumulada</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            Asistencia Acumulada
+          </p>
           <p className="mt-2 text-3xl font-black text-inst-700">{asistencias.porcentaje}%</p>
           <p className="mt-1 text-xs text-slate-500">
             {asistencias.presentes} asistencias / {asistencias.total} sesiones
           </p>
         </div>
         <div className="tarjeta p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Promedio General</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            Promedio General
+          </p>
           <p className="mt-2 text-3xl font-black text-sky-700">{promedio}/100 pts</p>
           <p className="mt-1 text-xs text-slate-500">{calificadas.length} actividades evaluadas</p>
         </div>
         <div className="tarjeta p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Submódulos Cursando</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            Submódulos Cursando
+          </p>
           <p className="mt-2 text-3xl font-black text-indigo-700">{cursos.length}</p>
           <p className="mt-1 text-xs text-slate-500">Asignaturas de Logística</p>
         </div>
@@ -460,11 +504,16 @@ export default async function ExpedienteDetallePage({ params }: Props) {
         <section className="tarjeta p-6 space-y-4">
           <h2 className="text-lg font-bold text-slate-900">Submódulos Inscritos</h2>
           {cursos.length === 0 ? (
-            <p className="text-xs text-slate-400">El alumno no está inscrito en ninguna asignatura.</p>
+            <p className="text-xs text-slate-400">
+              El alumno no está inscrito en ninguna asignatura.
+            </p>
           ) : (
             <div className="space-y-3">
               {cursos.map(({ curso, docente }) => (
-                <div key={curso.id} className="rounded-xl border border-slate-200 p-4 flex items-center justify-between">
+                <div
+                  key={curso.id}
+                  className="rounded-xl border border-slate-200 p-4 flex items-center justify-between"
+                >
                   <div>
                     <p className="text-sm font-bold text-slate-900">{curso.nombre}</p>
                     <p className="text-xs text-slate-500">
@@ -488,7 +537,10 @@ export default async function ExpedienteDetallePage({ params }: Props) {
           ) : (
             <div className="space-y-2.5">
               {tareas.slice(0, 6).map(({ tarea, curso, entrega }) => (
-                <div key={tarea.id} className="rounded-xl border border-slate-200 p-3.5 flex items-center justify-between gap-3 text-xs">
+                <div
+                  key={tarea.id}
+                  className="rounded-xl border border-slate-200 p-3.5 flex items-center justify-between gap-3 text-xs"
+                >
                   <div>
                     <p className="font-bold text-slate-800">{tarea.titulo}</p>
                     <p className="text-slate-500">{curso.nombre}</p>
@@ -536,18 +588,22 @@ export default async function ExpedienteDetallePage({ params }: Props) {
             {riesgo.nivel === "ninguno" ? "sin focos rojos" : `riesgo ${riesgo.nivel}`}
           </h2>
           {riesgo.motivos.length > 0 ? (
-            <p className="mt-1 text-sm font-semibold text-slate-700">{riesgo.motivos.join(" · ")}</p>
+            <p className="mt-1 text-sm font-semibold text-slate-700">
+              {riesgo.motivos.join(" · ")}
+            </p>
           ) : (
             <p className="mt-1 text-sm text-slate-500">Va al corriente en asistencia y entregas.</p>
           )}
           <div className="mt-3 grid grid-cols-2 gap-2 text-center text-xs font-bold sm:grid-cols-4">
             <span className="rounded-lg bg-slate-100 py-2">
-              Asistencia {riesgo.porcentajeAsistencia !== null ? `${riesgo.porcentajeAsistencia}%` : "—"}
+              Asistencia{" "}
+              {riesgo.porcentajeAsistencia !== null ? `${riesgo.porcentajeAsistencia}%` : "—"}
             </span>
             <span className="rounded-lg bg-slate-100 py-2">Faltas {riesgo.faltas}</span>
             <span className="rounded-lg bg-slate-100 py-2">Sin entregar {riesgo.sinEntregar}</span>
             <span className="rounded-lg bg-slate-100 py-2">
-              Promedio {riesgo.promedio !== null ? Math.round(riesgo.promedio / 10 * 10) / 10 : "—"}
+              Promedio{" "}
+              {riesgo.promedio !== null ? Math.round((riesgo.promedio / 10) * 10) / 10 : "—"}
             </span>
           </div>
         </section>

@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
@@ -22,7 +27,7 @@ export const dynamic = "force-dynamic";
 export default async function RastreoPage() {
   const user = await requireUser();
   const galletas = await cookies();
-  const aviso = galletas.get("cbtis270_embarque_aviso")?.value ?? null;
+  const aviso = galletas.get("jemcis_embarque_aviso")?.value ?? null;
 
   const esDocente = user.rol !== "estudiante";
 
@@ -108,7 +113,8 @@ export default async function RastreoPage() {
                   {emb.origenNombre} → {emb.destinoNombre}
                 </p>
                 <p className="mt-1 text-[11px] font-semibold text-slate-400">
-                  Módulo {emb.modulo} · {emb.distanciaKm} km · avance {Math.round(emb.progreso * 100)}%
+                  Módulo {emb.modulo} · {emb.distanciaKm} km · avance{" "}
+                  {Math.round(emb.progreso * 100)}%
                 </p>
                 <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-inst-700">
                   Abrir el mapa en vivo →
@@ -153,7 +159,11 @@ export default async function RastreoPage() {
       {encabezado}
       {avisoBarra}
 
-      <PanelRastreoDocente escenarios={escenarios} aulas={aulas} creadosPorClave={creadosPorClave} />
+      <PanelRastreoDocente
+        escenarios={escenarios}
+        aulas={aulas}
+        creadosPorClave={creadosPorClave}
+      />
 
       {/* ------------------------- EMBARQUES CREADOS ------------------------- */}
       <section className="tarjeta p-6">
@@ -200,7 +210,10 @@ export default async function RastreoPage() {
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  <Link href={`/panel/embarques/${emb.id}`} className="btn-primario px-3 py-1.5 text-[11px]">
+                  <Link
+                    href={`/panel/embarques/${emb.id}`}
+                    className="btn-primario px-3 py-1.5 text-[11px]"
+                  >
                     Abrir rastreo
                   </Link>
                   <form action={eliminarEmbarqueAction}>

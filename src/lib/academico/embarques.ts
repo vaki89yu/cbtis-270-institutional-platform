@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Catálogo precargado de escenarios de rastreo GPS.
  *
  * Misma filosofía que `actividades.ts` y `materiales.ts`: el docente no dibuja
@@ -51,7 +56,7 @@ export type EscenarioEmbarque = {
 /* ============================ PUNTOS DE REFERENCIA ============================
    Coordenadas de los lugares que se repiten entre escenarios. */
 
-const CBTIS270: PuntoRuta = {
+const PLANTEL: PuntoRuta = {
   nombre: "CBTIS No. 270 · Ciudad Juárez",
   lat: 31.6904,
   lng: -106.4245,
@@ -388,8 +393,14 @@ const MOD1: EscenarioEmbarque[] = [
       PARQUE_RIO_BRAVO,
       { nombre: "Av. Manuel Gómez Morín", lat: 31.6722, lng: -106.4533, tipo: "paso" },
       CENTRO_JUAREZ,
-      { nombre: "Eje vial Juan Gabriel", lat: 31.7058, lng: -106.4611, tipo: "checkpoint", nota: "Tráfico escolar, se pierde tiempo" },
-      CBTIS270,
+      {
+        nombre: "Eje vial Juan Gabriel",
+        lat: 31.7058,
+        lng: -106.4611,
+        tipo: "checkpoint",
+        nota: "Tráfico escolar, se pierde tiempo",
+      },
+      PLANTEL,
     ],
   },
   {
@@ -406,7 +417,7 @@ const MOD1: EscenarioEmbarque[] = [
     distanciaKm: 372,
     velocidadKmh: 80,
     modoSugerido: "simulado",
-    ruta: [CHIHUAHUA, SUECO, AHUMADA, SAMALAYUCA, CENTRO_JUAREZ, CBTIS270],
+    ruta: [CHIHUAHUA, SUECO, AHUMADA, SAMALAYUCA, CENTRO_JUAREZ, PLANTEL],
   },
   {
     clave: "EMB-M1-03",
@@ -427,7 +438,7 @@ const MOD1: EscenarioEmbarque[] = [
       { nombre: "Zaragoza–Ysleta", lat: 31.6989, lng: -106.3347, tipo: "paso" },
       PUENTE_CORDOVA,
       { nombre: "Parque Industrial Intermex", lat: 31.6631, lng: -106.4094, tipo: "paso" },
-      CBTIS270,
+      PLANTEL,
     ],
   },
   {
@@ -463,7 +474,13 @@ const MOD1: EscenarioEmbarque[] = [
     ruta: [
       MONTERREY,
       SALTILLO,
-      { nombre: "Anáhuac, N.L.", lat: 27.2333, lng: -100.15, tipo: "checkpoint", nota: "Caseta y pesaje" },
+      {
+        nombre: "Anáhuac, N.L.",
+        lat: 27.2333,
+        lng: -100.15,
+        tipo: "checkpoint",
+        nota: "Caseta y pesaje",
+      },
       NUEVO_LAREDO,
     ],
   },
@@ -494,7 +511,7 @@ const MOD2: EscenarioEmbarque[] = [
         tipo: "checkpoint",
         nota: "Cotejo de la orden de compra antes de llegar al andén",
       },
-      CBTIS270,
+      PLANTEL,
     ],
   },
   {
@@ -516,7 +533,13 @@ const MOD2: EscenarioEmbarque[] = [
       SUECO,
       AHUMADA,
       SAMALAYUCA,
-      { nombre: "Almacén regional, eje vial", lat: 31.7, lng: -106.45, tipo: "destino", nota: "Descarga en andén 2" },
+      {
+        nombre: "Almacén regional, eje vial",
+        lat: 31.7,
+        lng: -106.45,
+        tipo: "destino",
+        nota: "Descarga en andén 2",
+      },
     ],
   },
   {
@@ -534,9 +557,21 @@ const MOD2: EscenarioEmbarque[] = [
     velocidadKmh: 75,
     modoSugerido: "simulado",
     ruta: [
-      { nombre: "Almacén regional Ciudad Juárez", lat: 31.7, lng: -106.45, tipo: "origen", nota: "Salida con lista de surtido" },
+      {
+        nombre: "Almacén regional Ciudad Juárez",
+        lat: 31.7,
+        lng: -106.45,
+        tipo: "origen",
+        nota: "Salida con lista de surtido",
+      },
       DELICIAS,
-      { nombre: "Camargo", lat: 27.6772, lng: -105.1731, tipo: "checkpoint", nota: "Conteo parcial y ajuste de Kardex" },
+      {
+        nombre: "Camargo",
+        lat: 27.6772,
+        lng: -105.1731,
+        tipo: "checkpoint",
+        nota: "Conteo parcial y ajuste de Kardex",
+      },
       PARRAL,
     ],
   },
@@ -572,7 +607,13 @@ const MOD2: EscenarioEmbarque[] = [
     modoSugerido: "simulado",
     ruta: [
       MANZANILLO,
-      { nombre: "Ciudad Guzmán", lat: 19.7069, lng: -103.4619, tipo: "checkpoint", nota: "Incidencia: sello del contenedor violado" },
+      {
+        nombre: "Ciudad Guzmán",
+        lat: 19.7069,
+        lng: -103.4619,
+        tipo: "checkpoint",
+        nota: "Incidencia: sello del contenedor violado",
+      },
       { nombre: "Sayula", lat: 19.8742, lng: -103.6089, tipo: "paso" },
       GUADALAJARA,
     ],
@@ -596,10 +637,22 @@ const MOD3: EscenarioEmbarque[] = [
     velocidadKmh: 78,
     modoSugerido: "simulado",
     ruta: [
-      { nombre: "Maquiladora, Parque Industrial", lat: 31.6533, lng: -106.4689, tipo: "origen", nota: "Carga y precinto" },
+      {
+        nombre: "Maquiladora, Parque Industrial",
+        lat: 31.6533,
+        lng: -106.4689,
+        tipo: "origen",
+        nota: "Carga y precinto",
+      },
       AHUMADA,
       CHIHUAHUA,
-      { nombre: "Jiménez, Chih.", lat: 27.0, lng: -104.9, tipo: "checkpoint", nota: "Cambio de operador" },
+      {
+        nombre: "Jiménez, Chih.",
+        lat: 27.0,
+        lng: -104.9,
+        tipo: "checkpoint",
+        nota: "Cambio de operador",
+      },
       TORREON,
       ZACATECAS,
       SAN_LUIS,
@@ -623,10 +676,22 @@ const MOD3: EscenarioEmbarque[] = [
     modoSugerido: "simulado",
     ruta: [
       CHIHUAHUA,
-      { nombre: "Jiménez, Chih.", lat: 27.0, lng: -104.9, tipo: "checkpoint", nota: "Revisión documental" },
+      {
+        nombre: "Jiménez, Chih.",
+        lat: 27.0,
+        lng: -104.9,
+        tipo: "checkpoint",
+        nota: "Revisión documental",
+      },
       TORREON,
       SAN_LUIS,
-      { nombre: "Poza Rica, Ver.", lat: 20.5289, lng: -97.4556, tipo: "checkpoint", nota: "Descenso hacia la costa" },
+      {
+        nombre: "Poza Rica, Ver.",
+        lat: 20.5289,
+        lng: -97.4556,
+        tipo: "checkpoint",
+        nota: "Descenso hacia la costa",
+      },
       { nombre: "Martínez de la Torre, Ver.", lat: 20.0, lng: -97.0667, tipo: "paso" },
       PUERTO_VERACRUZ,
     ],
@@ -646,10 +711,34 @@ const MOD3: EscenarioEmbarque[] = [
     velocidadKmh: 20,
     modoSugerido: "gps",
     ruta: [
-      { nombre: "Patio fiscal, posición A-12", lat: 19.1962, lng: -96.1288, tipo: "origen", nota: "Reconocimiento aduanero" },
-      { nombre: "Báscula del recinto", lat: 19.1931, lng: -96.1256, tipo: "checkpoint", nota: "Peso bruto verificado" },
-      { nombre: "Puerta 3, zona de maniobras", lat: 19.1902, lng: -96.1231, tipo: "checkpoint", nota: "Autorización de circulación interna" },
-      { nombre: "Muelle 4", lat: 19.1874, lng: -96.1204, tipo: "destino", nota: "Estiba confirmada a bordo" },
+      {
+        nombre: "Patio fiscal, posición A-12",
+        lat: 19.1962,
+        lng: -96.1288,
+        tipo: "origen",
+        nota: "Reconocimiento aduanero",
+      },
+      {
+        nombre: "Báscula del recinto",
+        lat: 19.1931,
+        lng: -96.1256,
+        tipo: "checkpoint",
+        nota: "Peso bruto verificado",
+      },
+      {
+        nombre: "Puerta 3, zona de maniobras",
+        lat: 19.1902,
+        lng: -96.1231,
+        tipo: "checkpoint",
+        nota: "Autorización de circulación interna",
+      },
+      {
+        nombre: "Muelle 4",
+        lat: 19.1874,
+        lng: -96.1204,
+        tipo: "destino",
+        nota: "Estiba confirmada a bordo",
+      },
     ],
   },
   {
@@ -668,7 +757,13 @@ const MOD3: EscenarioEmbarque[] = [
     modoSugerido: "simulado",
     ruta: [
       LAZARO_CARDENAS,
-      { nombre: "Uruapan, Mich.", lat: 19.4167, lng: -102.0667, tipo: "checkpoint", nota: "Ascenso por la Meseta Purépecha" },
+      {
+        nombre: "Uruapan, Mich.",
+        lat: 19.4167,
+        lng: -102.0667,
+        tipo: "checkpoint",
+        nota: "Ascenso por la Meseta Purépecha",
+      },
       MORELIA,
       TOLUCA,
       CDMX,
@@ -690,8 +785,20 @@ const MOD3: EscenarioEmbarque[] = [
     modoSugerido: "gps",
     ruta: [
       NUEVO_LAREDO,
-      { nombre: "Puente Internacional II", lat: 27.4942, lng: -99.5117, tipo: "checkpoint", nota: "Semáforo fiscal: revisión" },
-      { nombre: "Aduana de Laredo", lat: 27.5011, lng: -99.5042, tipo: "checkpoint", nota: "CBP: liberación" },
+      {
+        nombre: "Puente Internacional II",
+        lat: 27.4942,
+        lng: -99.5117,
+        tipo: "checkpoint",
+        nota: "Semáforo fiscal: revisión",
+      },
+      {
+        nombre: "Aduana de Laredo",
+        lat: 27.5011,
+        lng: -99.5042,
+        tipo: "checkpoint",
+        nota: "CBP: liberación",
+      },
       LAREDO_TX,
     ],
   },
@@ -715,13 +822,43 @@ const MOD4: EscenarioEmbarque[] = [
     modoSugerido: "gps",
     ruta: [
       CEDIS_JUAREZ,
-      { nombre: "Entrega 1 · Zona Pronaf", lat: 31.7044, lng: -106.4472, tipo: "checkpoint", nota: "Entregado, firma del cliente" },
+      {
+        nombre: "Entrega 1 · Zona Pronaf",
+        lat: 31.7044,
+        lng: -106.4472,
+        tipo: "checkpoint",
+        nota: "Entregado, firma del cliente",
+      },
       CENTRO_JUAREZ,
-      { nombre: "Entrega 2 · Mercado Juárez", lat: 31.7411, lng: -106.4886, tipo: "checkpoint", nota: "Entregado en 12 min" },
-      { nombre: "Entrega 3 · Blvd. Independencia", lat: 31.7119, lng: -106.4378, tipo: "checkpoint", nota: "Cliente ausente, se reprograma" },
-      { nombre: "Entrega 4 · Parque Industrial Bermúdez", lat: 31.6467, lng: -106.4167, tipo: "checkpoint", nota: "Entregado con acuse" },
-      { nombre: "Entrega 5 · Las Torres", lat: 31.6897, lng: -106.3686, tipo: "checkpoint", nota: "Entregado" },
-      CBTIS270,
+      {
+        nombre: "Entrega 2 · Mercado Juárez",
+        lat: 31.7411,
+        lng: -106.4886,
+        tipo: "checkpoint",
+        nota: "Entregado en 12 min",
+      },
+      {
+        nombre: "Entrega 3 · Blvd. Independencia",
+        lat: 31.7119,
+        lng: -106.4378,
+        tipo: "checkpoint",
+        nota: "Cliente ausente, se reprograma",
+      },
+      {
+        nombre: "Entrega 4 · Parque Industrial Bermúdez",
+        lat: 31.6467,
+        lng: -106.4167,
+        tipo: "checkpoint",
+        nota: "Entregado con acuse",
+      },
+      {
+        nombre: "Entrega 5 · Las Torres",
+        lat: 31.6897,
+        lng: -106.3686,
+        tipo: "checkpoint",
+        nota: "Entregado",
+      },
+      PLANTEL,
     ],
   },
   {
@@ -763,7 +900,13 @@ const MOD4: EscenarioEmbarque[] = [
     ruta: [
       CDMX,
       PUEBLA,
-      { nombre: "Orizaba, Ver.", lat: 18.85, lng: -97.1, tipo: "checkpoint", nota: "Cumbres de Maltrata" },
+      {
+        nombre: "Orizaba, Ver.",
+        lat: 18.85,
+        lng: -97.1,
+        tipo: "checkpoint",
+        nota: "Cumbres de Maltrata",
+      },
       CORDOBA_VER,
       PUERTO_VERACRUZ,
     ],
@@ -785,7 +928,13 @@ const MOD4: EscenarioEmbarque[] = [
     ruta: [
       MONTERREY,
       SALTILLO,
-      { nombre: "Parras de la Fuente", lat: 25.4167, lng: -102.1833, tipo: "checkpoint", nota: "Traspaso de carga" },
+      {
+        nombre: "Parras de la Fuente",
+        lat: 25.4167,
+        lng: -102.1833,
+        tipo: "checkpoint",
+        nota: "Traspaso de carga",
+      },
       TORREON,
     ],
   },
@@ -804,11 +953,35 @@ const MOD4: EscenarioEmbarque[] = [
     velocidadKmh: 30,
     modoSugerido: "gps",
     ruta: [
-      { nombre: "Punto de venta Centro, Mérida", lat: 20.9674, lng: -89.6237, tipo: "origen", nota: "Recolección 1" },
-      { nombre: "Plaza Altabrisa", lat: 20.9919, lng: -89.5753, tipo: "checkpoint", nota: "Recolección 2" },
-      { nombre: "Francisco de Montejo", lat: 20.9892, lng: -89.6689, tipo: "checkpoint", nota: "Recolección 3: mercancía dañada" },
+      {
+        nombre: "Punto de venta Centro, Mérida",
+        lat: 20.9674,
+        lng: -89.6237,
+        tipo: "origen",
+        nota: "Recolección 1",
+      },
+      {
+        nombre: "Plaza Altabrisa",
+        lat: 20.9919,
+        lng: -89.5753,
+        tipo: "checkpoint",
+        nota: "Recolección 2",
+      },
+      {
+        nombre: "Francisco de Montejo",
+        lat: 20.9892,
+        lng: -89.6689,
+        tipo: "checkpoint",
+        nota: "Recolección 3: mercancía dañada",
+      },
       { nombre: "Umán", lat: 20.7514, lng: -89.7461, tipo: "checkpoint", nota: "Recolección 4" },
-      { nombre: "Centro de reacondicionamiento", lat: 20.9375, lng: -89.6597, tipo: "destino", nota: "Dictamen de garantía" },
+      {
+        nombre: "Centro de reacondicionamiento",
+        lat: 20.9375,
+        lng: -89.6597,
+        tipo: "destino",
+        nota: "Dictamen de garantía",
+      },
     ],
   },
 ];
@@ -829,7 +1002,19 @@ const MOD5: EscenarioEmbarque[] = [
     distanciaKm: 366,
     velocidadKmh: 80,
     modoSugerido: "simulado",
-    ruta: [CHIHUAHUA, SUECO, AHUMADA, SAMALAYUCA, { nombre: "Almacén regional, eje vial", lat: 31.7, lng: -106.45, tipo: "destino", nota: "Descarga y conciliación de costos" }],
+    ruta: [
+      CHIHUAHUA,
+      SUECO,
+      AHUMADA,
+      SAMALAYUCA,
+      {
+        nombre: "Almacén regional, eje vial",
+        lat: 31.7,
+        lng: -106.45,
+        tipo: "destino",
+        nota: "Descarga y conciliación de costos",
+      },
+    ],
   },
   {
     clave: "EMB-M5-02",
@@ -845,7 +1030,13 @@ const MOD5: EscenarioEmbarque[] = [
     distanciaKm: 690,
     velocidadKmh: 74,
     modoSugerido: "simulado",
-    ruta: [MANZANILLO, { nombre: "Ciudad Guzmán", lat: 19.7069, lng: -103.4619, tipo: "paso" }, GUADALAJARA, MORELIA, CDMX],
+    ruta: [
+      MANZANILLO,
+      { nombre: "Ciudad Guzmán", lat: 19.7069, lng: -103.4619, tipo: "paso" },
+      GUADALAJARA,
+      MORELIA,
+      CDMX,
+    ],
   },
   {
     clave: "EMB-M5-03",
@@ -863,11 +1054,35 @@ const MOD5: EscenarioEmbarque[] = [
     modoSugerido: "gps",
     ruta: [
       CEDIS_JUAREZ,
-      { nombre: "Zona Centro", lat: 31.7333, lng: -106.4833, tipo: "checkpoint", nota: "Tarifa A: entrega estándar" },
-      { nombre: "Zona Pronaf", lat: 31.7044, lng: -106.4472, tipo: "checkpoint", nota: "Tarifa A: con cita" },
-      { nombre: "Zona Las Torres", lat: 31.6897, lng: -106.3686, tipo: "checkpoint", nota: "Tarifa B: periferia" },
-      { nombre: "Zona Ribereña", lat: 31.6167, lng: -106.4333, tipo: "checkpoint", nota: "Tarifa C: camino sin pavimentar" },
-      CBTIS270,
+      {
+        nombre: "Zona Centro",
+        lat: 31.7333,
+        lng: -106.4833,
+        tipo: "checkpoint",
+        nota: "Tarifa A: entrega estándar",
+      },
+      {
+        nombre: "Zona Pronaf",
+        lat: 31.7044,
+        lng: -106.4472,
+        tipo: "checkpoint",
+        nota: "Tarifa A: con cita",
+      },
+      {
+        nombre: "Zona Las Torres",
+        lat: 31.6897,
+        lng: -106.3686,
+        tipo: "checkpoint",
+        nota: "Tarifa B: periferia",
+      },
+      {
+        nombre: "Zona Ribereña",
+        lat: 31.6167,
+        lng: -106.4333,
+        tipo: "checkpoint",
+        nota: "Tarifa C: camino sin pavimentar",
+      },
+      PLANTEL,
     ],
   },
   {
@@ -886,8 +1101,20 @@ const MOD5: EscenarioEmbarque[] = [
     modoSugerido: "gps",
     ruta: [
       PIEDRAS_NEGRAS,
-      { nombre: "Puente Internacional I", lat: 28.7022, lng: -100.5267, tipo: "checkpoint", nota: "Fila de exportación: 2 h 40 min" },
-      { nombre: "Aduana de Eagle Pass", lat: 28.7064, lng: -100.4983, tipo: "checkpoint", nota: "Revisión de seguridad" },
+      {
+        nombre: "Puente Internacional I",
+        lat: 28.7022,
+        lng: -100.5267,
+        tipo: "checkpoint",
+        nota: "Fila de exportación: 2 h 40 min",
+      },
+      {
+        nombre: "Aduana de Eagle Pass",
+        lat: 28.7064,
+        lng: -100.4983,
+        tipo: "checkpoint",
+        nota: "Revisión de seguridad",
+      },
       EAGLE_PASS,
     ],
   },
@@ -909,7 +1136,13 @@ const MOD5: EscenarioEmbarque[] = [
       PUERTO_VERACRUZ,
       COATZACOALCOS,
       VILLAHERMOSA,
-      { nombre: "Campeche", lat: 19.8301, lng: -90.5349, tipo: "checkpoint", nota: "Relevo de operador y pernocta" },
+      {
+        nombre: "Campeche",
+        lat: 19.8301,
+        lng: -90.5349,
+        tipo: "checkpoint",
+        nota: "Relevo de operador y pernocta",
+      },
       MERIDA,
     ],
   },
@@ -953,8 +1186,7 @@ export function distanciaKm(a: PuntoRuta, b: PuntoRuta): number {
   const dLng = ((b.lng - a.lng) * Math.PI) / 180;
   const lat1 = (a.lat * Math.PI) / 180;
   const lat2 = (b.lat * Math.PI) / 180;
-  const h =
-    Math.sin(dLat / 2) ** 2 + Math.sin(dLng / 2) ** 2 * Math.cos(lat1) * Math.cos(lat2);
+  const h = Math.sin(dLat / 2) ** 2 + Math.sin(dLng / 2) ** 2 * Math.cos(lat1) * Math.cos(lat2);
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 

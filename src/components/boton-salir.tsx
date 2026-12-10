@@ -1,5 +1,10 @@
 "use client";
 
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { useFormStatus } from "react-dom";
 import { purgarSesionLocal } from "@/components/session-sync";
 

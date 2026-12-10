@@ -6,5 +6,5 @@ dist
 build
 *.log
 .DS_Store
-image-search
-tsconfig.tsbuildinfo
+*.tsbuildinfo
+.vercel

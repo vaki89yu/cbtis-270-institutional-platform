@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
@@ -25,14 +30,14 @@ export function normalizarCadenaConexion(valor: string): string {
 const databaseUrl = normalizarCadenaConexion(process.env.DATABASE_URL || "");
 
 const globalForDb = globalThis as typeof globalThis & {
-  __arenaNextJsPostgresqlPool?: Pool;
-  __arenaDbAvailable?: boolean;
+  __jemcisPool?: Pool;
+  __jemcisDbDisponible?: boolean;
 };
 
 let pool: Pool;
 
 if (!databaseUrl) {
-  console.warn("[DB] DATABASE_URL no configurado - usando modo demo sin base de datos");
+  console.warn("[db] DATABASE_URL no configurada: se opera con el respaldo en memoria.");
   // Pool dummy que fallará al conectar pero no rompe la importación
   pool = new Pool({
     connectionString: "postgresql://postgres:postgres@127.0.0.1:5432/app_db",
@@ -41,7 +46,7 @@ if (!databaseUrl) {
   });
   // Evitar que errores de conexión no manejados crasheen el proceso
   pool.on("error", () => {});
-  globalForDb.__arenaDbAvailable = false;
+  globalForDb.__jemcisDbDisponible = false;
 } else {
   // Neon, Supabase, Render y en general cualquier Postgres administrado exigen
   // TLS. node-postgres NO lo activa solo, así que lo encendemos salvo que la
@@ -51,7 +56,7 @@ if (!databaseUrl) {
   const ssl = esLocal || sslDesactivado ? undefined : { rejectUnauthorized: false };
 
   pool =
-    globalForDb.__arenaNextJsPostgresqlPool ??
+    globalForDb.__jemcisPool ??
     new Pool({
       connectionString: databaseUrl,
       ssl,
@@ -59,32 +64,35 @@ if (!databaseUrl) {
       max: 5,
     });
   pool.on("error", (err) => {
-    console.warn("[DB] Pool error (modo demo activo):", err.message);
+    console.warn("[db] Fallo del pool de conexiones:", err.message);
   });
-  globalForDb.__arenaDbAvailable = true;
+  globalForDb.__jemcisDbDisponible = true;
 }
 
 if (process.env.NODE_ENV !== "production") {
-  globalForDb.__arenaNextJsPostgresqlPool = pool;
+  globalForDb.__jemcisPool = pool;
 }
 
 export { pool };
 
-// Helper para saber si la DB está disponible
+// Indica si hay una base de datos configurada y utilizable.
 export function isDbConfigured(): boolean {
-  return !!databaseUrl && (globalForDb.__arenaDbAvailable ?? true);
+  return !!databaseUrl && (globalForDb.__jemcisDbDisponible ?? true);
 }
 
-// Drizzle instance - siempre se crea, pero las queries fallarán si no hay DB
-// y serán capturadas en los callers
+// La instancia de Drizzle se crea siempre; si no hay base, las consultas fallan
+// y cada llamador decide cómo degradar.
 export const db = drizzle(pool);
 
-// Wrapper seguro para operaciones de DB que retorna null si falla
+// Ejecuta una operación de base de datos y devuelve un valor de respaldo si falla.
 export async function safeDbOperation<T>(operation: () => Promise<T>, fallback: T): Promise<T> {
   try {
     return await operation();
   } catch (error) {
-    console.warn("[DB] Operación falló, usando fallback demo:", (error as Error).message?.slice(0, 200));
+    console.warn(
+      "[db] Operación fallida, se usa el respaldo en memoria:",
+      (error as Error).message?.slice(0, 200),
+    );
     return fallback;
   }
 }

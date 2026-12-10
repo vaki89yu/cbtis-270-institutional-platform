@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { and, count, eq, gte, sql } from "drizzle-orm";
@@ -84,7 +89,8 @@ export default async function SeguimientoPage() {
   const presentes = asistenciaMes
     .filter((a) => a.estado === "presente" || a.estado === "justificado")
     .reduce((a, b) => a + Number(b.n), 0);
-  const tasaAsistencia = totalAsistencias > 0 ? Math.round((presentes / totalAsistencias) * 100) : null;
+  const tasaAsistencia =
+    totalAsistencias > 0 ? Math.round((presentes / totalAsistencias) * 100) : null;
 
   const indicadores: Array<[string, string, string]> = [
     ["Alumnos activos", String(alumnosTotal?.n ?? 0), "bg-inst-50 text-inst-800"],
@@ -93,10 +99,16 @@ export default async function SeguimientoPage() {
     [
       "Asistencia 30 días",
       tasaAsistencia !== null ? `${tasaAsistencia}%` : "—",
-      tasaAsistencia !== null && tasaAsistencia < 80 ? "bg-rose-50 text-rose-800" : "bg-emerald-50 text-emerald-800",
+      tasaAsistencia !== null && tasaAsistencia < 80
+        ? "bg-rose-50 text-rose-800"
+        : "bg-emerald-50 text-emerald-800",
     ],
     ["Evidencias por calificar", String(porCalificar?.n ?? 0), "bg-amber-50 text-amber-800"],
-    ["Alumnos en riesgo alto", String(altos.length), altos.length > 0 ? "bg-rose-50 text-rose-800" : "bg-slate-100 text-slate-600"],
+    [
+      "Alumnos en riesgo alto",
+      String(altos.length),
+      altos.length > 0 ? "bg-rose-50 text-rose-800" : "bg-slate-100 text-slate-600",
+    ],
   ];
 
   return (
@@ -155,9 +167,7 @@ export default async function SeguimientoPage() {
                       {a.matricula ?? "sin matrícula"} · {a.semestre ?? "?"}° {a.grupo ?? ""}
                       {a.cursoNombre ? ` · ${a.cursoNombre}` : ""}
                     </p>
-                    <p className="mt-1 text-xs font-semibold">
-                      {a.motivos.join(" · ")}
-                    </p>
+                    <p className="mt-1 text-xs font-semibold">{a.motivos.join(" · ")}</p>
                   </div>
                   <div className="flex shrink-0 gap-2">
                     <Link href={`/panel/expedientes/${a.id}`} className="btn-mini bg-white/80">
@@ -170,11 +180,12 @@ export default async function SeguimientoPage() {
                 </div>
                 <div className="mt-2 grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
                   <span className="rounded-lg bg-white/60 py-1">
-                    Asistencia {a.porcentajeAsistencia !== null ? `${a.porcentajeAsistencia}%` : "—"}
+                    Asistencia{" "}
+                    {a.porcentajeAsistencia !== null ? `${a.porcentajeAsistencia}%` : "—"}
                   </span>
                   <span className="rounded-lg bg-white/60 py-1">Sin entregar {a.sinEntregar}</span>
                   <span className="rounded-lg bg-white/60 py-1">
-                    Promedio {a.promedio !== null ? Math.round(a.promedio / 10 * 10) / 10 : "—"}
+                    Promedio {a.promedio !== null ? Math.round((a.promedio / 10) * 10) / 10 : "—"}
                   </span>
                 </div>
               </div>

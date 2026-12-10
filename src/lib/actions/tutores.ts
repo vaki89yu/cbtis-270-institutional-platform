@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 "use server";
 
 /**
@@ -12,7 +17,12 @@ import { revalidatePath } from "next/cache";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { courses, enrollments, studentProfiles } from "@/db/schema";
-import { COOKIE_ENLACE_TUTOR, crearEnlaceTutor, plantillaEnlaceTutor, revocarEnlaceTutor } from "@/lib/tutores";
+import {
+  COOKIE_ENLACE_TUTOR,
+  crearEnlaceTutor,
+  plantillaEnlaceTutor,
+  revocarEnlaceTutor,
+} from "@/lib/tutores";
 import { enviarCorreo } from "@/lib/email";
 import { registrarAuditoria } from "@/lib/auditoria";
 import { requireRole } from "@/lib/guards";
@@ -60,7 +70,9 @@ export async function crearEnlaceTutorAction(
 
   const etiqueta = String(formData.get("etiqueta") ?? "Tutor").trim() || "Tutor";
   const dias = Number(formData.get("dias") ?? 7);
-  const correoTutor = String(formData.get("emailTutor") ?? "").trim().toLowerCase();
+  const correoTutor = String(formData.get("emailTutor") ?? "")
+    .trim()
+    .toLowerCase();
 
   if (correoTutor && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correoTutor)) {
     return { error: "El correo del tutor no es válido." };
@@ -105,7 +117,8 @@ export async function crearEnlaceTutorAction(
     try {
       const cabeceras = await headers();
       const host = cabeceras.get("x-forwarded-host") ?? cabeceras.get("host") ?? "localhost:3000";
-      const protocolo = cabeceras.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+      const protocolo =
+        cabeceras.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
       const url = `${protocolo}://${host}/consulta/${resultado.token}`;
       const expediente = await expedienteCompletoEstudiante(studentId);
       const correo = plantillaEnlaceTutor({
@@ -139,7 +152,9 @@ export async function crearEnlaceTutorAction(
   }
 
   revalidatePath(`/panel/expedientes/${studentId}`);
-  return { ok: `Enlace creado${mensajeCorreo}. Cópialo ahora: por seguridad no se vuelve a mostrar.` };
+  return {
+    ok: `Enlace creado${mensajeCorreo}. Cópialo ahora: por seguridad no se vuelve a mostrar.`,
+  };
 }
 
 export async function revocarEnlaceTutorAction(formData: FormData) {

@@ -1,5 +1,10 @@
 "use client";
 
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { useState } from "react";
 
 /** Muestra la URL del enlace de tutor con botón de copiar al portapapeles. */

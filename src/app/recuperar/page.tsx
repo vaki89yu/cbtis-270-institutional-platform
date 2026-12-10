@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import type { Metadata } from "next";
 import { FormEstado } from "@/components/form-estado";
@@ -58,7 +63,13 @@ export default function RecuperarPage() {
             pendienteTexto="Cambiando..."
             botonClase="btn-primario w-full"
           >
-            <input name="email" type="email" required className="campo" placeholder="tu correo registrado" />
+            <input
+              name="email"
+              type="email"
+              required
+              className="campo"
+              placeholder="tu correo registrado"
+            />
             <input
               name="codigo"
               required

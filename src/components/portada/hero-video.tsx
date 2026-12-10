@@ -1,5 +1,10 @@
 "use client";
 
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { useEffect, useRef, useState } from "react";
 
 // Videos REALES de logística comercio internacional descargados de internet via git clone
@@ -9,9 +14,9 @@ import { useEffect, useRef, useState } from "react";
 // - https://github.com/intel-iot-devkit/sample-videos.git -> store-aisle, worker-zone (almacén)
 const REAL_VIDEOS = [
   "/videos/logistica-comercio-internacional.mp4", // CAMIÓN en carretera - comercio internacional REAL
-  "/videos/logistica-royals.mp4",                 // Royals logistics safety video REAL
-  "/videos/hero-logistica-real.mp4",             // store-aisle-detection almacén REAL
-  "/videos/hero-warehouse-worker.mp4",           // worker-zone-detection almacén REAL
+  "/videos/logistica-royals.mp4", // Royals logistics safety video REAL
+  "/videos/hero-logistica-real.mp4", // store-aisle-detection almacén REAL
+  "/videos/hero-warehouse-worker.mp4", // worker-zone-detection almacén REAL
 ];
 
 export function HeroVideo() {
@@ -27,7 +32,9 @@ export function HeroVideo() {
       if (i >= REAL_VIDEOS.length) return;
       v.src = REAL_VIDEOS[i];
       v.load();
-      v.play().then(() => setLoaded(true)).catch(() => setTimeout(() => setIdx(i + 1), 600));
+      v.play()
+        .then(() => setLoaded(true))
+        .catch(() => setTimeout(() => setIdx(i + 1), 600));
     };
 
     load(idx);
@@ -64,7 +71,9 @@ export function HeroVideo() {
       />
 
       {/* Fallback canvas */}
-      <div className={`absolute inset-0 transition-opacity ${loaded ? "opacity-10" : "opacity-100"}`}>
+      <div
+        className={`absolute inset-0 transition-opacity ${loaded ? "opacity-10" : "opacity-100"}`}
+      >
         <div className="absolute inset-0 bg-gradient-to-br from-[#0f2c4c] via-[#1a3a5f] to-[#0d213f]" />
       </div>
 

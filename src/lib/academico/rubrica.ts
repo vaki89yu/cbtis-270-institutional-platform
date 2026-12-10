@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Rúbrica institucional de cuatro criterios. Cada uno vale 25 puntos sobre la
  * escala de 100 con la que se califican las evidencias. El docente marca los
  * criterios que cumplió el alumno y la calificación se arma sola.

@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Calendario de entregas.
  *
  * Reúne las actividades con fecha de entrega del mes visible, ya filtradas por
@@ -78,7 +83,9 @@ export function tituloDelMes(mes: string) {
 
 export function mesVecino(mes: string, delta: number) {
   const { inicio } = rangoDelMes(mes);
-  const fecha = new Date(Date.UTC(inicio.getUTCFullYear(), inicio.getUTCMonth() + delta, 1, 12, 0, 0));
+  const fecha = new Date(
+    Date.UTC(inicio.getUTCFullYear(), inicio.getUTCMonth() + delta, 1, 12, 0, 0),
+  );
   return `${fecha.getUTCFullYear()}-${String(fecha.getUTCMonth() + 1).padStart(2, "0")}`;
 }
 
@@ -133,13 +140,17 @@ export async function eventosDelMes(
       .where(
         idsAulas === null
           ? eq(courses.activo, true)
-          : and(eq(courses.activo, true), inArray(courses.id, idsAulas.length > 0 ? idsAulas : [-1])),
+          : and(
+              eq(courses.activo, true),
+              inArray(courses.id, idsAulas.length > 0 ? idsAulas : [-1]),
+            ),
       )
       .orderBy(courses.nombre);
 
     const filtroAula =
       opciones.aula && aulasVisibles.some((a) => a.id === opciones.aula) ? [opciones.aula] : null;
-    const idsConsulta = filtroAula ?? (idsAulas === null ? null : idsAulas.length > 0 ? idsAulas : [-1]);
+    const idsConsulta =
+      filtroAula ?? (idsAulas === null ? null : idsAulas.length > 0 ? idsAulas : [-1]);
 
     if (idsConsulta !== null && idsConsulta.length === 0) {
       return { ...base, aulas: aulasVisibles };
@@ -181,7 +192,9 @@ export async function eventosDelMes(
         const propias = await db
           .select({ assignmentId: submissions.assignmentId })
           .from(submissions)
-          .where(and(eq(submissions.studentId, user.id), inArray(submissions.assignmentId, idsTareas)));
+          .where(
+            and(eq(submissions.studentId, user.id), inArray(submissions.assignmentId, idsTareas)),
+          );
         entregadoPorTarea = new Map(propias.map((p) => [p.assignmentId, true]));
       } else {
         const entregas = await db
@@ -206,7 +219,10 @@ export async function eventosDelMes(
       return {
         ...fila,
         entregado: user.rol === "estudiante" ? entregadoPorTarea.has(fila.id) : null,
-        pendientes: user.rol === "estudiante" || inscritos === null ? null : Math.max(0, inscritos - entregas),
+        pendientes:
+          user.rol === "estudiante" || inscritos === null
+            ? null
+            : Math.max(0, inscritos - entregas),
         inscritos,
       };
     });

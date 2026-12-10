@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import { MarcaInstitucional } from "@/components/marca";
 import { getCurrentUser } from "@/lib/auth";
@@ -41,7 +46,10 @@ export async function SiteHeader() {
               >
                 Crear cuenta
               </Link>
-              <Link href="/login" className="btn-oro px-3 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-sm">
+              <Link
+                href="/login"
+                className="btn-oro px-3 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-sm"
+              >
                 Iniciar sesión
               </Link>
             </>
@@ -54,13 +62,16 @@ export async function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer id="contacto" className="mt-16 border-t border-white/15 bg-inst-900/70 text-inst-50 backdrop-blur-md">
+    <footer
+      id="contacto"
+      className="mt-16 border-t border-white/15 bg-inst-900/70 text-inst-50 backdrop-blur-md"
+    >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
           <MarcaInstitucional variante="claro" />
           <p className="mt-4 max-w-xs text-sm text-inst-100/80">
-            Carrera Técnica en Logística del CBTIS No. 270. Plataforma institucional para el
-            seguimiento académico, prácticas, evidencias y comunicación escolar.
+            JEMCIS SYSTEM, plataforma institucional para el seguimiento académico, prácticas,
+            evidencias y comunicación escolar de la carrera técnica en Logística del CBTIS No. 270.
           </p>
         </div>
         <div className="text-sm">
@@ -117,7 +128,8 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-inst-100/70">
-        © {new Date().getFullYear()} CBTIS No. 270 · Carrera Técnica en Logística · DGETI
+        © {new Date().getFullYear()} JEMCIS SYSTEM · Josue Vaca Valencia · Todos los derechos
+        reservados
       </div>
     </footer>
   );

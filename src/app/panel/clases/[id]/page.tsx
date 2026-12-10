@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
@@ -6,10 +11,7 @@ import { courses, users } from "@/db/schema";
 import { BotonEnviar } from "@/components/form-estado";
 import { Icono } from "@/components/iconos";
 import { RefrescoVivo } from "@/components/refresco-vivo";
-import {
-  ETIQUETA_MATERIAL,
-  materialesDelModulo,
-} from "@/lib/academico/materiales";
+import { ETIQUETA_MATERIAL, materialesDelModulo } from "@/lib/academico/materiales";
 import {
   ETIQUETA_EVIDENCIA,
   actividadPorClave,
@@ -57,7 +59,11 @@ import { FORMATOS_DINAMICOS, NOMBRE_MODULO } from "@/lib/formatos/catalogo";
 import { PLANTILLAS_EXCEL } from "@/lib/formatos/plantillas";
 import { cookies } from "next/headers";
 import { formatoFechaHora, requireUser } from "@/lib/guards";
-import { docentesDelAula, docentesDisponiblesParaAula, esDocenteDelAula } from "@/lib/permisos-aula";
+import {
+  docentesDelAula,
+  docentesDisponiblesParaAula,
+  esDocenteDelAula,
+} from "@/lib/permisos-aula";
 
 export const dynamic = "force-dynamic";
 
@@ -126,11 +132,16 @@ export default async function AulaPage({ params }: Props) {
   ]);
   const registros = sesionAbierta ? await asistenciasDeSesion(sesionAbierta.id) : [];
   const mapaRegistros = new Map(registros.map((r) => [r.asistencia.studentId, r.asistencia]));
-  const miRegistro = sesionAbierta ? mapaRegistros.get(user.id) ?? null : null;
+  const miRegistro = sesionAbierta ? (mapaRegistros.get(user.id) ?? null) : null;
 
   const clavesDelAula = new Set(
     habilitaciones
-      .filter((h) => h.docenteId === curso.docenteId && h.semestre === curso.semestre && h.grupo === curso.grupo)
+      .filter(
+        (h) =>
+          h.docenteId === curso.docenteId &&
+          h.semestre === curso.semestre &&
+          h.grupo === curso.grupo,
+      )
       .map((h) => h.codigo),
   );
 
@@ -148,8 +159,8 @@ export default async function AulaPage({ params }: Props) {
     materialesActivos.filter((m) => m.origen).map((m) => [m.origen as string, m]),
   );
   const galletas = await cookies();
-  const avisoAsistencia = galletas.get("cbtis270_asistencia_aviso")?.value ?? null;
-  const avisoCarga = galletas.get("cbtis270_carga_aviso")?.value ?? null;
+  const avisoAsistencia = galletas.get("jemcis_asistencia_aviso")?.value ?? null;
+  const avisoCarga = galletas.get("jemcis_carga_aviso")?.value ?? null;
 
   return (
     <div className="space-y-6">
@@ -318,7 +329,10 @@ export default async function AulaPage({ params }: Props) {
                 <form action={cerrarPaseDeListaAction}>
                   <input type="hidden" name="courseId" value={courseId} />
                   <input type="hidden" name="sessionId" value={sesionAbierta.id} />
-                  <BotonEnviar className="btn-secundario px-4 py-2 text-xs" pendienteTexto="Cerrando...">
+                  <BotonEnviar
+                    className="btn-secundario px-4 py-2 text-xs"
+                    pendienteTexto="Cerrando..."
+                  >
                     Cerrar lista y marcar faltas
                   </BotonEnviar>
                 </form>
@@ -326,22 +340,32 @@ export default async function AulaPage({ params }: Props) {
 
               <div className="grid grid-cols-3 gap-2 text-center">
                 {(() => {
-                  const presentes = registros.filter((r) => r.asistencia.estado === "presente").length;
-                  const retardos = registros.filter((r) => r.asistencia.estado === "retardo").length;
+                  const presentes = registros.filter(
+                    (r) => r.asistencia.estado === "presente",
+                  ).length;
+                  const retardos = registros.filter(
+                    (r) => r.asistencia.estado === "retardo",
+                  ).length;
                   const faltan = alumnos.length - registros.length;
                   return (
                     <>
                       <div className="rounded-xl bg-emerald-50 p-3">
                         <p className="text-2xl font-black text-emerald-800">{presentes}</p>
-                        <p className="text-[11px] font-bold uppercase text-emerald-700">Presentes</p>
+                        <p className="text-[11px] font-bold uppercase text-emerald-700">
+                          Presentes
+                        </p>
                       </div>
                       <div className="rounded-xl bg-amber-50 p-3">
                         <p className="text-2xl font-black text-amber-800">{retardos}</p>
                         <p className="text-[11px] font-bold uppercase text-amber-700">Retardos</p>
                       </div>
                       <div className="rounded-xl bg-slate-100 p-3">
-                        <p className="text-2xl font-black text-slate-700">{faltan < 0 ? 0 : faltan}</p>
-                        <p className="text-[11px] font-bold uppercase text-slate-500">Sin registrar</p>
+                        <p className="text-2xl font-black text-slate-700">
+                          {faltan < 0 ? 0 : faltan}
+                        </p>
+                        <p className="text-[11px] font-bold uppercase text-slate-500">
+                          Sin registrar
+                        </p>
                       </div>
                     </>
                   );
@@ -352,7 +376,10 @@ export default async function AulaPage({ params }: Props) {
                 {alumnos.map((a) => {
                   const reg = mapaRegistros.get(a.id);
                   return (
-                    <div key={a.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
+                    <div
+                      key={a.id}
+                      className="flex flex-wrap items-center justify-between gap-3 p-3"
+                    >
                       <div className="min-w-0">
                         <p className="truncate text-sm font-bold text-slate-900">{a.nombre}</p>
                         <p className="text-xs text-slate-500">
@@ -450,34 +477,46 @@ export default async function AulaPage({ params }: Props) {
                 <summary className="cursor-pointer text-xs font-bold text-slate-600">
                   Sólo abrir el pase de lista
                 </summary>
-            <form action={abrirPaseDeListaAction} className="mt-3 flex flex-wrap items-end gap-3">
-              <input type="hidden" name="courseId" value={courseId} />
-              <label className="text-xs font-bold text-slate-600">
-                Tema de la clase de hoy
-                <input
-                  name="tema"
-                  className="campo mt-1 w-72"
-                  placeholder="Control de inventarios: conteo cíclico"
-                />
-              </label>
-              <label className="text-xs font-bold text-slate-600">
-                Tolerancia
-                <select name="tolerancia" defaultValue="10" className="campo mt-1 w-28">
-                  {[5, 10, 15, 20].map((t) => (
-                    <option key={t} value={t}>
-                      {t} min
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">
-                <input type="checkbox" name="conCodigo" value="1" defaultChecked className="h-4 w-4" />
-                Pedir código proyectado
-              </label>
-              <BotonEnviar className="btn-secundario px-5 py-2.5 text-sm" pendienteTexto="Abriendo...">
-                Abrir pase de lista
-              </BotonEnviar>
-            </form>
+                <form
+                  action={abrirPaseDeListaAction}
+                  className="mt-3 flex flex-wrap items-end gap-3"
+                >
+                  <input type="hidden" name="courseId" value={courseId} />
+                  <label className="text-xs font-bold text-slate-600">
+                    Tema de la clase de hoy
+                    <input
+                      name="tema"
+                      className="campo mt-1 w-72"
+                      placeholder="Control de inventarios: conteo cíclico"
+                    />
+                  </label>
+                  <label className="text-xs font-bold text-slate-600">
+                    Tolerancia
+                    <select name="tolerancia" defaultValue="10" className="campo mt-1 w-28">
+                      {[5, 10, 15, 20].map((t) => (
+                        <option key={t} value={t}>
+                          {t} min
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">
+                    <input
+                      type="checkbox"
+                      name="conCodigo"
+                      value="1"
+                      defaultChecked
+                      className="h-4 w-4"
+                    />
+                    Pedir código proyectado
+                  </label>
+                  <BotonEnviar
+                    className="btn-secundario px-5 py-2.5 text-sm"
+                    pendienteTexto="Abriendo..."
+                  >
+                    Abrir pase de lista
+                  </BotonEnviar>
+                </form>
               </details>
             </div>
           )
@@ -522,7 +561,10 @@ export default async function AulaPage({ params }: Props) {
                   </label>
                 </div>
               ) : null}
-              <BotonEnviar className="btn-primario mt-3 px-6 py-3 text-base" pendienteTexto="Registrando...">
+              <BotonEnviar
+                className="btn-primario mt-3 px-6 py-3 text-base"
+                pendienteTexto="Registrando..."
+              >
                 Registrar mi asistencia
               </BotonEnviar>
             </form>
@@ -618,7 +660,10 @@ export default async function AulaPage({ params }: Props) {
           ))}
           {muro.length === 0 ? (
             <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
-              El muro está vacío. {esDocente ? "Escribe el primer aviso del día." : "Aquí aparecerán los avisos de tu docente."}
+              El muro está vacío.{" "}
+              {esDocente
+                ? "Escribe el primer aviso del día."
+                : "Aquí aparecerán los avisos de tu docente."}
             </p>
           ) : null}
         </div>
@@ -699,8 +744,9 @@ export default async function AulaPage({ params }: Props) {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="rounded-md bg-slate-900/5 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-slate-600">
-                          {ETIQUETA_MATERIAL[(m.tipo as keyof typeof ETIQUETA_MATERIAL) ?? "apunte"] ??
-                            m.tipo}
+                          {ETIQUETA_MATERIAL[
+                            (m.tipo as keyof typeof ETIQUETA_MATERIAL) ?? "apunte"
+                          ] ?? m.tipo}
                         </span>
                         <span className="text-[11px] font-semibold text-slate-400">
                           {m.submodulo ?? ""} {m.duracion ? `· ${m.duracion}` : ""}
@@ -738,8 +784,20 @@ export default async function AulaPage({ params }: Props) {
         </p>
 
         <div className="mt-4 space-y-2">
-          {[...formatosModulo.map((f) => ({ codigo: f.codigo, titulo: f.titulo, tipo: "llenable" as const, url: `/panel/formatos/${f.codigo}` })),
-            ...plantillasModulo.map((p) => ({ codigo: p.codigo, titulo: p.titulo, tipo: "plantilla" as const, url: p.url }))]
+          {[
+            ...formatosModulo.map((f) => ({
+              codigo: f.codigo,
+              titulo: f.titulo,
+              tipo: "llenable" as const,
+              url: `/panel/formatos/${f.codigo}`,
+            })),
+            ...plantillasModulo.map((p) => ({
+              codigo: p.codigo,
+              titulo: p.titulo,
+              tipo: "plantilla" as const,
+              url: p.url,
+            })),
+          ]
             .filter((f) => esDocente || clavesDelAula.has(f.codigo))
             .map((f) => {
               const activo = clavesDelAula.has(f.codigo);
@@ -830,10 +888,15 @@ export default async function AulaPage({ params }: Props) {
                 required
                 rows={6}
                 className="campo font-mono text-xs"
-                placeholder={"20250001, PÉREZ LÓPEZ JUAN, juan.perez@cbtis270.edu.mx\n20250002, RAMOS DÍAZ ANA, ana.ramos@cbtis270.edu.mx"}
+                placeholder={
+                  "20250001, PÉREZ LÓPEZ JUAN, juan.perez@cbtis270.edu.mx\n20250002, RAMOS DÍAZ ANA, ana.ramos@cbtis270.edu.mx"
+                }
               />
               <div className="flex justify-end">
-                <BotonEnviar className="btn-secundario px-4 py-2 text-xs" pendienteTexto="Cargando...">
+                <BotonEnviar
+                  className="btn-secundario px-4 py-2 text-xs"
+                  pendienteTexto="Cargando..."
+                >
                   Crear y vincular alumnos
                 </BotonEnviar>
               </div>
@@ -873,7 +936,10 @@ async function HistorialAsistencia({ courseId }: { courseId: number }) {
       <h3 className="text-sm font-bold text-slate-700">Clases anteriores</h3>
       <div className="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-200">
         {historial.map(({ sesion, presentes, retardos, faltas }) => (
-          <div key={sesion.id} className="flex flex-wrap items-center justify-between gap-2 p-3 text-xs">
+          <div
+            key={sesion.id}
+            className="flex flex-wrap items-center justify-between gap-2 p-3 text-xs"
+          >
             <span className="font-semibold text-slate-700">
               {formatoFechaHora(sesion.fecha)}
               {sesion.tema ? ` · ${sesion.tema}` : ""}
@@ -905,7 +971,10 @@ async function ActividadesDocente({
   modulo: number | null;
   precargadas: ReturnType<typeof actividadesDelModulo>;
 }) {
-  const [activas, alumnos] = await Promise.all([actividadesDelAula(courseId), alumnosDelAula(courseId)]);
+  const [activas, alumnos] = await Promise.all([
+    actividadesDelAula(courseId),
+    alumnosDelAula(courseId),
+  ]);
   const totalAlumnos = alumnos.length;
   const porOrigen = new Map(activas.filter((a) => a.tarea.origen).map((a) => [a.tarea.origen!, a]));
 
@@ -938,7 +1007,10 @@ async function ActividadesDocente({
                 <form key={parcial} action={cargarParcialAction}>
                   <input type="hidden" name="courseId" value={courseId} />
                   <input type="hidden" name="parcial" value={parcial} />
-                  <BotonEnviar className="btn-secundario px-3.5 py-2 text-xs" pendienteTexto="Cargando…">
+                  <BotonEnviar
+                    className="btn-secundario px-3.5 py-2 text-xs"
+                    pendienteTexto="Cargando…"
+                  >
                     Parcial {parcial} ({cuantas} actividades)
                   </BotonEnviar>
                 </form>
@@ -1003,7 +1075,8 @@ async function ActividadesDocente({
                               className="rounded-lg bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-800"
                               pendienteTexto="Avisando…"
                             >
-                              Recordar a {pendientes} {pendientes === 1 ? "pendiente" : "pendientes"}
+                              Recordar a {pendientes}{" "}
+                              {pendientes === 1 ? "pendiente" : "pendientes"}
                             </BotonEnviar>
                           </form>
                         );
@@ -1028,7 +1101,10 @@ async function ActividadesDocente({
                     <form action={activarActividadAction}>
                       <input type="hidden" name="courseId" value={courseId} />
                       <input type="hidden" name="clave" value={act.clave} />
-                      <BotonEnviar className="btn-primario px-3 py-1.5 text-[11px]" pendienteTexto="...">
+                      <BotonEnviar
+                        className="btn-primario px-3 py-1.5 text-[11px]"
+                        pendienteTexto="..."
+                      >
                         Activar para el grupo
                       </BotonEnviar>
                     </form>
@@ -1122,7 +1198,10 @@ async function ActividadesAlumno({ courseId, studentId }: { courseId: number; st
                       className="campo flex-1 text-sm"
                       placeholder="Enlace a tu archivo (Drive, PDF, foto)"
                     />
-                    <BotonEnviar className="btn-primario px-4 py-2 text-xs" pendienteTexto="Enviando...">
+                    <BotonEnviar
+                      className="btn-primario px-4 py-2 text-xs"
+                      pendienteTexto="Enviando..."
+                    >
                       {entrega ? "Actualizar entrega" : "Entregar evidencia"}
                     </BotonEnviar>
                   </div>

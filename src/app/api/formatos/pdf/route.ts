@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { db } from "@/db";
 import { formatosLlenados } from "@/db/schema";
 import { generarPdfFormato, type DatosFormulario } from "@/lib/formatos/pdf";
@@ -23,7 +28,7 @@ export async function POST(request: Request) {
   const user = await getCurrentUser();
   const encabezado = request.headers.get("x-session-token") ?? "";
   const acceptCookies = request.headers.get("cookie") ?? "";
-  const tieneSesionEnCookie = acceptCookies.includes("cbtis270_session=");
+  const tieneSesionEnCookie = acceptCookies.includes("jemcis_session=");
   const hayUsuario = Boolean(user && user.id);
 
   if (!hayUsuario && !tieneSesionEnCookie) {
@@ -48,10 +53,7 @@ export async function POST(request: Request) {
   try {
     body = (await request.json()) as { codigo?: string; datos?: DatosFormulario };
   } catch {
-    return Response.json(
-      { ok: false, error: "Petición inválida." },
-      { status: 400 },
-    );
+    return Response.json({ ok: false, error: "Petición inválida." }, { status: 400 });
   }
 
   const codigo = String(body.codigo ?? "");
@@ -61,10 +63,7 @@ export async function POST(request: Request) {
     await asegurarEsquemaCore();
     const resultado = await generarPdfFormato(codigo, datos);
     if (!resultado) {
-      return Response.json(
-        { ok: false, error: "Formato no encontrado." },
-        { status: 404 },
-      );
+      return Response.json({ ok: false, error: "Formato no encontrado." }, { status: 404 });
     }
 
     if (userId !== null) {
@@ -75,7 +74,11 @@ export async function POST(request: Request) {
       });
     }
 
-    await registrarActividad(userId !== null ? userId : 0, "formato_pdf_generado", `Se generó el formato ${codigo} en PDF dictamen dictaminado institucional.`);
+    await registrarActividad(
+      userId !== null ? userId : 0,
+      "formato_pdf_generado",
+      `Se generó el formato ${codigo} en PDF dictamen dictaminado institucional.`,
+    );
 
     return Response.json({
       ok: true,

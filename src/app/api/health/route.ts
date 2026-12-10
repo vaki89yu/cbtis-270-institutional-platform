@@ -1,14 +1,40 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { db, normalizarCadenaConexion } from "@/db";
 import { sql } from "drizzle-orm";
+import { getCurrentUser } from "@/lib/auth";
 import { asegurarEsquemaCore } from "@/lib/ensure-schema";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Diagnóstico de la conexión a PostgreSQL.
- * Nunca revela usuario ni contraseña: sólo el host y el mensaje de error.
+ * Estado del servicio.
+ *
+ * Cualquier visitante obtiene una respuesta mínima (`ok`), útil para monitoreo.
+ * El diagnóstico detallado de la conexión —host, base, tablas, mensajes de error
+ * y creación del esquema— sólo se entrega a dirección o a quien presente
+ * `Authorization: Bearer $HEALTH_TOKEN`.
  */
 export async function GET(request: Request) {
+  const token = process.env.HEALTH_TOKEN?.trim();
+  const autorizacion = request.headers.get("authorization");
+  const porToken = Boolean(token) && autorizacion === `Bearer ${token}`;
+
+  if (!porToken) {
+    const usuario = await getCurrentUser();
+    if (usuario?.rol !== "admin") {
+      try {
+        await db.execute(sql`select 1`);
+        return Response.json({ ok: true });
+      } catch {
+        return Response.json({ ok: false }, { status: 503 });
+      }
+    }
+  }
+
   const crudo = process.env.DATABASE_URL || "";
   const params = new URL(request.url).searchParams;
   const inicializar = params.get("init") === "1";
@@ -17,7 +43,11 @@ export async function GET(request: Request) {
 
   if (!crudo) {
     return Response.json(
-      { ok: false, configurado: false, motivo: "La variable DATABASE_URL no existe en este despliegue." },
+      {
+        ok: false,
+        configurado: false,
+        motivo: "La variable DATABASE_URL no existe en este despliegue.",
+      },
       { status: 500 },
     );
   }
@@ -36,7 +66,7 @@ export async function GET(request: Request) {
         return false;
       }
     })(),
-    final: url.slice(-40),
+    final: url.slice(-12),
   };
 
   let host: string | null = null;

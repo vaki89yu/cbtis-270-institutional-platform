@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { PDFDocument, StandardFonts, degrees, rgb } from "pdf-lib";
 import { obtenerFormato } from "@/lib/formatos/catalogo";
 
@@ -9,7 +14,7 @@ const INSTITUCION = {
   direccion: "Calle Soneto No. 156, Col. Carlos Castillo Peraza",
   cpCiudad: "C.P. 32575 · Ciudad Juárez, Chihuahua, México",
   contacto: "Tel. (656) 887 4342 · contacto@cbtis270.edu.mx",
-  plataforma: "Plataforma Institucional de Logística · CBTIS No. 270",
+  plataforma: "JEMCIS SYSTEM · Plataforma Institucional de Logística",
 };
 
 const AZUL = rgb(0.114, 0.357, 0.835);
@@ -72,23 +77,70 @@ function encabezado(page: any, codigo: string, folio: string, bold: any, regular
   page.drawRectangle({ x: 0, y: 800, width, height: 20, color: AZUL });
   page.drawRectangle({ x: 0, y: 782, width, height: 18, color: AZUL_OSCURO });
 
-  page.drawText(sanitizar(INSTITUCION.plantel), { x: 40, y: 805, size: 8.5, font: bold, color: BLANCO });
-  page.drawText(sanitizar(INSTITUCION.dependencia), { x: 40, y: 787, size: 7, font: regular, color: BLANCO });
+  page.drawText(sanitizar(INSTITUCION.plantel), {
+    x: 40,
+    y: 805,
+    size: 8.5,
+    font: bold,
+    color: BLANCO,
+  });
+  page.drawText(sanitizar(INSTITUCION.dependencia), {
+    x: 40,
+    y: 787,
+    size: 7,
+    font: regular,
+    color: BLANCO,
+  });
 
   // Bloque derecha con folio
   page.drawRectangle({ x: width - 210, y: 782, width: 170, height: 38, color: BLANCO });
   page.drawText("FOLIO", { x: width - 196, y: 806, size: 6.5, font: bold, color: AZUL_OSCURO });
-  page.drawText(truncarConPuntos(folio, bold, 8, 154), { x: width - 196, y: 793, size: 8, font: bold, color: AZUL_OSCURO });
+  page.drawText(truncarConPuntos(folio, bold, 8, 154), {
+    x: width - 196,
+    y: 793,
+    size: 8,
+    font: bold,
+    color: AZUL_OSCURO,
+  });
 
-  page.drawText(sanitizar(INSTITUCION.carrera), { x: 40, y: 763, size: 7.5, font: regular, color: BLANCO });
+  page.drawText(sanitizar(INSTITUCION.carrera), {
+    x: 40,
+    y: 763,
+    size: 7.5,
+    font: regular,
+    color: BLANCO,
+  });
 }
 
 function pie(page: any, pagina: number, folio: string, regular: any, bold: any) {
   const { width } = page.getSize();
-  page.drawLine({ start: { x: 40, y: 46 }, end: { x: width - 40, y: 46 }, thickness: 0.6, color: GRIS_SUAVE });
-  page.drawText(sanitizar(INSTITUCION.plataforma), { x: 40, y: 35, size: 6.5, font: regular, color: GRIS_TEXTO });
-  page.drawText(truncarConPuntos(`FOLIO ${folio}`, bold, 6.5, 320), { x: 40, y: 26, size: 6.5, font: bold, color: AZUL_OSCURO });
-  page.drawText(`Página ${pagina}`, { x: width - 68, y: 35, size: 6.5, font: regular, color: GRIS_TEXTO });
+  page.drawLine({
+    start: { x: 40, y: 46 },
+    end: { x: width - 40, y: 46 },
+    thickness: 0.6,
+    color: GRIS_SUAVE,
+  });
+  page.drawText(sanitizar(INSTITUCION.plataforma), {
+    x: 40,
+    y: 35,
+    size: 6.5,
+    font: regular,
+    color: GRIS_TEXTO,
+  });
+  page.drawText(truncarConPuntos(`FOLIO ${folio}`, bold, 6.5, 320), {
+    x: 40,
+    y: 26,
+    size: 6.5,
+    font: bold,
+    color: AZUL_OSCURO,
+  });
+  page.drawText(`Página ${pagina}`, {
+    x: width - 68,
+    y: 35,
+    size: 6.5,
+    font: regular,
+    color: GRIS_TEXTO,
+  });
 }
 
 export async function generarPdfFormato(
@@ -109,7 +161,10 @@ export async function generarPdfFormato(
 
   let page = pdf.addPage([pageW, pageH]);
   let numeroPagina = 1;
-  const folio = `F-${INSTITUCION.cct}-${codigo}-${new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14)}`;
+  const folio = `F-${INSTITUCION.cct}-${codigo}-${new Date()
+    .toISOString()
+    .replace(/[-:TZ.]/g, "")
+    .slice(0, 14)}`;
 
   encabezado(page, codigo, folio, bold, regular);
 
@@ -131,12 +186,22 @@ export async function generarPdfFormato(
     page.drawText(l, { x: MARGIN, y, size: 13, font: bold, color: AZUL_OSCURO });
     y -= 16;
   }
-  const detalle = ajustar(`Módulo ${formato.modulo} del plan de estudios DGETI · ${formato.referenciaNormativa}`, regular, 7.5, usable);
+  const detalle = ajustar(
+    `Módulo ${formato.modulo} del plan de estudios DGETI · ${formato.referenciaNormativa}`,
+    regular,
+    7.5,
+    usable,
+  );
   detalle.forEach((l) => {
     page.drawText(l, { x: MARGIN, y, size: 7.5, font: regular, color: GRIS_TEXTO });
     y -= 10;
   });
-  page.drawLine({ start: { x: MARGIN, y }, end: { x: MARGIN + usable, y }, thickness: 1.2, color: AZUL });
+  page.drawLine({
+    start: { x: MARGIN, y },
+    end: { x: MARGIN + usable, y },
+    thickness: 1.2,
+    color: AZUL,
+  });
   y -= 16;
 
   // ---- DATOS GENERALES en cuadrícula de 3 columnas con relleno contenido ----
@@ -152,7 +217,13 @@ export async function generarPdfFormato(
 
   requerirEspacio(50);
   page.drawRectangle({ x: MARGIN, y, width: usable, height: 15, color: AZUL });
-  page.drawText("DATOS GENERALES DE IDENTIFICACIÓN", { x: MARGIN + 6, y: y + 4, size: 8, font: bold, color: BLANCO });
+  page.drawText("DATOS GENERALES DE IDENTIFICACIÓN", {
+    x: MARGIN + 6,
+    y: y + 4,
+    size: 8,
+    font: bold,
+    color: BLANCO,
+  });
   y -= 20;
 
   const anchoCol = usable / 3;
@@ -163,16 +234,42 @@ export async function generarPdfFormato(
     const x = MARGIN + col * anchoCol;
     const yCelda = y - fila * (altoCelda + 6);
 
-    page.drawRectangle({ x, y: yCelda, width: anchoCol - 6, height: altoCelda, borderColor: BORDE, borderWidth: 0.8, color: FONDO_CLARO });
+    page.drawRectangle({
+      x,
+      y: yCelda,
+      width: anchoCol - 6,
+      height: altoCelda,
+      borderColor: BORDE,
+      borderWidth: 0.8,
+      color: FONDO_CLARO,
+    });
     const lineaEtiqueta = ajustar(etiqueta, bold, 6.6, anchoCol - 10)[0] ?? etiqueta.slice(0, 18);
-    page.drawText(lineaEtiqueta, { x: x + 4, y: yCelda + altoCelda - 9, size: 6.6, font: bold, color: GRIS_TEXTO });
+    page.drawText(lineaEtiqueta, {
+      x: x + 4,
+      y: yCelda + altoCelda - 9,
+      size: 6.6,
+      font: bold,
+      color: GRIS_TEXTO,
+    });
 
     const lineasValor = ajustar(valor || "—", regular, 8, anchoCol - 10);
     const lineaUno = truncarConPuntos(lineasValor[0] ?? "—", regular, 8, anchoCol - 10);
-    page.drawText(lineaUno, { x: x + 4, y: yCelda + 14, size: 8, font: regular, color: valor ? NEGRO : GRIS_SUAVE });
+    page.drawText(lineaUno, {
+      x: x + 4,
+      y: yCelda + 14,
+      size: 8,
+      font: regular,
+      color: valor ? NEGRO : GRIS_SUAVE,
+    });
     if (lineasValor.length > 1) {
       const lineaDos = truncarConPuntos(lineasValor[1], regular, 8, anchoCol - 10);
-      page.drawText(lineaDos, { x: x + 4, y: yCelda + 4, size: 8, font: regular, color: valor ? NEGRO : GRIS_SUAVE });
+      page.drawText(lineaDos, {
+        x: x + 4,
+        y: yCelda + 4,
+        size: 8,
+        font: regular,
+        color: valor ? NEGRO : GRIS_SUAVE,
+      });
     }
   });
   y -= Math.ceil(identidad.length / 3) * (altoCelda + 6) + 16;
@@ -181,7 +278,13 @@ export async function generarPdfFormato(
   for (const seccion of formato.secciones) {
     requerirEspacio(46);
     page.drawRectangle({ x: MARGIN, y, width: usable, height: 15, color: AZUL_OSCURO });
-    page.drawText(seccion.titulo.toUpperCase(), { x: MARGIN + 6, y: y + 4, size: 8, font: bold, color: BLANCO });
+    page.drawText(seccion.titulo.toUpperCase(), {
+      x: MARGIN + 6,
+      y: y + 4,
+      size: 8,
+      font: bold,
+      color: BLANCO,
+    });
     y -= 20;
 
     // Campos
@@ -190,28 +293,66 @@ export async function generarPdfFormato(
     for (let ci = 0; ci < camposTexto.length; ci += 1) {
       const campo = camposTexto[ci];
       const anchoCols = campo.ancho ?? 1;
-      const anchoReal = anchoCols === 3 ? usable : anchoCols === 2 ? (usable - 8) * (2 / 3) - 2 : anchoCol - 8;
+      const anchoReal =
+        anchoCols === 3 ? usable : anchoCols === 2 ? (usable - 8) * (2 / 3) - 2 : anchoCol - 8;
       const xPos = anchoCols === 3 ? 0 : (ci % (8 - anchoCols)) * (anchoReal + 8);
       x = MARGIN + xPos;
 
       const altoNecesarioEstim = campo.tipo === "textoLargo" ? 44 : 34;
       requerirEspacio(altoNecesarioEstim);
 
-      const lineasEti = ajustar(campo.etiqueta + (campo.requerido ? " *" : ""), bold, 6.6, anchoReal - 10);
+      const lineasEti = ajustar(
+        campo.etiqueta + (campo.requerido ? " *" : ""),
+        bold,
+        6.6,
+        anchoReal - 10,
+      );
       const lineaEti = lineasEti[0] ?? "";
-      page.drawRectangle({ x, y, width: anchoReal, height: altoNecesarioEstim, borderColor: BORDE, borderWidth: 0.8, color: FONDO_CLARO });
-      page.drawText(lineaEti, { x: x + 4, y: y + altoNecesarioEstim - 9, size: 6.6, font: bold, color: GRIS_TEXTO });
+      page.drawRectangle({
+        x,
+        y,
+        width: anchoReal,
+        height: altoNecesarioEstim,
+        borderColor: BORDE,
+        borderWidth: 0.8,
+        color: FONDO_CLARO,
+      });
+      page.drawText(lineaEti, {
+        x: x + 4,
+        y: y + altoNecesarioEstim - 9,
+        size: 6.6,
+        font: bold,
+        color: GRIS_TEXTO,
+      });
       if (lineasEti.length > 1) {
-        page.drawText(lineasEti[1], { x: x + 4, y: y + altoNecesarioEstim - 18, size: 6.6, font: bold, color: GRIS_TEXTO });
+        page.drawText(lineasEti[1], {
+          x: x + 4,
+          y: y + altoNecesarioEstim - 18,
+          size: 6.6,
+          font: bold,
+          color: GRIS_TEXTO,
+        });
       }
 
       const valor = String(datos[campo.id] ?? "");
       const lineasValor = ajustar(valor || "—", regular, 8, anchoReal - 10);
       const lineaUno = truncarConPuntos(lineasValor[0] ?? "—", regular, 8, anchoReal - 10);
-      page.drawText(lineaUno, { x: x + 4, y: y + (campo.tipo === "textoLargo" ? 16 : 14), size: 8, font: regular, color: valor ? NEGRO : GRIS_SUAVE });
+      page.drawText(lineaUno, {
+        x: x + 4,
+        y: y + (campo.tipo === "textoLargo" ? 16 : 14),
+        size: 8,
+        font: regular,
+        color: valor ? NEGRO : GRIS_SUAVE,
+      });
       if (campo.tipo === "textoLargo" && lineasValor.length > 1) {
         const lineaDos = truncarConPuntos(lineasValor[1], regular, 8, anchoReal - 10);
-        page.drawText(lineaDos, { x: x + 4, y: y + 4, size: 8, font: regular, color: valor ? NEGRO : GRIS_SUAVE });
+        page.drawText(lineaDos, {
+          x: x + 4,
+          y: y + 4,
+          size: 8,
+          font: regular,
+          color: valor ? NEGRO : GRIS_SUAVE,
+        });
       }
 
       y -= altoNecesarioEstim + 8;
@@ -242,23 +383,54 @@ export async function generarPdfFormato(
         const x = MARGIN + ci * anchoColumna;
         const lineaCol = ajustar(col, bold, 6.6, anchoColumna - 6).slice(0, 2);
         lineaCol.forEach((ln, li) => {
-          page.drawText(ln, { x: x + 3, y: y + altoHeader - 7 - li * 7, size: 6.6, font: bold, color: BLANCO });
+          page.drawText(ln, {
+            x: x + 3,
+            y: y + altoHeader - 7 - li * 7,
+            size: 6.6,
+            font: bold,
+            color: BLANCO,
+          });
         });
-        page.drawLine({ start: { x, y }, end: { x, y: y + altoHeader }, thickness: 0.6, color: BORDE });
+        page.drawLine({
+          start: { x, y },
+          end: { x, y: y + altoHeader },
+          thickness: 0.6,
+          color: BORDE,
+        });
       });
       y -= altoHeader;
 
       // filas de datos
       for (let fi = 0; fi < filasTabla; fi++) {
-        const filaValores: string[] = Array.isArray(datos[t.id]) ? ((datos[t.id] as string[])[fi] ?? "").split("|") : [];
-        page.drawRectangle({ x: MARGIN, y, width: usable, height: altoFila, borderColor: BORDE, borderWidth: 0.6 });
+        const filaValores: string[] = Array.isArray(datos[t.id])
+          ? ((datos[t.id] as string[])[fi] ?? "").split("|")
+          : [];
+        page.drawRectangle({
+          x: MARGIN,
+          y,
+          width: usable,
+          height: altoFila,
+          borderColor: BORDE,
+          borderWidth: 0.6,
+        });
         for (let ci = 0; ci < columnas.length; ci++) {
           const x = MARGIN + ci * anchoColumna;
           const celda = filaValores[ci] ?? "";
           const textoCelda = celda ? truncarConPuntos(celda, regular, 6.8, anchoColumna - 6) : "—";
-          page.drawText(textoCelda, { x: x + 3, y: y + altoFila - 12, size: 6.8, font: regular, color: celda ? NEGRO : GRIS_SUAVE });
+          page.drawText(textoCelda, {
+            x: x + 3,
+            y: y + altoFila - 12,
+            size: 6.8,
+            font: regular,
+            color: celda ? NEGRO : GRIS_SUAVE,
+          });
           if (ci > 0) {
-            page.drawLine({ start: { x, y }, end: { x, y: y + altoFila }, thickness: 0.6, color: BORDE });
+            page.drawLine({
+              start: { x, y },
+              end: { x, y: y + altoFila },
+              thickness: 0.6,
+              color: BORDE,
+            });
           }
         }
         y -= altoFila;
@@ -274,7 +446,13 @@ export async function generarPdfFormato(
   // ---- Declaración y firmas en bloque completo y bien contenido ----
   requerirEspacio(120);
   page.drawRectangle({ x: MARGIN, y, width: usable, height: 15, color: AZUL });
-  page.drawText("DECLARACIÓN INSTITUCIONAL", { x: MARGIN + 6, y: y + 4, size: 8, font: bold, color: BLANCO });
+  page.drawText("DECLARACIÓN INSTITUCIONAL", {
+    x: MARGIN + 6,
+    y: y + 4,
+    size: 8,
+    font: bold,
+    color: BLANCO,
+  });
   y -= 22;
 
   const declaracion =
@@ -303,7 +481,12 @@ export async function generarPdfFormato(
     const fila = Math.floor(i / colFirma);
     const x = MARGIN + col * anchoFirma;
     const yF = y - fila * 60;
-    page.drawLine({ start: { x: x + 12, y: yF }, end: { x: x + anchoFirma - 12, y: yF }, thickness: 0.8, color: NEGRO });
+    page.drawLine({
+      start: { x: x + 12, y: yF },
+      end: { x: x + anchoFirma - 12, y: yF },
+      thickness: 0.8,
+      color: NEGRO,
+    });
     const lineas = ajustar(f, bold, 7, anchoFirma - 26);
     lineas.forEach((l, li) => {
       page.drawText(l, { x: x + 12, y: yF - 12 - li * 9, size: 7, font: bold, color: AZUL_OSCURO });

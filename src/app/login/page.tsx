@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -7,7 +12,7 @@ import { FormEstado } from "@/components/form-estado";
 import { MarcaInstitucional } from "@/components/marca";
 import { loginAction } from "@/lib/actions/auth";
 import { getCurrentUser, sesionRecienCerrada } from "@/lib/auth";
-import { Icono } from "@/components/iconos";
+import Image from "next/image";
 
 export const metadata: Metadata = { title: "Acceso a la plataforma" };
 export const dynamic = "force-dynamic";
@@ -46,8 +51,9 @@ export default async function LoginPage({ searchParams }: Props) {
   const params = searchParams ? await searchParams : {};
   const googleError = params.google ? googleMensajes[params.google] : null;
   const jar = await cookies();
-  const cuenta = leerJsonCookie<CuentaGuardada>(jar.get("cbtis270_saved_account")?.value);
-  const lista = leerJsonCookie<CuentaGuardada[]>(jar.get("cbtis270_saved_accounts_list")?.value) ?? [];
+  const cuenta = leerJsonCookie<CuentaGuardada>(jar.get("jemcis_saved_account")?.value);
+  const lista =
+    leerJsonCookie<CuentaGuardada[]>(jar.get("jemcis_saved_accounts_list")?.value) ?? [];
 
   return (
     <main className="auth-wallpaper min-h-screen">
@@ -61,13 +67,11 @@ export default async function LoginPage({ searchParams }: Props) {
           <div className="max-w-2xl py-14 lg:py-8">
             <span className="auth-kicker">
               <span className="h-1.5 w-1.5 rounded-full bg-sky-200" />
-              CBTIS No. 270 · DGETI
+              JEMCIS SYSTEM · Plataforma de Logística
             </span>
             <h1 className="mt-6 text-4xl font-bold leading-[1.15] tracking-tight drop-shadow-2xl sm:text-5xl xl:text-6xl">
               Plataforma Institucional de la{" "}
-              <span className="text-sky-100">
-                Carrera Técnica en Logística
-              </span>
+              <span className="text-sky-100">Carrera Técnica en Logística</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
               Portal oficial de acceso y registro para estudiantes y personal docente del plantel.
@@ -76,9 +80,21 @@ export default async function LoginPage({ searchParams }: Props) {
 
             <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-3">
               {[
-                ["01", "Estudiantes y Docentes", "Acceso oficial con correo verificado y vinculación de grupo."],
-                ["02", "Submódulos y Aulas", "Control de actividades, formatos y prácticas de almacén."],
-                ["03", "Control Escolar", "Asignación en grupos E y F, turnos matutino y vespertino."],
+                [
+                  "01",
+                  "Estudiantes y Docentes",
+                  "Acceso oficial con correo verificado y vinculación de grupo.",
+                ],
+                [
+                  "02",
+                  "Submódulos y Aulas",
+                  "Control de actividades, formatos y prácticas de almacén.",
+                ],
+                [
+                  "03",
+                  "Control Escolar",
+                  "Asignación en grupos E y F, turnos matutino y vespertino.",
+                ],
               ].map(([num, titulo, desc]) => (
                 <div key={num} className="auth-dark-card rounded-2xl p-4">
                   <p className="text-xs font-bold text-sky-200">{num}</p>
@@ -90,7 +106,7 @@ export default async function LoginPage({ searchParams }: Props) {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-5 text-[11px] text-white/55">
-            <span>CBTIS No. 270 · Carrera Técnica en Logística</span>
+            <span>JEMCIS SYSTEM · Carrera Técnica en Logística</span>
             <span>Entorno protegido · Sesiones cifradas</span>
           </div>
         </section>
@@ -109,9 +125,13 @@ export default async function LoginPage({ searchParams }: Props) {
                   Ingresa con tu cuenta registrada o solicita tu código de acceso institucional.
                 </p>
               </div>
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-xl shadow-sm ring-1 ring-slate-200">
-                <Icono nombre="candado" tamano={22} />
-              </div>
+              <Image
+                src="/marca/emblema-cubo.png"
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 shrink-0 rounded-2xl shadow-sm ring-1 ring-slate-200"
+              />
             </div>
 
             <div className="auth-rule my-6" />
@@ -126,16 +146,15 @@ export default async function LoginPage({ searchParams }: Props) {
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-bold text-slate-800">Acceso con código OTP</p>
-                  <p className="mt-0.5 text-xs text-slate-500">Código enviado únicamente a tu correo</p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Código enviado únicamente a tu correo
+                  </p>
                 </div>
                 <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-700">
                   Recomendado
                 </span>
               </div>
-              <AccesoGoogle
-                savedAccountServer={cuenta}
-                serverSavedAccounts={lista}
-              />
+              <AccesoGoogle savedAccountServer={cuenta} serverSavedAccounts={lista} />
             </div>
 
             <div className="my-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
@@ -144,11 +163,18 @@ export default async function LoginPage({ searchParams }: Props) {
               <span className="h-px flex-1 bg-slate-200" />
             </div>
 
-            <FormEstado action={loginAction} submitLabel="Ingresar a la plataforma" pendienteTexto="Validando acceso...">
+            <FormEstado
+              action={loginAction}
+              submitLabel="Ingresar a la plataforma"
+              pendienteTexto="Validando acceso..."
+            >
               <div>
-              <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-slate-700">
-                Correo electrónico
-              </label>
+                <label
+                  htmlFor="email"
+                  className="mb-1.5 block text-sm font-semibold text-slate-700"
+                >
+                  Correo electrónico
+                </label>
                 <input
                   id="email"
                   name="email"
@@ -161,9 +187,12 @@ export default async function LoginPage({ searchParams }: Props) {
                 />
               </div>
               <div>
-              <label htmlFor="password" className="mb-1.5 block text-sm font-semibold text-slate-700">
-                Contraseña
-              </label>
+                <label
+                  htmlFor="password"
+                  className="mb-1.5 block text-sm font-semibold text-slate-700"
+                >
+                  Contraseña
+                </label>
                 <input
                   id="password"
                   name="password"
@@ -177,7 +206,10 @@ export default async function LoginPage({ searchParams }: Props) {
             </FormEstado>
 
             <p className="mt-4 text-center text-sm">
-              <Link href="/recuperar" className="font-semibold text-slate-500 hover:text-inst-700 hover:underline">
+              <Link
+                href="/recuperar"
+                className="font-semibold text-slate-500 hover:text-inst-700 hover:underline"
+              >
                 ¿Olvidaste tu contraseña?
               </Link>
             </p>

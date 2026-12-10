@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,8 +32,18 @@ const PARCIALES = [1, 2, 3];
 function fechaLarga() {
   const d = new Date();
   const meses = [
-    "enero", "febrero", "marzo", "abril", "mayo", "junio",
-    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre",
   ];
   return `Ciudad Juárez, Chihuahua, a ${d.getDate()} de ${meses[d.getMonth()]} de ${d.getFullYear()}`;
 }
@@ -57,7 +72,7 @@ export default async function ConcentradoImprimible({ searchParams }: Props) {
       .map((a) => datos.notas.get(`${studentId}|${a.id}`))
       .filter((n): n is number => typeof n === "number");
     if (notas.length === 0) return null;
-    return Math.round((notas.reduce((a, b) => a + b, 0) / notas.length) / 10 * 10) / 10;
+    return Math.round((notas.reduce((a, b) => a + b, 0) / notas.length / 10) * 10) / 10;
   };
 
   return (
@@ -83,13 +98,24 @@ export default async function ConcentradoImprimible({ searchParams }: Props) {
         </header>
 
         <div className="mt-3 grid grid-cols-2 gap-x-8 gap-y-1 text-[11px] sm:grid-cols-4">
-          <p><span className="font-bold">Aula:</span> {fila.curso.aula ?? fila.curso.clave}</p>
-          <p><span className="font-bold">Semestre y grupo:</span> {fila.curso.semestre}° {fila.curso.grupo}</p>
-          <p><span className="font-bold">Turno:</span> {fila.curso.turno}</p>
-          <p><span className="font-bold">Docente:</span> {fila.docente}</p>
+          <p>
+            <span className="font-bold">Aula:</span> {fila.curso.aula ?? fila.curso.clave}
+          </p>
+          <p>
+            <span className="font-bold">Semestre y grupo:</span> {fila.curso.semestre}°{" "}
+            {fila.curso.grupo}
+          </p>
+          <p>
+            <span className="font-bold">Turno:</span> {fila.curso.turno}
+          </p>
+          <p>
+            <span className="font-bold">Docente:</span> {fila.docente}
+          </p>
           <p className="col-span-2 sm:col-span-4">
             <span className="font-bold">Módulo:</span>{" "}
-            {fila.curso.modulo ? `${fila.curso.modulo} · ${NOMBRE_MODULO[fila.curso.modulo]}` : fila.curso.nombre}
+            {fila.curso.modulo
+              ? `${fila.curso.modulo} · ${NOMBRE_MODULO[fila.curso.modulo]}`
+              : fila.curso.nombre}
           </p>
         </div>
 
@@ -97,8 +123,12 @@ export default async function ConcentradoImprimible({ searchParams }: Props) {
           <thead>
             <tr>
               <th className="border border-slate-400 bg-slate-100 px-1 py-1 text-left">#</th>
-              <th className="border border-slate-400 bg-slate-100 px-1 py-1 text-left">Matrícula</th>
-              <th className="border border-slate-400 bg-slate-100 px-1 py-1 text-left">Nombre del alumno</th>
+              <th className="border border-slate-400 bg-slate-100 px-1 py-1 text-left">
+                Matrícula
+              </th>
+              <th className="border border-slate-400 bg-slate-100 px-1 py-1 text-left">
+                Nombre del alumno
+              </th>
               {PARCIALES.map((p) => (
                 <th key={p} className="border border-slate-400 bg-slate-100 px-1 py-1 text-center">
                   Parcial {p}
@@ -115,7 +145,10 @@ export default async function ConcentradoImprimible({ searchParams }: Props) {
                 <td className="border border-slate-400 px-1 py-1">{al.matricula ?? ""}</td>
                 <td className="border border-slate-400 px-1 py-1">{al.nombre}</td>
                 {PARCIALES.map((p) => (
-                  <td key={p} className="border border-slate-400 px-1 py-1 text-center font-semibold">
+                  <td
+                    key={p}
+                    className="border border-slate-400 px-1 py-1 text-center font-semibold"
+                  >
                     {promedio(al.id, p) ?? ""}
                   </td>
                 ))}
@@ -127,7 +160,10 @@ export default async function ConcentradoImprimible({ searchParams }: Props) {
             ))}
             {datos.alumnos.length === 0 ? (
               <tr>
-                <td colSpan={8} className="border border-slate-400 px-2 py-6 text-center text-slate-500">
+                <td
+                  colSpan={8}
+                  className="border border-slate-400 px-2 py-6 text-center text-slate-500"
+                >
                   Sin alumnos registrados en esta aula.
                 </td>
               </tr>

@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import ExcelJS from "exceljs";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -18,8 +23,8 @@ const INST = {
   correo: "contacto@cbtis270.edu.mx",
   web: "www.cbtis270.edu.mx",
   dependencia: "SEP · DGETI · DGPT",
-  plataforma: "Plataforma Institucional de Logística · CBTIS 270",
-  url: "https://cbtis270.edu.mx",
+  plataforma: "JEMCIS SYSTEM · Plataforma de Logística",
+  url: "https://jemcis.edu.mx",
 };
 
 const AZUL = "FF1D5BD5";
@@ -82,7 +87,7 @@ function pieFirmas(ws, filaInicio, anchoTotal, etiquetas) {
   ws.mergeCells(fila, 1, fila, anchoTotal);
   const nota = ws.getCell(fila, 1);
   nota.value =
-    "Este documento es un formato académico institucional generado por la Plataforma de Logística del CBTIS No. 270. " +
+    "Este documento es un formato académico institucional generado por la JEMCIS SYSTEM. " +
     "Su uso es exclusivamente didáctico dentro del módulo correspondiente.";
   nota.font = { size: 8, italic: true, color: { argb: "FF64748B" } };
   nota.alignment = { horizontal: "center", wrapText: true };
@@ -144,8 +149,20 @@ async function kardex() {
 
   const encFila = 13;
   filaEncabezados(ws, encFila, [
-    "#", "FECHA", "DOC. / REF.", "CONCEPTO / MOVIMIENTO", "TIPO", "ENTRADAS", "SALIDAS",
-    "EXISTENCIA", "P. UNIT. ENT.", "P. UNIT. SAL.", "PROMEDIO", "IMPORTE", "SALDO", "OBSERVACIONES",
+    "#",
+    "FECHA",
+    "DOC. / REF.",
+    "CONCEPTO / MOVIMIENTO",
+    "TIPO",
+    "ENTRADAS",
+    "SALIDAS",
+    "EXISTENCIA",
+    "P. UNIT. ENT.",
+    "P. UNIT. SAL.",
+    "PROMEDIO",
+    "IMPORTE",
+    "SALDO",
+    "OBSERVACIONES",
   ]);
 
   const movimientos = [
@@ -175,9 +192,20 @@ async function kardex() {
     else saldo -= cant * pu;
 
     row.values = [
-      i + 1, m[0], m[1], m[2], m[3],
-      esEntrada ? cant : "", esEntrada ? "" : cant,
-      existencia, esEntrada ? pu : "", esEntrada ? "" : pu, "", "", Number(saldo.toFixed(2)), m[7],
+      i + 1,
+      m[0],
+      m[1],
+      m[2],
+      m[3],
+      esEntrada ? cant : "",
+      esEntrada ? "" : cant,
+      existencia,
+      esEntrada ? pu : "",
+      esEntrada ? "" : pu,
+      "",
+      "",
+      Number(saldo.toFixed(2)),
+      m[7],
     ];
     row.alignment = { horizontal: "center", vertical: "middle" };
     row.font = { size: 9 };
@@ -233,10 +261,13 @@ async function kardex() {
   });
 
   pieFirmas(ws, fi, anchos.length, [
-    "ALUMNO QUE ELABORA", "DOCENTE RESPONSABLE", "JEFE DE ALMACÉN", "CONTROL ESCOLAR CBTIS 270",
+    "ALUMNO QUE ELABORA",
+    "DOCENTE RESPONSABLE",
+    "JEFE DE ALMACÉN",
+    "CONTROL ESCOLAR CBTIS 270",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-01_Kardex-de-Control-de-Existencias_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-01_Kardex-de-Control-de-Existencias_JEMCIS.xlsx`);
 }
 
 /* ============================================================
@@ -274,19 +305,50 @@ async function ordenCompra() {
 
   const encFila = 13;
   filaEncabezados(ws, encFila, [
-    "#", "CLAVE / SKU", "DESCRIPCIÓN DEL BIEN O SERVICIO", "UNIDAD", "CANTIDAD",
-    "P. UNITARIO", "DESCUENTO %", "IMPORTE", "OBSERVACIONES",
+    "#",
+    "CLAVE / SKU",
+    "DESCRIPCIÓN DEL BIEN O SERVICIO",
+    "UNIDAD",
+    "CANTIDAD",
+    "P. UNITARIO",
+    "DESCUENTO %",
+    "IMPORTE",
+    "OBSERVACIONES",
   ]);
 
   const partidas = [
-    ["MAT-ALM-1001", "Tarima de madera estándar 1.00 x 1.20 m", "PIEZA", 40, 385.0, 0, "Grado industrial"],
-    ["MAT-ALM-1002", "Cinta de emplayado plástico 500 m", "ROLO", 12, 148.5, 5, "Transparente 20 micras"],
+    [
+      "MAT-ALM-1001",
+      "Tarima de madera estándar 1.00 x 1.20 m",
+      "PIEZA",
+      40,
+      385.0,
+      0,
+      "Grado industrial",
+    ],
+    [
+      "MAT-ALM-1002",
+      "Cinta de emplayado plástico 500 m",
+      "ROLO",
+      12,
+      148.5,
+      5,
+      "Transparente 20 micras",
+    ],
     ["MAT-TRN-2001", "Banda de sujeción poliéster 5 t", "PIEZA", 8, 412.0, 0, "Con catraca"],
     ["MAT-SEG-3001", "Chaleco reflejante talla estándar", "PIEZA", 30, 96.0, 10, "Certificado NOM"],
     ["MAT-SEG-3002", "Calzado con casquillo talla 27", "PAR", 30, 689.0, 0, "Punta de acero"],
     ["MAT-EMP-4001", "Caja de cartón corrugado 40x30x30", "PIEZA", 200, 22.5, 0, "Doble pared"],
     ["MAT-ALM-1003", "Etiqueta térmica código de barras", "MILLAR", 3, 320.0, 0, "4x6 pulgadas"],
-    ["SER-CAP-5001", "Servicio de capacitación en manejo de montacargas", "HORA", 8, 850.0, 0, "Instructor certificado STPS"],
+    [
+      "SER-CAP-5001",
+      "Servicio de capacitación en manejo de montacargas",
+      "HORA",
+      8,
+      850.0,
+      0,
+      "Instructor certificado STPS",
+    ],
   ];
 
   partidas.forEach((p, i) => {
@@ -333,17 +395,24 @@ async function ordenCompra() {
     ws.getCell(rf, 8).font = { bold: true, size: esTotal ? 12 : 10 };
     if (esTotal) {
       for (let c = 6; c <= 8; c++) {
-        ws.getCell(rf, c).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFDBEEFE" } };
+        ws.getCell(rf, c).fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: "FFDBEEFE" },
+        };
       }
     }
     rf++;
   });
 
   pieFirmas(ws, rf + 1, anchos.length, [
-    "SOLICITANTE", "JEFE DE COMPRAS", "AUTORIZA DIRECCIÓN", "PROVEEDOR",
+    "SOLICITANTE",
+    "JEFE DE COMPRAS",
+    "AUTORIZA DIRECCIÓN",
+    "PROVEEDOR",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-02_Orden-de-Compra_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-02_Orden-de-Compra_JEMCIS.xlsx`);
 }
 
 /* ============================================================
@@ -361,7 +430,12 @@ async function cartaPorte() {
   const datos = [
     ["CFDI RELACIONADO (UUID):", "", "TIPO DE TRANSPORTE:", "Carretero Federal"],
     ["RÉGIMEN ADUANERO:", "Definitivo", "VÍA DE ENTRADA/SALIDA:", "Aérea"],
-    ["ORIGEN:", "Almacén Escuela CBTIS 270, Ciudad Juárez, Chih.", "DESTINO:", "CEDIS Regional, Chihuahua, Chih."],
+    [
+      "ORIGEN:",
+      "Almacén Escuela CBTIS 270, Ciudad Juárez, Chih.",
+      "DESTINO:",
+      "CEDIS Regional, Chihuahua, Chih.",
+    ],
     ["DISTANCIA TOTAL (KM):", "", "FECHA Y HORA SALIDA:", ""],
   ];
   datos.forEach((d) => {
@@ -377,27 +451,162 @@ async function cartaPorte() {
   });
 
   const enc1 = 11;
-  filaEncabezados(ws, enc1, ["#", "CAMPO DEL COMPLEMENTO", "DESCRIPCIÓN / QUÉ SE CAPTURA", "OBLIGATORIO", "CATÁLOGO SAT", "EJEMPLO", "ERROR COMÚN", "OBSERVACIONES"]);
+  filaEncabezados(ws, enc1, [
+    "#",
+    "CAMPO DEL COMPLEMENTO",
+    "DESCRIPCIÓN / QUÉ SE CAPTURA",
+    "OBLIGATORIO",
+    "CATÁLOGO SAT",
+    "EJEMPLO",
+    "ERROR COMÚN",
+    "OBSERVACIONES",
+  ]);
 
   const guia = [
-    ["TranspInternac", "Indica si el traslado es internacional", "Sí", "c_TipoDeServicio", "No", "Olvidar marcarlo cuando cruza la frontera"],
-    ["EntradaSalidaMerc", "Entrada o salida de mercancía al país", "Sí", "c_TipoDeServicio", "Salida", "Confundir con tipo de CFDI"],
-    ["ViaEntradaSalida", "Medio por el que entra o sale la mercancía", "Sí", "c_ViaEntradaSalida", "Carretera", "Dejar el catálogo vacío"],
-    ["TotalDistRec", "Distancia total recorrida en kilómetros", "Sí", "—", "345", "Redondear o estimar sin sustento"],
-    ["UVI / Ubicación origen", "Domicilio del punto de carga", "Sí", "c_CodigoPostal", "32575", "Usar un CP distinto al domicilio fiscal"],
-    ["FechaHoraSalida", "Momento exacto de salida de la unidad", "Sí", "—", "2026-03-05T08:00:00", "Capturar fecha posterior al timbrado"],
-    ["RFC Transportista", "RFC de la empresa de transporte", "Sí", "—", "ABC120456XYZ", "Capturar el nombre en lugar del RFC"],
-    ["NumLicencia", "Licencia federal del operador", "Sí", "—", "LF-784512", "Omitir licencia de particular"],
-    ["TipoPermiso", "Tipo de permiso SCT vigente", "Sí", "c_TipoPermiso", "TPAF01", "Capturar permiso vencido"],
-    ["PlacaVM", "Placa del vehículo motor", "Sí", "—", "JX-45-782", "No coincidir con la tarjeta de circulación"],
-    ["ConfigVehicular", "Configuración de la unidad de arrastre", "Sí", "c_ConfigVehicular", "C2", "Confundir remolque con vehículo motor"],
-    ["PesoBrutoTotal", "Peso bruto vehicular combinado (kg)", "Sí", "—", "24500", "Poner sólo el peso de la carga"],
-    ["Mercancia BienesTransp", "Clave de producto de cada mercancía", "Sí", "c_ClaveProdServ", "78101800", "Usar descripción libre sin clave SAT"],
-    ["Cantidad / ClaveUnidad", "Cantidad y unidad de medida", "Sí", "c_ClaveUnidad", "H87", "No coincidir con el CFDI origen"],
-    ["ValorMercancia", "Valor económico declarado de la mercancía", "Sí", "—", "45800.00", "Poner valor inferior al facturado"],
-    ["PesoEnKg", "Peso de la mercancía en kilogramos", "Sí", "—", "1250", "Confundir kilogramos con toneladas"],
-    ["FiguraTransporte", "Datos del operador (fig. de transporte)", "Sí", "c_TipoFigura", "01 Operador", "Omitir el tipo de figura"],
-    ["Ubicación destino", "Domicilio del punto de descarga", "Sí", "c_CodigoPostal", "31000", "Invertir origen con destino"],
+    [
+      "TranspInternac",
+      "Indica si el traslado es internacional",
+      "Sí",
+      "c_TipoDeServicio",
+      "No",
+      "Olvidar marcarlo cuando cruza la frontera",
+    ],
+    [
+      "EntradaSalidaMerc",
+      "Entrada o salida de mercancía al país",
+      "Sí",
+      "c_TipoDeServicio",
+      "Salida",
+      "Confundir con tipo de CFDI",
+    ],
+    [
+      "ViaEntradaSalida",
+      "Medio por el que entra o sale la mercancía",
+      "Sí",
+      "c_ViaEntradaSalida",
+      "Carretera",
+      "Dejar el catálogo vacío",
+    ],
+    [
+      "TotalDistRec",
+      "Distancia total recorrida en kilómetros",
+      "Sí",
+      "—",
+      "345",
+      "Redondear o estimar sin sustento",
+    ],
+    [
+      "UVI / Ubicación origen",
+      "Domicilio del punto de carga",
+      "Sí",
+      "c_CodigoPostal",
+      "32575",
+      "Usar un CP distinto al domicilio fiscal",
+    ],
+    [
+      "FechaHoraSalida",
+      "Momento exacto de salida de la unidad",
+      "Sí",
+      "—",
+      "2026-03-05T08:00:00",
+      "Capturar fecha posterior al timbrado",
+    ],
+    [
+      "RFC Transportista",
+      "RFC de la empresa de transporte",
+      "Sí",
+      "—",
+      "ABC120456XYZ",
+      "Capturar el nombre en lugar del RFC",
+    ],
+    [
+      "NumLicencia",
+      "Licencia federal del operador",
+      "Sí",
+      "—",
+      "LF-784512",
+      "Omitir licencia de particular",
+    ],
+    [
+      "TipoPermiso",
+      "Tipo de permiso SCT vigente",
+      "Sí",
+      "c_TipoPermiso",
+      "TPAF01",
+      "Capturar permiso vencido",
+    ],
+    [
+      "PlacaVM",
+      "Placa del vehículo motor",
+      "Sí",
+      "—",
+      "JX-45-782",
+      "No coincidir con la tarjeta de circulación",
+    ],
+    [
+      "ConfigVehicular",
+      "Configuración de la unidad de arrastre",
+      "Sí",
+      "c_ConfigVehicular",
+      "C2",
+      "Confundir remolque con vehículo motor",
+    ],
+    [
+      "PesoBrutoTotal",
+      "Peso bruto vehicular combinado (kg)",
+      "Sí",
+      "—",
+      "24500",
+      "Poner sólo el peso de la carga",
+    ],
+    [
+      "Mercancia BienesTransp",
+      "Clave de producto de cada mercancía",
+      "Sí",
+      "c_ClaveProdServ",
+      "78101800",
+      "Usar descripción libre sin clave SAT",
+    ],
+    [
+      "Cantidad / ClaveUnidad",
+      "Cantidad y unidad de medida",
+      "Sí",
+      "c_ClaveUnidad",
+      "H87",
+      "No coincidir con el CFDI origen",
+    ],
+    [
+      "ValorMercancia",
+      "Valor económico declarado de la mercancía",
+      "Sí",
+      "—",
+      "45800.00",
+      "Poner valor inferior al facturado",
+    ],
+    [
+      "PesoEnKg",
+      "Peso de la mercancía en kilogramos",
+      "Sí",
+      "—",
+      "1250",
+      "Confundir kilogramos con toneladas",
+    ],
+    [
+      "FiguraTransporte",
+      "Datos del operador (fig. de transporte)",
+      "Sí",
+      "c_TipoFigura",
+      "01 Operador",
+      "Omitir el tipo de figura",
+    ],
+    [
+      "Ubicación destino",
+      "Domicilio del punto de descarga",
+      "Sí",
+      "c_CodigoPostal",
+      "31000",
+      "Invertir origen con destino",
+    ],
   ];
 
   guia.forEach((g, i) => {
@@ -442,10 +651,13 @@ async function cartaPorte() {
   });
 
   pieFirmas(ws, fi, anchos.length, [
-    "OPERADOR", "COORDINADOR DE TRÁFICO", "DOCENTE RESPONSABLE", "ALUMNO QUE ELABORA",
+    "OPERADOR",
+    "COORDINADOR DE TRÁFICO",
+    "DOCENTE RESPONSABLE",
+    "ALUMNO QUE ELABORA",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-03_Carta-Porte-Guia-de-Llenado_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-03_Carta-Porte-Guia-de-Llenado_JEMCIS.xlsx`);
 }
 
 /* ============================================================
@@ -481,7 +693,13 @@ async function costeoFletes() {
   });
 
   const encFila = 11;
-  filaEncabezados(ws, encFila, ["#", "CONCEPTO DE COSTO", "CANTIDAD", "COSTO UNITARIO", "NOTAS / SUPUESTOS"]);
+  filaEncabezados(ws, encFila, [
+    "#",
+    "CONCEPTO DE COSTO",
+    "CANTIDAD",
+    "COSTO UNITARIO",
+    "NOTAS / SUPUESTOS",
+  ]);
 
   const conceptos = [
     ["Diésel", "litros", 315.0, "Distancia total ÷ rendimiento"],
@@ -541,7 +759,10 @@ async function costeoFletes() {
   });
 
   pieFirmas(ws, fi, anchos.length, [
-    "ALUMNO QUE ELABORA", "DOCENTE RESPONSABLE", "COORDINADOR DE TRÁFICO", "CONTROL ESCOLAR CBTIS 270",
+    "ALUMNO QUE ELABORA",
+    "DOCENTE RESPONSABLE",
+    "COORDINADOR DE TRÁFICO",
+    "CONTROL ESCOLAR CBTIS 270",
   ]);
 
   /* Hoja 2: comparativo de rutas */
@@ -551,7 +772,14 @@ async function costeoFletes() {
   encabezadoHoja(ws2, "COMPARATIVO DE ALTERNATIVAS DE RUTA", "FOR-LOG-04 (Anexo A)", a2.length);
 
   filaEncabezados(ws2, 6, [
-    "#", "RUTA", "KM", "DIÉSEL (L)", "COSTO DIRECTO", "COSTO TOTAL", "PRECIO VENTA", "COSTO POR TONELADA",
+    "#",
+    "RUTA",
+    "KM",
+    "DIÉSEL (L)",
+    "COSTO DIRECTO",
+    "COSTO TOTAL",
+    "PRECIO VENTA",
+    "COSTO POR TONELADA",
   ]);
 
   const rutas = [
@@ -578,10 +806,13 @@ async function costeoFletes() {
   });
 
   pieFirmas(ws2, 7 + rutas.length + 2, a2.length, [
-    "ALUMNO QUE ELABORA", "DOCENTE RESPONSABLE", "CONTROL ESCOLAR CBTIS 270", "DGETI",
+    "ALUMNO QUE ELABORA",
+    "DOCENTE RESPONSABLE",
+    "CONTROL ESCOLAR CBTIS 270",
+    "DGETI",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-04_Costeo-de-Fletes-y-Rutas_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-04_Costeo-de-Fletes-y-Rutas_JEMCIS.xlsx`);
 }
 
 /* ============================================================
@@ -593,7 +824,12 @@ async function pedimento() {
   const ws = wb.addWorksheet("Pedimento A1", { views: [{ state: "frozen", ySplit: 9 }] });
   const anchos = [6, 30, 20, 16, 16, 40];
   ws.columns = anchos.map((w) => ({ width: w }));
-  encabezadoHoja(ws, "PEDIMENTO ADUANAL DE IMPORTACIÓN · REGIMEN DEFINITIVO A1", "FOR-LOG-05", anchos.length);
+  encabezadoHoja(
+    ws,
+    "PEDIMENTO ADUANAL DE IMPORTACIÓN · REGIMEN DEFINITIVO A1",
+    "FOR-LOG-05",
+    anchos.length,
+  );
 
   let f = 6;
   const encabezado = [
@@ -621,11 +857,22 @@ async function pedimento() {
 
   const encFila = f + 1;
   filaEncabezados(ws, encFila, [
-    "#", "FRACCIÓN ARANCELARIA (TIGIE)", "DESCRIPCIÓN DE LA MERCANCÍA", "UMT", "CANTIDAD UMT", "VALOR EN ADUANA (USD)",
+    "#",
+    "FRACCIÓN ARANCELARIA (TIGIE)",
+    "DESCRIPCIÓN DE LA MERCANCÍA",
+    "UMT",
+    "CANTIDAD UMT",
+    "VALOR EN ADUANA (USD)",
   ]);
 
   const fracciones = [
-    ["8471.30.01", "Máquinas automáticas para tratamiento de datos portátiles", "PIEZA", 50, 18500.0],
+    [
+      "8471.30.01",
+      "Máquinas automáticas para tratamiento de datos portátiles",
+      "PIEZA",
+      50,
+      18500.0,
+    ],
     ["8504.40.02", "Convertidores estáticos de energía eléctrica", "PIEZA", 120, 24600.0],
     ["8536.69.01", "Interruptores, conmutadores y seccionadores", "PIEZA", 300, 9800.0],
     ["3923.30.01", "Envases plásticos para transporte de mercancías", "KILOGRAMO", 850, 4200.0],
@@ -682,7 +929,11 @@ async function pedimento() {
     const esFinal = i === contribuciones.length - 1;
     ws.mergeCells(rf, 1, rf, 3);
     ws.getCell(rf, 1).value = k;
-    ws.getCell(rf, 1).font = { bold: true, size: 10, color: esFinal ? { argb: "FFFFFFFF" } : { argb: "FF17295A" } };
+    ws.getCell(rf, 1).font = {
+      bold: true,
+      size: 10,
+      color: esFinal ? { argb: "FFFFFFFF" } : { argb: "FF17295A" },
+    };
     ws.getCell(rf, 1).alignment = { horizontal: "right" };
     ws.mergeCells(rf, 4, rf, 6);
     const c = ws.getCell(rf, 4);
@@ -691,7 +942,11 @@ async function pedimento() {
     c.font = { bold: true, size: esFinal ? 12 : 10 };
     if (esFinal) {
       for (let cc = 1; cc <= 6; cc++) {
-        ws.getCell(rf, cc).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFDBEEFE" } };
+        ws.getCell(rf, cc).fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: "FFDBEEFE" },
+        };
         ws.getCell(rf, cc).font = { bold: true, size: 11, color: { argb: "FF17295A" } };
       }
     }
@@ -724,10 +979,13 @@ async function pedimento() {
   });
 
   pieFirmas(ws, fi, 6, [
-    "AGENTE ADUANAL", "IMPORTADOR", "ALUMNO QUE ELABORA", "DOCENTE RESPONSABLE",
+    "AGENTE ADUANAL",
+    "IMPORTADOR",
+    "ALUMNO QUE ELABORA",
+    "DOCENTE RESPONSABLE",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-05_Pedimento-Aduanal-A1_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-05_Pedimento-Aduanal-A1_JEMCIS.xlsx`);
 }
 
 /* ============================================================
@@ -739,7 +997,12 @@ async function checklistMontacargas() {
   const ws = wb.addWorksheet("Checklist Montacargas", { views: [{ state: "frozen", ySplit: 9 }] });
   const anchos = [6, 30, 52, 12, 12, 14, 20];
   ws.columns = anchos.map((w) => ({ width: w }));
-  encabezadoHoja(ws, "CHECKLIST PRE-OPERACIONAL DE MONTACARGAS Y SEGURIDAD", "FOR-LOG-06", anchos.length);
+  encabezadoHoja(
+    ws,
+    "CHECKLIST PRE-OPERACIONAL DE MONTACARGAS Y SEGURIDAD",
+    "FOR-LOG-06",
+    anchos.length,
+  );
 
   let f = 6;
   const datos = [
@@ -763,7 +1026,13 @@ async function checklistMontacargas() {
 
   const encFila = 12;
   filaEncabezados(ws, encFila, [
-    "#", "SISTEMA / COMPONENTE", "PUNTO DE VERIFICACIÓN", "CUMPLE", "NO CUMPLE", "N/A", "OBSERVACIONES",
+    "#",
+    "SISTEMA / COMPONENTE",
+    "PUNTO DE VERIFICACIÓN",
+    "CUMPLE",
+    "NO CUMPLE",
+    "N/A",
+    "OBSERVACIONES",
   ]);
 
   const puntos = [
@@ -839,10 +1108,13 @@ async function checklistMontacargas() {
   });
 
   pieFirmas(ws, fi, anchos.length, [
-    "OPERADOR / ALUMNO", "DOCENTE RESPONSABLE", "JEFE DE ALMACÉN", "COORDINACIÓN DE LOGÍSTICA",
+    "OPERADOR / ALUMNO",
+    "DOCENTE RESPONSABLE",
+    "JEFE DE ALMACÉN",
+    "COORDINACIÓN DE LOGÍSTICA",
   ]);
 
-  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-06_Checklist-Montacargas-y-Seguridad_CBTIS270.xlsx`);
+  await wb.xlsx.writeFile(`${OUT}/FOR-LOG-06_Checklist-Montacargas-y-Seguridad_JEMCIS.xlsx`);
 }
 
 /* ============================================================ */

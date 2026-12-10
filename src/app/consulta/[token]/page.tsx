@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Icono } from "@/components/iconos";
@@ -18,9 +23,17 @@ function Encabezado() {
   return (
     <header className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
       <div className="flex items-center gap-3">
-        <Image src="/images/logo-cbtis270.png" alt="CBTIS No. 270" width={44} height={44} className="h-11 w-11 rounded-xl object-contain" />
+        <Image
+          src="/images/logo-cbtis270.png"
+          alt="CBTIS No. 270"
+          width={44}
+          height={44}
+          className="h-11 w-11 rounded-xl object-contain"
+        />
         <div>
-          <p className="text-[11px] font-black uppercase tracking-widest text-inst-700">CBTIS No. 270</p>
+          <p className="text-[11px] font-black uppercase tracking-widest text-inst-700">
+            CBTIS No. 270
+          </p>
           <p className="text-sm font-bold text-slate-800">Consulta para tutores · Logística</p>
         </div>
       </div>
@@ -51,7 +64,7 @@ function EnlaceInvalido() {
         </div>
       </div>
       <p className="mt-6 text-xs text-slate-400">
-        Plataforma institucional de la Carrera Técnica en Logística · CBTIS No. 270
+        Plataforma institucional JEMCIS SYSTEM · Carrera Técnica en Logística
       </p>
     </main>
   );
@@ -78,8 +91,10 @@ export default async function ConsultaTutorPage({ params }: Props) {
             </p>
             <h1 className="mt-1 text-2xl font-black text-slate-900">{data.alumno.nombre}</h1>
             <p className="mt-1 text-sm text-slate-500">
-              Matrícula {data.alumno.matricula ?? "pendiente"} · {data.alumno.semestre ?? "—"}° semestre
-              {data.alumno.grupo ? ` · Grupo ${data.alumno.grupo}` : ""} · {data.alumno.turno ?? "Turno pendiente"}
+              Matrícula {data.alumno.matricula ?? "pendiente"} · {data.alumno.semestre ?? "—"}°
+              semestre
+              {data.alumno.grupo ? ` · Grupo ${data.alumno.grupo}` : ""} ·{" "}
+              {data.alumno.turno ?? "Turno pendiente"}
             </p>
             <p className="mt-0.5 text-sm text-slate-500">
               Docente encargado:{" "}
@@ -95,7 +110,9 @@ export default async function ConsultaTutorPage({ params }: Props) {
       {/* Indicadores */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-[11px] font-black uppercase tracking-wide text-slate-400">Asistencia</p>
+          <p className="text-[11px] font-black uppercase tracking-wide text-slate-400">
+            Asistencia
+          </p>
           <p className="mt-1 text-3xl font-black text-inst-700">
             {data.asistencia.porcentaje === null ? "—" : `${data.asistencia.porcentaje}%`}
           </p>
@@ -130,13 +147,19 @@ export default async function ConsultaTutorPage({ params }: Props) {
           <p className="text-[11px] font-black uppercase tracking-wide text-slate-500">Semáforo</p>
           <p
             className={`mt-1 text-2xl font-black ${
-              riesgo === "alto" ? "text-rose-700" : riesgo === "medio" ? "text-amber-700" : "text-emerald-700"
+              riesgo === "alto"
+                ? "text-rose-700"
+                : riesgo === "medio"
+                  ? "text-amber-700"
+                  : "text-emerald-700"
             }`}
           >
             {riesgo === "alto" ? "Atención" : riesgo === "medio" ? "Seguimiento" : "Al corriente"}
           </p>
           <p className="mt-0.5 text-xs text-slate-600">
-            {data.motivosRiesgo.length > 0 ? data.motivosRiesgo.join(" · ") : "Sin alertas por ahora"}
+            {data.motivosRiesgo.length > 0
+              ? data.motivosRiesgo.join(" · ")
+              : "Sin alertas por ahora"}
           </p>
         </div>
       </section>
@@ -167,10 +190,16 @@ export default async function ConsultaTutorPage({ params }: Props) {
                   <tr key={aula.cursoId} className="border-b border-slate-100">
                     <td className="py-2 pr-3 text-xs font-bold text-slate-800">{aula.curso}</td>
                     <td className="py-2 pr-3 text-xs text-slate-500">{aula.docente}</td>
-                    <td className="py-2 pr-2 text-center text-xs text-emerald-700">{aula.presentes}</td>
-                    <td className="py-2 pr-2 text-center text-xs text-amber-700">{aula.retardos}</td>
+                    <td className="py-2 pr-2 text-center text-xs text-emerald-700">
+                      {aula.presentes}
+                    </td>
+                    <td className="py-2 pr-2 text-center text-xs text-amber-700">
+                      {aula.retardos}
+                    </td>
                     <td className="py-2 pr-2 text-center text-xs text-rose-700">{aula.faltas}</td>
-                    <td className="py-2 pr-2 text-center text-xs text-sky-700">{aula.justificados}</td>
+                    <td className="py-2 pr-2 text-center text-xs text-sky-700">
+                      {aula.justificados}
+                    </td>
                     <td className="py-2 text-center text-xs font-black text-slate-800">
                       {aula.porcentaje === null ? "—" : `${aula.porcentaje}%`}
                     </td>
@@ -188,7 +217,10 @@ export default async function ConsultaTutorPage({ params }: Props) {
       {/* Promedio por parcial */}
       <section className="grid gap-3 sm:grid-cols-3">
         {data.parciales.map((parcial) => (
-          <div key={parcial.parcial} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div
+            key={parcial.parcial}
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+          >
             <p className="text-[11px] font-black uppercase tracking-wide text-slate-400">
               {parcial.parcial}° parcial
             </p>

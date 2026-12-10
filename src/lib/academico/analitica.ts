@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Analítica por reactivo de los cuestionarios autocalificables.
  *
  * Sale de datos que la plataforma ya guarda: `quiz_attempts.respuestas` dice
@@ -93,7 +98,10 @@ function intentosDemo(): IntentoGuardado[] {
   }));
 }
 
-export async function intentosParaAnalitica(actor: { id: number; rol: string }): Promise<IntentoGuardado[]> {
+export async function intentosParaAnalitica(actor: {
+  id: number;
+  rol: string;
+}): Promise<IntentoGuardado[]> {
   try {
     if (actor.rol === "docente") {
       const { filas } = await resultadosPorDocente(actor.id);

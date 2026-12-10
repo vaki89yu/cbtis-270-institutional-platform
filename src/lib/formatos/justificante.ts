@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Justificante de inasistencia en PDF (pdf-lib).
  */
 
@@ -9,7 +14,8 @@ const INSTITUCION = {
   plantel: "CENTRO DE BACHILLERATO TECNOLÓGICO INDUSTRIAL Y DE SERVICIOS No. 270",
   dependencia: "SECRETARÍA DE EDUCACIÓN PÚBLICA · DGETI · DGPT",
   carrera: "Carrera Técnica en Logística · CCT 08DCT0270T",
-  direccion: "Calle Soneto No. 156, Col. Carlos Castillo Peraza · C.P. 32575 · Ciudad Juárez, Chihuahua",
+  direccion:
+    "Calle Soneto No. 156, Col. Carlos Castillo Peraza · C.P. 32575 · Ciudad Juárez, Chihuahua",
 };
 
 const AZUL = rgb(0.114, 0.357, 0.835);
@@ -74,20 +80,61 @@ export async function generarJustificantePdf(datos: Justificante): Promise<Uint8
   const page = pdf.addPage([ANCHO, ALTO]);
 
   let y = ALTO - MARGEN;
-  page.drawText(limpiar(INSTITUCION.plantel), { x: MARGEN, y, size: 9, font: negrita, color: NEGRO, maxWidth: ANCHO - MARGEN * 2 });
+  page.drawText(limpiar(INSTITUCION.plantel), {
+    x: MARGEN,
+    y,
+    size: 9,
+    font: negrita,
+    color: NEGRO,
+    maxWidth: ANCHO - MARGEN * 2,
+  });
   y -= 11;
-  page.drawText(limpiar(INSTITUCION.dependencia), { x: MARGEN, y, size: 7.2, font: normal, color: GRIS_CLARO });
+  page.drawText(limpiar(INSTITUCION.dependencia), {
+    x: MARGEN,
+    y,
+    size: 7.2,
+    font: normal,
+    color: GRIS_CLARO,
+  });
   y -= 10;
-  page.drawText(limpiar(INSTITUCION.carrera), { x: MARGEN, y, size: 7.6, font: negrita, color: AZUL });
+  page.drawText(limpiar(INSTITUCION.carrera), {
+    x: MARGEN,
+    y,
+    size: 7.6,
+    font: negrita,
+    color: AZUL,
+  });
   y -= 8;
-  page.drawText(limpiar(INSTITUCION.direccion), { x: MARGEN, y, size: 6.6, font: normal, color: GRIS_CLARO });
+  page.drawText(limpiar(INSTITUCION.direccion), {
+    x: MARGEN,
+    y,
+    size: 6.6,
+    font: normal,
+    color: GRIS_CLARO,
+  });
   y -= 10;
-  page.drawLine({ start: { x: MARGEN, y }, end: { x: ANCHO - MARGEN, y }, thickness: 1.4, color: AZUL });
+  page.drawLine({
+    start: { x: MARGEN, y },
+    end: { x: ANCHO - MARGEN, y },
+    thickness: 1.4,
+    color: AZUL,
+  });
 
   y -= 28;
-  page.drawText(limpiar("JUSTIFICANTE DE INASISTENCIA"), { x: MARGEN, y, size: 17, font: negrita, color: AZUL });
+  page.drawText(limpiar("JUSTIFICANTE DE INASISTENCIA"), {
+    x: MARGEN,
+    y,
+    size: 17,
+    font: negrita,
+    color: AZUL,
+  });
   y -= 15;
-  page.drawLine({ start: { x: MARGEN, y }, end: { x: MARGEN + 96, y }, thickness: 2.4, color: AZUL });
+  page.drawLine({
+    start: { x: MARGEN, y },
+    end: { x: MARGEN + 96, y },
+    thickness: 2.4,
+    color: AZUL,
+  });
 
   y -= 26;
   const parrafo = (texto: string, tamano = 10.5) => {
@@ -133,7 +180,12 @@ export async function generarJustificantePdf(datos: Justificante): Promise<Uint8
   const anchoFirma = (ANCHO - MARGEN * 2 - 40) / 2;
   const baseFirma = Math.max(y - 70, 110);
   const firma = (x: number, cargo: string, nombre: string) => {
-    page.drawLine({ start: { x, y: baseFirma + 16 }, end: { x: x + anchoFirma, y: baseFirma + 16 }, thickness: 0.9, color: GRIS });
+    page.drawLine({
+      start: { x, y: baseFirma + 16 },
+      end: { x: x + anchoFirma, y: baseFirma + 16 },
+      thickness: 0.9,
+      color: GRIS,
+    });
     const texto = limpiar(nombre);
     page.drawText(texto, {
       x: x + Math.max(0, (anchoFirma - negrita.widthOfTextAtSize(texto, 8.4)) / 2),
@@ -162,10 +214,25 @@ export async function generarJustificantePdf(datos: Justificante): Promise<Uint8
     thickness: 0.8,
     color: BORDE,
   });
-  page.drawText(limpiar(`Folio ${datos.folio}`), { x: MARGEN, y: MARGEN + 6, size: 7.2, font: negrita, color: GRIS });
+  page.drawText(limpiar(`Folio ${datos.folio}`), {
+    x: MARGEN,
+    y: MARGEN + 6,
+    size: 7.2,
+    font: negrita,
+    color: GRIS,
+  });
   page.drawText(
-    limpiar("Documento generado desde la plataforma institucional del CBTIS No. 270. Su autenticidad se verifica con el folio."),
-    { x: MARGEN, y: MARGEN - 4, size: 6.4, font: normal, color: GRIS_CLARO, maxWidth: ANCHO - MARGEN * 2 },
+    limpiar(
+      "Documento generado desde la plataforma institucional JEMCIS SYSTEM del CBTIS No. 270. Su autenticidad se verifica con el folio.",
+    ),
+    {
+      x: MARGEN,
+      y: MARGEN - 4,
+      size: 6.4,
+      font: normal,
+      color: GRIS_CLARO,
+      maxWidth: ANCHO - MARGEN * 2,
+    },
   );
 
   return pdf.save();

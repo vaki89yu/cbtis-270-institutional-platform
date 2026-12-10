@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { pool } from "@/db";
 
 let esquemaListo = false;
@@ -7,7 +12,7 @@ let intentoFallido = false;
  * Esquema autocurable para producción.
  * La plataforma no depende de que Vercel haya ejecutado una migración externa:
  * crea de forma idempotente todas las tablas que utiliza el portal y el panel.
- * 
+ *
  * MODO DEMO: Si la DB no está disponible, no lanza error, solo advierte
  * y permite que la app siga funcionando con almacenamiento demo.
  */
@@ -469,7 +474,9 @@ export async function asegurarEsquemaCore(): Promise<void> {
 
   // Si no hay DATABASE_URL, modo demo directo
   if (!process.env.DATABASE_URL) {
-    console.warn("[ensure-schema] Sin DATABASE_URL - modo demo activado, saltando creación de tablas");
+    console.warn(
+      "[ensure-schema] Sin DATABASE_URL - modo demo activado, saltando creación de tablas",
+    );
     esquemaListo = true;
     return;
   }
@@ -481,7 +488,6 @@ export async function asegurarEsquemaCore(): Promise<void> {
       await cliente.query(DDL);
       await cliente.query("COMMIT");
       esquemaListo = true;
-      console.log("[ensure-schema] Esquema verificado/creado correctamente");
     } catch (error) {
       await cliente.query("ROLLBACK");
       throw error;
@@ -490,7 +496,10 @@ export async function asegurarEsquemaCore(): Promise<void> {
     }
   } catch (error) {
     // No lanzar error - modo demo
-    console.warn("[ensure-schema] No se pudo conectar a la BD, activando modo demo:", (error as Error).message?.slice(0, 300));
+    console.warn(
+      "[ensure-schema] No se pudo conectar a la BD, activando modo demo:",
+      (error as Error).message?.slice(0, 300),
+    );
     intentoFallido = true;
     esquemaListo = true; // Marcar como listo para no bloquear login/registro
     // No throw - permitir que la app siga

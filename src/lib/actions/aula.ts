@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 "use server";
 
 import { revalidatePath } from "next/cache";
@@ -227,7 +232,7 @@ export async function marcarMiAsistenciaAction(formData: FormData) {
     const tecleado = String(formData.get("codigo") ?? "").replace(/\D/g, "");
     if (tecleado !== sesion.codigo) {
       const jar = await cookies();
-      jar.set("cbtis270_asistencia_aviso", "Ese código no coincide con el que proyectó tu docente.", {
+      jar.set("jemcis_asistencia_aviso", "Ese código no coincide con el que proyectó tu docente.", {
         path: "/",
         maxAge: 15,
       });
@@ -431,7 +436,6 @@ export async function entregarEvidenciaAction(formData: FormData) {
 
   refrescar(courseId);
 }
-
 
 /**
  * Recordatorio de entrega: avisa a los alumnos del aula que todavía no han
@@ -792,7 +796,7 @@ export async function cargarListaGrupoAction(formData: FormData) {
 
   const jar = await cookies();
   jar.set(
-    "cbtis270_carga_aviso",
+    "jemcis_carga_aviso",
     `${creados} cuentas nuevas y ${vinculados} alumnos vinculados al aula.` +
       (errores.length > 0 ? ` No se pudieron leer ${errores.length} renglones.` : ""),
     { path: "/", maxAge: 20 },
@@ -814,7 +818,9 @@ const PASO_ENTRE_ACTIVIDADES_DIAS = 2;
 
 function fechaEnCascada(parcial: number, indice: number): Date {
   const base = new Date();
-  base.setDate(base.getDate() + (ARRANQUE_PARCIAL[parcial] ?? 7) + indice * PASO_ENTRE_ACTIVIDADES_DIAS);
+  base.setDate(
+    base.getDate() + (ARRANQUE_PARCIAL[parcial] ?? 7) + indice * PASO_ENTRE_ACTIVIDADES_DIAS,
+  );
   base.setHours(23, 59, 0, 0);
   return base;
 }
@@ -932,7 +938,7 @@ export async function cargarParcialAction(formData: FormData) {
 
   const jar = await cookies();
   jar.set(
-    "cbtis270_carga_aviso",
+    "jemcis_carga_aviso",
     `${parcial}° parcial cargado: ${creadas} actividades nuevas y ${reactivadas} que ya estaban, con fechas del ${formatoFechaCorta(primera)} al ${formatoFechaCorta(ultima)}.`,
     { path: "/", maxAge: 25 },
   );
@@ -987,7 +993,7 @@ export async function cargarSemestreAction(formData: FormData) {
 
   const jar = await cookies();
   jar.set(
-    "cbtis270_carga_aviso",
+    "jemcis_carga_aviso",
     `Semestre cargado: ${creadas + reactivadas} actividades de las tres parciales y ${material.total} materiales publicados.`,
     { path: "/", maxAge: 25 },
   );
@@ -1023,17 +1029,25 @@ export async function publicarTodoElMaterialAction(formData: FormData) {
   });
 
   const jar = await cookies();
-  jar.set("cbtis270_carga_aviso", `${material.total} materiales del módulo publicados para el grupo.`, {
-    path: "/",
-    maxAge: 25,
-  });
+  jar.set(
+    "jemcis_carga_aviso",
+    `${material.total} materiales del módulo publicados para el grupo.`,
+    {
+      path: "/",
+      maxAge: 25,
+    },
+  );
 
   refrescar(courseId);
 }
 
 /** Fecha corta para los avisos: "07 oct 2026". */
 function formatoFechaCorta(fecha: Date): string {
-  return new Intl.DateTimeFormat("es-MX", { day: "2-digit", month: "short", year: "numeric" }).format(fecha);
+  return new Intl.DateTimeFormat("es-MX", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(fecha);
 }
 
 /* ------------------------------ EMPEZAR CLASE ------------------------------ */

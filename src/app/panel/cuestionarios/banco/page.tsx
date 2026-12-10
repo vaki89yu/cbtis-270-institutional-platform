@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -48,9 +53,9 @@ export default async function BancoReactivosPage({ searchParams }: Props) {
             Banco de reactivos
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-slate-500">
-            Agrega tus propios reactivos a cualquiera de los 15 cuestionarios. Se suman al
-            catálogo oficial sólo para tu grupo y se califican en el servidor: las respuestas
-            correctas nunca viajan al navegador del alumno.
+            Agrega tus propios reactivos a cualquiera de los 15 cuestionarios. Se suman al catálogo
+            oficial sólo para tu grupo y se califican en el servidor: las respuestas correctas nunca
+            viajan al navegador del alumno.
           </p>
         </div>
         <Link
@@ -62,7 +67,10 @@ export default async function BancoReactivosPage({ searchParams }: Props) {
       </div>
 
       {/* Selector de cuestionario */}
-      <form className="tarjeta flex flex-wrap items-end gap-3 p-4" action="/panel/cuestionarios/banco">
+      <form
+        className="tarjeta flex flex-wrap items-end gap-3 p-4"
+        action="/panel/cuestionarios/banco"
+      >
         <label htmlFor="clave" className="min-w-0 flex-1">
           <span className="mb-1.5 block text-xs font-black uppercase tracking-wide text-slate-500">
             Cuestionario
@@ -83,7 +91,9 @@ export default async function BancoReactivosPage({ searchParams }: Props) {
       {/* Contexto del cuestionario elegido */}
       <section className="tarjeta p-6">
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-          <span className="rounded-lg bg-inst-50 px-2.5 py-1 text-inst-800">{cuestionario.clave}</span>
+          <span className="rounded-lg bg-inst-50 px-2.5 py-1 text-inst-800">
+            {cuestionario.clave}
+          </span>
           <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">
             {cuestionario.parcial}° parcial
           </span>
@@ -120,7 +130,10 @@ export default async function BancoReactivosPage({ searchParams }: Props) {
         >
           <input type="hidden" name="clave" value={clave} />
           <div>
-            <label htmlFor="enunciado" className="mb-1.5 block text-sm font-semibold text-slate-700">
+            <label
+              htmlFor="enunciado"
+              className="mb-1.5 block text-sm font-semibold text-slate-700"
+            >
               Enunciado
             </label>
             <textarea
@@ -164,7 +177,10 @@ export default async function BancoReactivosPage({ searchParams }: Props) {
           </fieldset>
 
           <div>
-            <label htmlFor="explicacion" className="mb-1.5 block text-sm font-semibold text-slate-700">
+            <label
+              htmlFor="explicacion"
+              className="mb-1.5 block text-sm font-semibold text-slate-700"
+            >
               Explicación para el alumno (opcional)
             </label>
             <textarea
@@ -204,7 +220,9 @@ export default async function BancoReactivosPage({ searchParams }: Props) {
                           {reactivo.autorNombre ?? "Sin autor"}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-sm font-bold text-slate-900">{reactivo.enunciado}</p>
+                      <p className="mt-1.5 text-sm font-bold text-slate-900">
+                        {reactivo.enunciado}
+                      </p>
                       <ol className="mt-2 space-y-0.5 text-xs">
                         {reactivo.opciones.map((opcion, indice) => (
                           <li

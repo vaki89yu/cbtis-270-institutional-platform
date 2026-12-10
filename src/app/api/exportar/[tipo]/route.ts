@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import { getCurrentUser } from "@/lib/auth";
 import { registrarAuditoria } from "@/lib/auditoria";
 import {
@@ -23,10 +28,13 @@ function anchoDeColumna(tabla: TablaExportable, indice: number) {
   return Math.min(Math.max(largo + 2, 10), 60);
 }
 
-async function generarXlsx(tabla: TablaExportable, meta: { usuario: string }): Promise<ArrayBuffer> {
+async function generarXlsx(
+  tabla: TablaExportable,
+  meta: { usuario: string },
+): Promise<ArrayBuffer> {
   const ExcelJS = (await import("exceljs")).default;
   const libro = new ExcelJS.Workbook();
-  libro.creator = "CBTIS No. 270 · Plataforma de Logística";
+  libro.creator = "JEMCIS SYSTEM";
   libro.created = new Date();
 
   const hoja = libro.addWorksheet(tabla.hoja, {
@@ -35,12 +43,13 @@ async function generarXlsx(tabla: TablaExportable, meta: { usuario: string }): P
 
   const columnas = Math.max(tabla.encabezados.length, 2);
   hoja.mergeCells(1, 1, 1, columnas);
-  hoja.getCell(1, 1).value = `CBTIS No. 270 · ${tabla.titulo}`;
+  hoja.getCell(1, 1).value = `JEMCIS SYSTEM · ${tabla.titulo}`;
   hoja.getCell(1, 1).font = { bold: true, size: 13, color: { argb: "FF0F172A" } };
   hoja.getCell(1, 1).alignment = { vertical: "middle" };
 
   hoja.mergeCells(2, 1, 2, columnas);
-  hoja.getCell(2, 1).value = `Generado el ${new Date().toLocaleString("es-MX")} por ${meta.usuario}`;
+  hoja.getCell(2, 1).value =
+    `Generado el ${new Date().toLocaleString("es-MX")} por ${meta.usuario}`;
   hoja.getCell(2, 1).font = { size: 10, color: { argb: "FF64748B" } };
 
   const filaEncabezado = hoja.getRow(4);
@@ -77,7 +86,10 @@ async function generarXlsx(tabla: TablaExportable, meta: { usuario: string }): P
   // `writeBuffer` devuelve un Buffer de Node: se copia a un ArrayBuffer limpio
   // para poder responderlo tal cual desde el route handler.
   const buffer = Buffer.from(await libro.xlsx.writeBuffer());
-  return buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength) as ArrayBuffer;
+  return buffer.buffer.slice(
+    buffer.byteOffset,
+    buffer.byteOffset + buffer.byteLength,
+  ) as ArrayBuffer;
 }
 
 export async function GET(request: Request, contexto: Contexto) {

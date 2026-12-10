@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import type { Metadata } from "next";
 import { FormEstado } from "@/components/form-estado";
@@ -74,7 +79,10 @@ export default async function NuevaClasePage() {
               </p>
             </div>
             <div>
-              <label htmlFor="semestre" className="mb-1.5 block text-sm font-semibold text-slate-700">
+              <label
+                htmlFor="semestre"
+                className="mb-1.5 block text-sm font-semibold text-slate-700"
+              >
                 Semestre
               </label>
               <select id="semestre" name="semestre" className="campo" defaultValue="3">
@@ -128,7 +136,12 @@ export default async function NuevaClasePage() {
                 ))}
                 <label className="flex items-center gap-1.5 text-sm font-semibold text-slate-600">
                   de
-                  <input type="time" name="horaInicio" defaultValue="07:00" className="campo w-32" />
+                  <input
+                    type="time"
+                    name="horaInicio"
+                    defaultValue="07:00"
+                    className="campo w-32"
+                  />
                 </label>
                 <label className="flex items-center gap-1.5 text-sm font-semibold text-slate-600">
                   a
@@ -136,13 +149,16 @@ export default async function NuevaClasePage() {
                 </label>
               </div>
               <p className="mt-1 text-xs text-slate-500">
-                Con el horario, la plataforma avisa "tu próxima clase" y marca cuando el pase de
+                Con el horario, la plataforma avisa «tu próxima clase» y marca cuando el pase de
                 lista se abre fuera de hora.
               </p>
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="descripcion" className="mb-1.5 block text-sm font-semibold text-slate-700">
+              <label
+                htmlFor="descripcion"
+                className="mb-1.5 block text-sm font-semibold text-slate-700"
+              >
                 Descripción del submódulo
               </label>
               <textarea
@@ -154,7 +170,9 @@ export default async function NuevaClasePage() {
               />
             </div>
             <div className="sm:col-span-2">
-              <span className="mb-1.5 block text-sm font-semibold text-slate-700">Color del aula</span>
+              <span className="mb-1.5 block text-sm font-semibold text-slate-700">
+                Color del aula
+              </span>
               <div className="flex flex-wrap gap-3">
                 {colores.map((color, i) => (
                   <label key={color} className="cursor-pointer">

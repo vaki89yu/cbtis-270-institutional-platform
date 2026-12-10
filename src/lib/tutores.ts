@@ -1,4 +1,9 @@
 /**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
+/**
  * Consulta para tutores por enlace personal.
  *
  * Decisión de producto: el tutor no crea cuenta ni contraseña. Dirección o el
@@ -14,7 +19,16 @@
 import { createHash, randomBytes } from "node:crypto";
 import { and, desc, eq, gt, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { assignments, attendances, courses, enrollments, studentProfiles, submissions, tutorLinks, users } from "@/db/schema";
+import {
+  assignments,
+  attendances,
+  courses,
+  enrollments,
+  studentProfiles,
+  submissions,
+  tutorLinks,
+  users,
+} from "@/db/schema";
 import { evaluarRiesgo, type NivelRiesgo } from "@/lib/academico/riesgo";
 import {
   demoCrearEnlaceTutor,
@@ -26,7 +40,7 @@ import {
 } from "@/lib/demo-store";
 
 /** Cookie de un solo uso donde viaja el token recién creado (3 minutos). */
-export const COOKIE_ENLACE_TUTOR = "cbtis270_enlace_tutor";
+export const COOKIE_ENLACE_TUTOR = "jemcis_enlace_tutor";
 
 export const DIAS_ENLACE_POR_DEFECTO = 7;
 export const DIAS_ENLACE_MAXIMO = 60;
@@ -66,7 +80,10 @@ function clampDias(dias?: number) {
   return Math.min(Math.max(Math.floor(dias as number), 1), DIAS_ENLACE_MAXIMO);
 }
 
-function estadoDeEnlace(enlace: EnlaceTutor, ahora = new Date()): "activo" | "expirado" | "revocado" {
+function estadoDeEnlace(
+  enlace: EnlaceTutor,
+  ahora = new Date(),
+): "activo" | "expirado" | "revocado" {
   if (enlace.revocadoEn) return "revocado";
   if (enlace.expiraEn.getTime() <= ahora.getTime()) return "expirado";
   return "activo";
@@ -224,7 +241,13 @@ export async function resolverEnlace(token: string): Promise<EnlaceResuelto | nu
       .from(tutorLinks)
       .innerJoin(users, eq(users.id, tutorLinks.studentId))
       .leftJoin(studentProfiles, eq(studentProfiles.userId, users.id))
-      .where(and(eq(tutorLinks.tokenHash, tokenHash), isNull(tutorLinks.revocadoEn), gt(tutorLinks.expiraEn, new Date())))
+      .where(
+        and(
+          eq(tutorLinks.tokenHash, tokenHash),
+          isNull(tutorLinks.revocadoEn),
+          gt(tutorLinks.expiraEn, new Date()),
+        ),
+      )
       .limit(1);
 
     if (!fila || !fila.alumno.activo) return null;
@@ -311,7 +334,14 @@ export type ConsultaTutor = {
   alumno: AlumnoDeEnlace;
   docenteEncargado: string | null;
   aulas: AsistenciaPorAula[];
-  asistencia: { presentes: number; retardos: number; faltas: number; justificados: number; total: number; porcentaje: number | null };
+  asistencia: {
+    presentes: number;
+    retardos: number;
+    faltas: number;
+    justificados: number;
+    total: number;
+    porcentaje: number | null;
+  };
   parciales: ParcialTutor[];
   promedio: number | null;
   pendientes: ActividadPendiente[];
@@ -329,7 +359,14 @@ export async function datosParaTutor(alumno: AlumnoDeEnlace): Promise<ConsultaTu
     alumno,
     docenteEncargado: null,
     aulas: [],
-    asistencia: { presentes: 0, retardos: 0, faltas: 0, justificados: 0, total: 0, porcentaje: null },
+    asistencia: {
+      presentes: 0,
+      retardos: 0,
+      faltas: 0,
+      justificados: 0,
+      total: 0,
+      porcentaje: null,
+    },
     parciales: [1, 2, 3].map((parcial) => ({ parcial, promedio: null, evaluadas: 0 })),
     promedio: null,
     pendientes: [],
@@ -375,7 +412,10 @@ export async function datosParaTutor(alumno: AlumnoDeEnlace): Promise<ConsultaTu
       })
       .from(assignments)
       .innerJoin(courses, eq(courses.id, assignments.courseId))
-      .innerJoin(enrollments, and(eq(enrollments.courseId, courses.id), eq(enrollments.studentId, alumno.id)))
+      .innerJoin(
+        enrollments,
+        and(eq(enrollments.courseId, courses.id), eq(enrollments.studentId, alumno.id)),
+      )
       .leftJoin(
         submissions,
         and(eq(submissions.assignmentId, assignments.id), eq(submissions.studentId, alumno.id)),
@@ -397,7 +437,10 @@ export async function datosParaTutor(alumno: AlumnoDeEnlace): Promise<ConsultaTu
         return {
           ...a,
           total,
-          porcentaje: total === 0 ? null : Math.round(((a.presentes + a.retardos + a.justificados) / total) * 100),
+          porcentaje:
+            total === 0
+              ? null
+              : Math.round(((a.presentes + a.retardos + a.justificados) / total) * 100),
         };
       }),
       tareas: tareas.map((t) => ({
@@ -450,7 +493,8 @@ function calcular(entrada: {
   };
   if (asistencia.total > 0) {
     asistencia.porcentaje = Math.round(
-      ((asistencia.presentes + asistencia.retardos + asistencia.justificados) / asistencia.total) * 100,
+      ((asistencia.presentes + asistencia.retardos + asistencia.justificados) / asistencia.total) *
+        100,
     );
   }
 
@@ -473,7 +517,9 @@ function calcular(entrada: {
   const promedio =
     calificadas.length === 0
       ? null
-      : Math.round(calificadas.reduce((a, t) => a + t.entrega.calificacion, 0) / calificadas.length);
+      : Math.round(
+          calificadas.reduce((a, t) => a + t.entrega.calificacion, 0) / calificadas.length,
+        );
 
   const ahora = Date.now();
   const pendientes = tareas

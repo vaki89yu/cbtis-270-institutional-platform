@@ -1,3 +1,8 @@
+/**
+ * JEMCIS SYSTEM · Plataforma de Logística
+ * © 2026 Josue Vaca Valencia · Todos los derechos reservados
+ */
+
 import Link from "next/link";
 import type { Metadata } from "next";
 import { and, desc, eq } from "drizzle-orm";
@@ -52,16 +57,22 @@ export default async function AsistenciasPage({ searchParams }: Props) {
         {/* Tarjetas resumen */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <div className="tarjeta p-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Porcentaje Asistencia</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              Porcentaje Asistencia
+            </p>
             <p className={`mt-2 text-3xl font-black ${riesgo ? "text-rose-600" : "text-inst-700"}`}>
               {resumen.porcentaje}%
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              {resumen.porcentaje >= 80 ? "Acreditación vigente (mínimo 80%)" : "Riesgo de no acreditar"}
+              {resumen.porcentaje >= 80
+                ? "Acreditación vigente (mínimo 80%)"
+                : "Riesgo de no acreditar"}
             </p>
           </div>
           <div className="tarjeta p-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Sesiones Totales</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              Sesiones Totales
+            </p>
             <p className="mt-2 text-3xl font-black text-slate-800">{resumen.total}</p>
             <p className="mt-1 text-xs text-slate-500">Clases impartidas</p>
           </div>
@@ -76,9 +87,14 @@ export default async function AsistenciasPage({ searchParams }: Props) {
             <p className="mt-1 text-xs text-slate-500">2 retardos = 1 falta</p>
           </div>
           <div className="tarjeta p-5">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Faltas / Justif.</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              Faltas / Justif.
+            </p>
             <p className="mt-2 text-3xl font-black text-rose-600">
-              {resumen.faltas} <span className="text-sm font-semibold text-sky-700">({resumen.justificados} just.)</span>
+              {resumen.faltas}{" "}
+              <span className="text-sm font-semibold text-sky-700">
+                ({resumen.justificados} just.)
+              </span>
             </p>
             <p className="mt-1 text-xs text-slate-500">Registradas</p>
           </div>
@@ -86,7 +102,9 @@ export default async function AsistenciasPage({ searchParams }: Props) {
 
         {riesgo ? (
           <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
-            <strong>Atención:</strong> Tu porcentaje de asistencia está por debajo del 80% reglamentario. Solicita justificante para las faltas justificadas por salud o causa escolar.
+            <strong>Atención:</strong> Tu porcentaje de asistencia está por debajo del 80%
+            reglamentario. Solicita justificante para las faltas justificadas por salud o causa
+            escolar.
           </div>
         ) : null}
 
@@ -111,17 +129,24 @@ export default async function AsistenciasPage({ searchParams }: Props) {
                           : "bg-rose-50 text-rose-700 border-rose-200";
 
                   return (
-                    <div key={asistencia.id} className="flex items-center justify-between gap-3 p-3.5">
+                    <div
+                      key={asistencia.id}
+                      className="flex items-center justify-between gap-3 p-3.5"
+                    >
                       <div>
                         <p className="text-sm font-bold text-slate-800">{curso.nombre}</p>
                         <p className="text-xs text-slate-500">
                           {formatoFecha(asistencia.fecha)} · Prof. {docente}
                         </p>
                         {asistencia.observacion ? (
-                          <p className="mt-1 text-xs text-slate-600 italic">“{asistencia.observacion}”</p>
+                          <p className="mt-1 text-xs text-slate-600 italic">
+                            “{asistencia.observacion}”
+                          </p>
                         ) : null}
                       </div>
-                      <span className={`rounded-full border px-3 py-1 text-xs font-bold capitalize ${badgeColor}`}>
+                      <span
+                        className={`rounded-full border px-3 py-1 text-xs font-bold capitalize ${badgeColor}`}
+                      >
                         {asistencia.estado}
                       </span>
                     </div>
@@ -136,7 +161,8 @@ export default async function AsistenciasPage({ searchParams }: Props) {
             <div className="tarjeta p-6">
               <h2 className="text-lg font-bold text-slate-900">Solicitar Justificante</h2>
               <p className="mt-1 text-xs text-slate-500">
-                Sube tu comprobante médico o justificación institucional para revisión de tu docente.
+                Sube tu comprobante médico o justificación institucional para revisión de tu
+                docente.
               </p>
               <div className="mt-4">
                 <FormEstado
@@ -146,9 +172,13 @@ export default async function AsistenciasPage({ searchParams }: Props) {
                   botonClase="btn-primario w-full"
                 >
                   <select name="courseId" required className="campo" defaultValue="">
-                    <option value="" disabled>Selecciona la asignatura</option>
+                    <option value="" disabled>
+                      Selecciona la asignatura
+                    </option>
                     {misClases.map(({ curso }) => (
-                      <option key={curso.id} value={curso.id}>{curso.nombre}</option>
+                      <option key={curso.id} value={curso.id}>
+                        {curso.nombre}
+                      </option>
                     ))}
                   </select>
                   <input type="date" name="fechaFalta" required className="campo" />
@@ -169,13 +199,18 @@ export default async function AsistenciasPage({ searchParams }: Props) {
             </div>
 
             <div className="tarjeta p-6">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">Mis Justificantes</h3>
+              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">
+                Mis Justificantes
+              </h3>
               {justificantes.length === 0 ? (
                 <p className="mt-3 text-xs text-slate-400">Sin solicitudes enviadas.</p>
               ) : (
                 <div className="mt-3 space-y-3">
                   {justificantes.map(({ justificante, curso }) => (
-                    <div key={justificante.id} className="rounded-xl border border-slate-200 p-3 text-xs">
+                    <div
+                      key={justificante.id}
+                      className="rounded-xl border border-slate-200 p-3 text-xs"
+                    >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-slate-800">{curso.nombre}</span>
                         <span
@@ -190,7 +225,9 @@ export default async function AsistenciasPage({ searchParams }: Props) {
                           {justificante.estado}
                         </span>
                       </div>
-                      <p className="mt-1 text-slate-600">Fecha: {formatoFecha(justificante.fechaFalta)}</p>
+                      <p className="mt-1 text-slate-600">
+                        Fecha: {formatoFecha(justificante.fechaFalta)}
+                      </p>
                       <p className="mt-1 text-slate-500">{justificante.motivo}</p>
                     </div>
                   ))}
@@ -284,7 +321,10 @@ export default async function AsistenciasPage({ searchParams }: Props) {
           </p>
           <div className="mt-3 divide-y divide-slate-100">
             {desdeElAula.map(({ asistencia, alumno, matricula, curso, aula, cursoId }) => (
-              <div key={asistencia.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
+              <div
+                key={asistencia.id}
+                className="flex flex-wrap items-center justify-between gap-2 py-2.5"
+              >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-slate-800">
                     {alumno} <span className="text-xs text-slate-400">{matricula ?? ""}</span>
@@ -318,7 +358,9 @@ export default async function AsistenciasPage({ searchParams }: Props) {
       <div className="tarjeta p-5">
         <form method="GET" className="grid gap-3 sm:grid-cols-[1.5fr_1fr_auto]">
           <div>
-            <label className="mb-1 block text-xs font-bold uppercase text-slate-500">Asignatura / Submódulo</label>
+            <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
+              Asignatura / Submódulo
+            </label>
             <select name="cursoId" defaultValue={cursoSeleccionadoId} className="campo">
               {misClases.map(({ curso }) => (
                 <option key={curso.id} value={curso.id}>
@@ -328,7 +370,9 @@ export default async function AsistenciasPage({ searchParams }: Props) {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-bold uppercase text-slate-500">Fecha de la clase</label>
+            <label className="mb-1 block text-xs font-bold uppercase text-slate-500">
+              Fecha de la clase
+            </label>
             <input type="date" name="fecha" defaultValue={hoyStr} className="campo" />
           </div>
           <div className="flex items-end">
@@ -338,7 +382,12 @@ export default async function AsistenciasPage({ searchParams }: Props) {
           </div>
         </form>
         <div className="mt-3 flex justify-end border-t border-slate-100 pt-3">
-          <BotonExportar tipo="asistencias" params={{ aula: cursoSeleccionadoId }} etiqueta="Exportar acumulado" compacto />
+          <BotonExportar
+            tipo="asistencias"
+            params={{ aula: cursoSeleccionadoId }}
+            etiqueta="Exportar acumulado"
+            compacto
+          />
         </div>
       </div>
 
@@ -346,7 +395,9 @@ export default async function AsistenciasPage({ searchParams }: Props) {
         {/* Formulario de pase de lista */}
         <section className="tarjeta p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">Pase de Lista ({alumnosInscritos.length} alumnos)</h2>
+            <h2 className="text-lg font-bold text-slate-900">
+              Pase de Lista ({alumnosInscritos.length} alumnos)
+            </h2>
             <span className="text-xs font-semibold text-slate-400">Fecha: {hoyStr}</span>
           </div>
 
@@ -368,7 +419,10 @@ export default async function AsistenciasPage({ searchParams }: Props) {
                 {alumnosInscritos.map(({ alumno, asistencia }, idx) => {
                   const estadoActual = asistencia?.estado ?? "presente";
                   return (
-                    <div key={alumno.id} className="flex flex-wrap items-center justify-between gap-3 p-3.5 hover:bg-slate-50">
+                    <div
+                      key={alumno.id}
+                      className="flex flex-wrap items-center justify-between gap-3 p-3.5 hover:bg-slate-50"
+                    >
                       <div>
                         <p className="text-sm font-bold text-slate-900">
                           <span className="mr-2 text-xs text-slate-400">{idx + 1}.</span>
@@ -380,7 +434,12 @@ export default async function AsistenciasPage({ searchParams }: Props) {
                       <div className="flex flex-wrap items-center gap-3">
                         <div className="flex gap-2">
                           {[
-                            ["presente", "P", "bg-emerald-100 text-emerald-800", "border-emerald-300"],
+                            [
+                              "presente",
+                              "P",
+                              "bg-emerald-100 text-emerald-800",
+                              "border-emerald-300",
+                            ],
                             ["retardo", "R", "bg-amber-100 text-amber-800", "border-amber-300"],
                             ["falta", "F", "bg-rose-100 text-rose-800", "border-rose-300"],
                             ["justificado", "J", "bg-sky-100 text-sky-800", "border-sky-300"],
@@ -420,10 +479,12 @@ export default async function AsistenciasPage({ searchParams }: Props) {
         <section className="space-y-4">
           <div className="tarjeta p-6">
             <h2 className="text-lg font-bold text-slate-900">
-              Justificantes por Revisar ({justificantesPendientes.filter((j) => j.justificante.estado === "pendiente").length})
+              Justificantes por Revisar (
+              {justificantesPendientes.filter((j) => j.justificante.estado === "pendiente").length})
             </h2>
             <p className="mt-1 text-xs text-slate-500">
-              Al aprobar un justificante, la falta del alumno se convierte automáticamente en justificada.
+              Al aprobar un justificante, la falta del alumno se convierte automáticamente en
+              justificada.
             </p>
 
             {justificantesPendientes.length === 0 ? (
@@ -466,7 +527,10 @@ export default async function AsistenciasPage({ searchParams }: Props) {
                     ) : null}
 
                     {justificante.estado === "pendiente" ? (
-                      <form action={resolverJustificanteAction} className="mt-3 flex gap-2 pt-2 border-t border-slate-100">
+                      <form
+                        action={resolverJustificanteAction}
+                        className="mt-3 flex gap-2 pt-2 border-t border-slate-100"
+                      >
                         <input type="hidden" name="justificationId" value={justificante.id} />
                         <input
                           name="notaRevision"
