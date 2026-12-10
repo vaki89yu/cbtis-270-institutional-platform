@@ -119,9 +119,9 @@ const WALLPAPERS: Array<{ prefijo: string; wallpaper: WallpaperSeccion }> = [
 ];
 
 const WALLPAPER_INICIO: WallpaperSeccion = {
-  src: "/images/panel/inicio.jpg",
+  src: "/marca/fondo-panel.jpg",
   etiqueta: "Panel de Control Logístico",
-  contexto: "Torre de control de cadena de suministro · CBTIS No. 270",
+  contexto: "Torre de control de cadena de suministro · JEMCIS SYSTEM",
   icono: "inicio",
 };
 
