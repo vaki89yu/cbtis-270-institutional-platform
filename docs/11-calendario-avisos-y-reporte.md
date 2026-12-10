@@ -1,6 +1,7 @@
-# Bloque 11 · Calendario de entregas, avisos programados y reporte de grupo
+# Calendario de entregas, avisos programados y reporte de grupo
 
-Tres mejoras de producto para el día a día del aula, después de cerrar el bloque B.
+Tres funciones pensadas para el día a día del aula: ver el mes completo de entregas,
+programar avisos y emitir el reporte de un grupo en PDF.
 
 ---
 
@@ -82,7 +83,7 @@ Botón **«Reporte del grupo»** en el encabezado de `/panel/clases/[id]`, junto
 
 ### Contenido
 - Encabezado institucional y datos del aula (clave, semestre, grupo, turno, aula, módulo).
-- Docentes del aula (titular y co-docentes, ya con el bloque B7).
+- Docentes del aula (titular y co-docentes, con co-docencia).
 - Tres tarjetas de resumen: alumnos, promedio del grupo, entregas pendientes.
 - Tabla por alumno: número, nombre, matrícula, promedio, asistencia %, entregas y pendientes
   (en rojo cuando hay pendientes). Continúa en otra página si el grupo es grande.
@@ -97,28 +98,3 @@ Botón **«Reporte del grupo»** en el encabezado de `/panel/clases/[id]`, junto
 ### Auditoría
 Cada descarga registra `reporte_grupo_generado` con aula, número de alumnos, pendientes y folio.
 
----
-
-## Verificación realizada
-
-| Caso | Resultado |
-| --- | --- |
-| `/panel/calendario` como dirección | `200`, aviso de base de datos en preview |
-| `/panel/calendario?mes=2026-12` como estudiante | `200` |
-| `/panel/avisos` | `200`, aparece el campo «Publicar el (opcional)» |
-| Avisos programados en consulta | condición `publicado AND (publicar_en IS NULL OR publicar_en <= now)` en panel, portada y API |
-| Reporte sin sesión | `401` |
-| Reporte como estudiante | `403` |
-| Reporte como dirección sin PostgreSQL | `503` con mensaje |
-| Reporte con datos de muestra (12 alumnos) | PDF válido `%PDF … %%EOF`, 12 alumnos, resumen, folio `CB270-R7-…` |
-
-`npm run typecheck`, `npm run build` y `eslint` sobre los archivos nuevos: sin errores.
-
-## Pendientes conocidos
-
-- El calendario sólo incluye **fechas de entrega**; las sesiones de clase y los exámenes
-  programados todavía no se dibujan (se pueden sumar como segunda fuente de eventos).
-- La programación de avisos no envía notificación al publicarse: el aviso aparece, pero no
-  avisa. Se puede enganchar al cron del bloque 9.
-- El reporte de grupo promedia actividades, no ponderados por puntos; coincide con la boleta
-  actual del plantel.

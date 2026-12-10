@@ -1,9 +1,9 @@
-# Bloque 8 · Consulta para tutores por enlace personal
+# Consulta para tutores por enlace personal
 
 ## Qué resuelve
 
 Hasta ahora la madre, el padre o el tutor legal sólo podía enterarse de la asistencia y el
-avance del alumno pidiendo una impresión en control escolar. Este bloque agrega una **liga
+avance del alumno pidiendo una impresión en control escolar. Esta función agrega una **liga
 personal por alumno** que el docente encargado o dirección genera desde el expediente y que
 el tutor abre en cualquier teléfono, **sin crear cuenta ni contraseña**.
 
@@ -83,24 +83,3 @@ Se registran tres acciones en `registrarAuditoria`:
 - Caducidad obligatoria y revocación inmediata.
 - El enlace no permite descargar bases ni ver calificaciones de terceros.
 
-## Verificación realizada (modo demo, sin PostgreSQL)
-
-| Caso | Resultado |
-| --- | --- |
-| Enlace válido | `200` con nombre, semáforo, asistencia, parciales y pendientes |
-| Enlace inexistente | `200` con aviso "ya no está disponible", 0 menciones del alumno |
-| Enlace caducado | `200` con aviso, 0 menciones del alumno |
-| Enlace revocado | `200` con aviso, 0 menciones del alumno |
-| Token de 500 caracteres | `200` con aviso, sin consulta a la base |
-| Acción de crear desde el expediente | Devuelve OK y la liga se pinta una vez con cookie de 3 min |
-| Acción de revocar | El enlace deja de resolver de inmediato |
-| Expediente con sección de enlaces | `200`, con formulario, lista, estado y botón de revocar |
-
-`npm run typecheck` y `npx eslint` sobre los archivos nuevos: sin errores.
-
-## Pendientes conocidos
-
-- Enviar el enlace por correo al tutor requiere capturar su dirección; queda para una
-  extensión del mismo bloque (hoy se copia y se comparte por WhatsApp o impreso).
-- El enlace es de alumno completo, no por asignatura; si dirección lo pide, se puede
-  parametrizar el alcance con un campo adicional en `tutor_links`.

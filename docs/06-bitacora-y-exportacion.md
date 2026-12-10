@@ -1,14 +1,13 @@
-# Bloque 6 — Bitácora consultable y exportación a Excel/CSV
+# Bitácora consultable y exportación a Excel/CSV
 
-PR 1 del bloque **B (operativo escolar)**. Cubre dos huecos que no existían en
-la plataforma: la bitácora de auditoría se llenaba pero nadie podía consultarla,
-y no había una sola forma de sacar datos a una hoja de cálculo.
+Dos funciones de operación escolar: consultar el registro de acciones sensibles y sacar
+cualquier concentrado a una hoja de cálculo o a un archivo CSV.
 
 ---
 
 ## 1. Bitácora de auditoría · `/panel/bitacora` (sólo admin)
 
-`audit_log` se llenaba desde el Bloque 4 pero sólo se veían los últimos 25
+`audit_log` se llenaba desde el inicio de la operación pero sólo se veían los últimos 25
 registros dentro de `/panel/usuarios`. Ahora tiene pantalla propia:
 
 - **Filtros**: búsqueda libre (actor, acción, entidad o detalle), acción, entidad
@@ -81,36 +80,3 @@ padrón de usuarios son exclusivos de administración. Sin sesión, `401`.
 | Rastreo GPS | `embarques` |
 | Bitácora | `bitacora` |
 
----
-
-## Verificación de este bloque
-
-- `npm run typecheck` en verde.
-- `npm run build` en verde; rutas nuevas compiladas: `/api/exportar/[tipo]` y
-  `/panel/bitacora`.
-- ESLint sin observaciones en los archivos nuevos y tocados (los 15 errores
-  preexistentes de componentes de acceso/registro siguen fuera de alcance).
-- Pruebas funcionales contra el servidor de desarrollo:
-  - `/panel/bitacora` responde 200 y muestra los movimientos.
-  - Filtro `?accion=exportacion_generada`: desaparece el renglón del cuestionario
-    y queda el de exportación; `?q=noexiste` muestra el estado vacío.
-  - `/api/exportar/bitacora?formato=csv`: `200`, `text/csv; charset=utf-8`,
-    BOM correcto, encabezados con `;` y filas reales.
-  - `/api/exportar/analitica?formato=xlsx`: `200`, tipo MIME de Excel; el archivo
-    se abre como ZIP válido, contiene la hoja, los encabezados y los datos del
-    intento registrado.
-  - `/api/exportar/usuarios` como admin: `200` y el XLSX trae las cuentas; como
-    docente: `403`; sin sesión: `401`; tipo inexistente: `404`.
-
----
-
-## Pendientes del bloque B
-
-| # | Mejora | Estado |
-|---|---|---|
-| B1 | Consulta para tutores por enlace con token | siguiente PR |
-| B3 | Búsqueda global con `Ctrl/⌘+K` | pendiente |
-| B5 | Recordatorios automáticos con cron de Vercel | pendiente |
-| B7 | Multi-docente por aula | pendiente |
-| B8 | Constancia y kardex en PDF | pendiente |
-| B4 | Push PWA | fuera de alcance (requiere llaves VAPID) |

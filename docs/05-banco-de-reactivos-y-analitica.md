@@ -1,10 +1,9 @@
-# Bloque 5 — Banco de reactivos, analítica y recordatorios de entrega
+# Banco de reactivos, analítica y recordatorios de entrega
 
-Tres funciones nuevas sobre el aula y los cuestionarios. Ninguna pide captura
-masiva: el catálogo de 120 reactivos y los 15 cuestionarios siguen listos para
-usarse, y lo que se agrega viene a cubrir lo que el docente hacía fuera de la
-plataforma (hoja de cálculo para ver qué reactivo falló el grupo, WhatsApp para
-recordar entregas).
+Tres herramientas que complementan el aula y los cuestionarios. El catálogo oficial de
+reactivos y los quince cuestionarios ya vienen cargados; lo que se agrega cubre lo que el
+docente resolvía fuera de la plataforma: una hoja de cálculo para saber qué reactivo falló
+el grupo y mensajes sueltos para recordar entregas.
 
 ---
 
@@ -108,31 +107,3 @@ Estas funciones siguen funcionando en el preview aunque no haya base:
 En producción (Neon) se usa la tabla real: el DDL de `ensure-schema.ts` la crea
 en el primer arranque sin migración manual.
 
----
-
-## Verificación de este bloque
-
-- `npm run typecheck` en verde.
-- `npm run build` en verde; rutas nuevas: `/panel/cuestionarios/banco` y
-  `/panel/cuestionarios/analitica`.
-- ESLint sin observaciones en todos los archivos nuevos o tocados.
-  Permanecen 15 errores **preexistentes** de las reglas nuevas de
-  `eslint-config-next` 16 (`react-hooks/set-state-in-effect`,
-  `react-hooks/purity`, `react/no-unescaped-entities`) en
-  `registro-profesional.tsx` y componentes de acceso. Se corrigió uno
-  (`Date.now()` en `tareas/[id]`, ahora vía `fechaVencida`).
-- Prueba funcional en el servidor de desarrollo: con un docente demo se creó un
-  reactivo propio en `Q-M1-P1`, el examen mostró **9 reactivos** (8 del catálogo
-  + 1 propio), el envío con 8 respuestas se rechazó y con 9 se calificó; en el
-  HTML del examen no aparece ni la opción correcta ni la explicación; la
-  analítica mostró el reactivo, el porcentaje de acierto y el «error más común».
-
----
-
-## Pendientes sugeridos (no incluidos)
-
-1. **Editar la posición** de los reactivos propios (hoy van al final).
-2. **Compartir reactivos entre docentes** del mismo módulo (con revisión
-   académica antes de publicarlos al grupo).
-3. **Exportar la analítica** a Excel reutilizando `plantillaDeReactivos`.
-4. **Recordatorio automático** por correo o PWA, hoy es manual desde el aula.

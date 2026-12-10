@@ -1,10 +1,10 @@
-# Bloque 9 · Recordatorios automáticos (cron diario)
+# Recordatorios automáticos (cron diario)
 
 ## Qué resuelve
 
 Hasta ahora, avisar de una entrega próxima o vencida dependía de que el docente entrara a la
 actividad y pulsara «Recordar a quienes no han entregado». Si nadie lo hacía, el alumno se
-enteraba hasta el día de la revisión. Este bloque agrega un **cron diario** que recorre las
+enteraba hasta el día de la revisión. Esta función agrega un **cron diario** que recorre las
 actividades del plantel y avisa sin intervención humana, además de un **resumen semanal para
 docentes** con los pendientes de sus aulas.
 
@@ -87,29 +87,3 @@ Cada corrida registra en la bitácora la acción `cron_recordatorios` con el res
 vencer, vencidos, docentes notificados y duplicados omitidos. En `/panel/bitacora` aparece como
 «Recordatorios automáticos» y se puede filtrar y exportar a XLSX/CSV como el resto.
 
-## Verificación realizada (sin PostgreSQL, modo demo)
-
-| Caso | Resultado |
-| --- | --- |
-| Reglas de planeación con datos de prueba | 2 avisos por vencer, 2 vencidos, tareas fuera de ventana y de más de 7 días descartadas |
-| Alumno que ya entregó | no recibe aviso |
-| Alumno ya avisado | se omite y se cuenta en `duplicadosOmitidos` |
-| Segunda corrida el mismo día | 0 avisos nuevos |
-| Corrida al día siguiente | la tarea que entró a la ventana de 48 h se avisa; la que venció se reclasifica |
-| Cron sin `CRON_SECRET` y sin sesión | `503` con mensaje de configuración |
-| Cron con `CRON_SECRET`, sin cabecera | `401` |
-| Cron con `CRON_SECRET`, cabecera incorrecta | `401` |
-| Cron con `CRON_SECRET`, cabecera correcta | ejecuta y degrada con `sinBaseDeDatos` |
-| Cron con sesión de dirección | ejecuta (`via: "admin"`) |
-| `?tarea=semanal` | `modo: "semanal"`, sin avisos individuales |
-
-`npm run typecheck`, `npm run build` y `eslint` sobre los archivos nuevos: sin errores.
-
-## Pendientes conocidos
-
-- El resumen semanal suma pendientes por actividad; un alumno con dos actividades pendientes
-  cuenta dos, no uno. Es a propósito: mide carga de revisión, no alumnos distintos.
-- No hay reintentos: si el cron falla un día, la siguiente corrida cubre la ventana de 48 h y
-  los 7 días de vencidas, así que no se pierde ningún aviso de forma permanente.
-- Para avisos push reales (sin abrir la plataforma) sigue pendiente integrar VAPID; quedó fuera
-  de alcance a propósito.

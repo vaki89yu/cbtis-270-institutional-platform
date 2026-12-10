@@ -1,14 +1,14 @@
-# Bloque 10 · Búsqueda global, equipo docente y documentos en PDF
+# Búsqueda global, equipo docente y documentos en PDF
 
-Tres funciones del bloque B que cierran el operativo escolar:
+Tres funciones que cierran el operativo escolar:
 
-- **B3** búsqueda global con `Ctrl/⌘ + K`.
-- **B7** varias docentes o docentes por aula (co-docencia).
-- **B8** constancia de estudios y kardex académico en PDF.
+- búsqueda global con `Ctrl/⌘ + K`;
+- varios docentes por aula (co-docencia);
+- constancia de estudios y kardex académico en PDF.
 
 ---
 
-## B3 · Búsqueda global
+## Búsqueda global
 
 ### Dónde
 - Botón «Buscar…» en la barra del panel y atajo **Ctrl + K** (⌘ + K en Mac).
@@ -42,7 +42,7 @@ va en la consulta SQL, no en la interfaz.
 
 ---
 
-## B7 · Equipo docente por aula
+## Equipo docente por aula
 
 ### Modelo
 `course_teachers` (creada de forma idempotente en `ensure-schema.ts`):
@@ -82,7 +82,7 @@ pueden salir del aula.
 
 ---
 
-## B8 · Constancia de estudios y kardex
+## Constancia de estudios y kardex
 
 ### Rutas
 | Documento | Ruta |
@@ -123,36 +123,3 @@ para quién.
 En `/panel/expedientes/[id]`, tarjeta **Documentos del alumno**, para dirección, docentes y el
 propio estudiante.
 
----
-
-## Verificación realizada (sin PostgreSQL, modo demo)
-
-| Caso | Resultado |
-| --- | --- |
-| `GET /api/buscar` sin sesión | `401 {"ok":false,"error":"Inicia sesión para buscar."}` |
-| Búsqueda «inventario» con dirección | cuestionarios + formatos, 2 resultados |
-| Búsqueda «kardex» con dirección | formato de kardex, 1 resultado |
-| Búsqueda «direccion» como estudiante | 0 resultados, sin grupos de alumnos ni usuarios |
-| `q` de una letra | 0 resultados, sin consultar |
-| Constancia de un alumno | `200`, `application/pdf`, `%PDF-…%%EOF` |
-| Kardex de un alumno | `200`, `application/pdf` |
-| PDF con 6 asignaturas (datos de muestra) | encabezado, párrafo, 6 renglones con clave, folio y firmas presentes |
-| PDF sin asignaturas todavía | párrafo correcto: «cursa 0 asignatura(s)» |
-| Sin sesión | `401` |
-| Tipo `diploma` | `404` |
-| Estudiante pidiendo el kardex de otra cuenta | `403` |
-| Estudiante pidiendo su propio kardex | `200` |
-| Panel | botón «Buscar…» y atajo `Ctrl K` renderizados |
-| Expediente | tarjeta «Documentos del alumno» con ambos enlaces |
-
-`npm run typecheck`, `npm run build` y `eslint` sobre los archivos nuevos: sin errores.
-
-## Pendientes conocidos
-
-- La búsqueda no ordena por relevancia: agrupa por tipo y corta a 5 resultados por grupo. Con
-  más de ~900 alumnos conviene añadir `pg_trgm` y orden por similitud.
-- El kardex no calcula créditos ni promedio ponderado por horas: el plantel promedia
-  asignaturas, igual que la boleta actual.
-- Las firmas son líneas para firma autógrafa; no hay firma electrónica ni sello de tiempo.
-- La co-docencia no distingue permisos finos (por ejemplo, un co-docente que sólo califica):
-  hoy todo co-docente administra el aula completa.

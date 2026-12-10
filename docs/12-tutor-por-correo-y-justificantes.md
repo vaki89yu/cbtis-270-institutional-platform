@@ -1,17 +1,13 @@
-# Bloque 12 · Enlace de tutor por correo y justificantes de inasistencia
+# Enlace de tutor por correo y justificantes de inasistencia
 
-Dos mejoras que cierran pendientes reales del día a día: entregar la consulta del tutor sin
-depender de copiar y pegar, y emitir el justificante de una falta sin pasar por ventanilla.
+Dos funciones que evitan trámites presenciales: entregar el enlace de consulta del tutor
+por correo y emitir el justificante de una falta sin pasar por ventanilla.
 
 ---
 
 ## 1 · Envío del enlace de tutor por correo
 
-### Antes
-La liga se generaba y había que copiarla para mandarla por WhatsApp o imprimirla. El pendiente
-estaba documentado desde el bloque 10.
-
-### Ahora
+### Cómo funciona
 El formulario de `/panel/expedientes/[id]` → «Enlace de consulta para tutores» tiene un campo
 **«Correo del tutor (opcional)»**. Si se captura:
 
@@ -73,27 +69,3 @@ Cada descarga registra `justificante_generado` con alumno, clave de la asignatur
 El listado «Faltas recientes» sólo muestra las últimas seis faltas del alumno abierto y respeta
 las mismas reglas de acceso del expediente (el estudiante sólo ve el suyo).
 
----
-
-## Verificación realizada
-
-| Caso | Resultado |
-| --- | --- |
-| Crear enlace con correo (SMTP apagado) | Enlace creado, mensaje «el correo no salió (SMTP sin configurar)» |
-| Crear enlace con correo inválido | `El correo del tutor no es válido.` y no se crea nada |
-| Expediente después de crear | Aparece «Enviado a tutora.ana@gmail.com» en la lista, campo «Correo del tutor» y tarjeta de faltas |
-| Justificante sin sesión | `401` |
-| Justificante con dirección sin PostgreSQL | `503` con mensaje |
-| PDF de falta | Válido, párrafo «no asistió», motivo «no especificado», folio `CB270-J42-…` |
-| PDF de falta justificada | Válido, párrafo «presentó una falta justificada», motivo con el texto capturado |
-
-`npm run typecheck`, `npm run build` y `eslint` sobre los archivos nuevos: sin errores.
-
-## Pendientes conocidos
-
-- El correo del tutor no se puede corregir después: si se captura mal, se revoca el enlace y se
-  emite otro con el correo correcto.
-- No hay reenvío automático ni recordatorio al tutor; el cron del bloque 9 sólo avisa a alumnos y
-  docentes.
-- Un justificante cubre **un registro de asistencia** (una clase). Para justificar varios días se
-  descargan varios documentos con folios distintos.
