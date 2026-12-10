@@ -134,6 +134,40 @@ body::after {
   background: linear-gradient(180deg, rgba(96, 176, 248, 0.7), rgba(37, 114, 232, 0.8));
 }
 
+/*
+ * Tarjetas de cristal: superficies translúcidas con desenfoque para que el
+ * wallpaper de marca se vea nítido detrás del contenido del panel.
+ */
+.tarjeta-cristal {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(198, 226, 255, 0.26);
+  background: linear-gradient(155deg, rgba(12, 30, 54, 0.58), rgba(8, 20, 38, 0.34));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 26px 60px -30px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.tarjeta-cristal--enlace {
+  transition:
+    transform 220ms ease-out,
+    border-color 220ms ease-out,
+    background-color 220ms ease-out,
+    box-shadow 220ms ease-out;
+}
+
+.tarjeta-cristal--enlace:hover {
+  transform: translateY(-2px);
+  border-color: rgba(190, 224, 255, 0.5);
+  background: linear-gradient(155deg, rgba(18, 42, 72, 0.66), rgba(10, 26, 48, 0.42));
+  box-shadow:
+    0 30px 70px -30px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(120, 190, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
 .tarjeta-azul {
   position: relative;
   overflow: hidden;
