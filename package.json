@@ -1,16 +1,22 @@
 {
-  "name": "nextjs-postgresql-template",
+  "name": "plataforma-logistica-cbtis-270",
+  "version": "1.0.0",
   "private": true,
+  "description": "Plataforma educativa de la carrera técnica en Logística del CBTIS No. 270: aulas, asistencias, calificaciones, formatos institucionales, rastreo de embarques y expedientes.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:seed": "node scripts/seed.mjs",
+    "formatos:generar": "node scripts/generar-formatos.mjs",
+    "iconos:generar": "node scripts/gen-icons.mjs"
   },
   "dependencies": {
     "@types/nodemailer": "^8.0.1",
-    "dotenv": "17.3.1",
     "drizzle-orm": "0.45.2",
     "exceljs": "^4.4.0",
     "leaflet": "^1.9.4",
@@ -32,6 +38,8 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.6",
     "postcss": "8.5.8",
+    "prettier": "3.6.2",
+    "sharp": "^0.34.4",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3"
   }
