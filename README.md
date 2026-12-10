@@ -1,6 +1,6 @@
 # JEMCIS SYSTEM · Plataforma de Logística
 
-<img src="public/marca/emblema.png" alt="JEMCIS SYSTEM" width="230">
+<img src="public/marca/portada-jemcis.webp" alt="JEMCIS SYSTEM · Logística inteligente, sin límites" width="760">
 
 JEMCIS SYSTEM es el nombre de la plataforma. Su primera instalación opera en la carrera
 técnica en Logística del Centro de Bachillerato Tecnológico Industrial y de Servicios No.
