@@ -90,8 +90,8 @@ export default async function HomePage() {
           <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:py-20 md:py-28">
             <Revelar>
               <Image
-                src="/marca/emblema.webp"
-                alt="Emblema de JEMCIS SYSTEM"
+                src="/marca/insignia.png"
+                alt="Insignia de JEMCIS SYSTEM"
                 width={220}
                 height={220}
                 priority

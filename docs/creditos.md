@@ -23,16 +23,14 @@ Contacto: josue.vaca.valencia2427@cbtis270.edu.mx
 
 ## Marca
 
-La marca **JEMCIS SYSTEM** se compone de un emblema hexagonal de vidrio con una
-caja en alambre —la unidad de carga— y del nombre en dos líneas: `JEMCIS` y
-`SYSTEM`. Los archivos están en `public/marca/`:
+La marca **JEMCIS SYSTEM** se compone de una portada de logística global —globo,
+avión, camión, buque y monograma JS— y de la insignia del monograma, que es la
+que se usa en tamaños pequeños. Los archivos están en `public/marca/`:
 
-- `emblema.png`, `emblema.webp`: emblema completo, para portadas y material impreso.
-- `emblema-icono.png`: recorte cuadrado, origen de los iconos de la aplicación.
-- `emblema-cubo.png`: recorte del cubo, para tamaños pequeños en la interfaz.
+- `portada-jemcis.webp`: pieza principal, para portadas y material impreso.
+- `insignia.png`: monograma recortado en cuadrado, origen de los iconos.
+- `og-jemcis.jpg`: versión 1200x630 para tarjetas sociales.
 - `hoja-de-marca.png`: lámina con usos, tamaños mínimos y paleta.
-- `isotipo.svg`, `logotipo.svg`, `logotipo-blanco.svg`: versión vectorial del
-  símbolo, para impresión a gran formato.
 
 Los iconos se regeneran con `npm run iconos:generar` y la lámina con
 `npm run marca:generar`.

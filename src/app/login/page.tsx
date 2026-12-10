@@ -126,7 +126,7 @@ export default async function LoginPage({ searchParams }: Props) {
                 </p>
               </div>
               <Image
-                src="/marca/emblema-cubo.png"
+                src="/marca/insignia.png"
                 alt=""
                 width={44}
                 height={44}

@@ -7,9 +7,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 /**
- * Marca de la plataforma: el emblema hexagonal de vidrio con la caja en
- * alambre. El recorte del cubo se usa en tamaños pequeños, donde el emblema
- * completo perdería el texto.
+ * Marca de la plataforma: el monograma JS sobre el globo, recortado como
+ * insignia cuadrada. Es el símbolo que usan la cabecera y la aplicación
+ * instalable.
  */
 export function Escudo({ size = 44 }: { size?: number }) {
   return (
@@ -18,7 +18,7 @@ export function Escudo({ size = 44 }: { size?: number }) {
       style={{ width: size, height: size }}
     >
       <Image
-        src="/marca/emblema-cubo.png"
+        src="/marca/insignia.png"
         alt=""
         width={size}
         height={size}
