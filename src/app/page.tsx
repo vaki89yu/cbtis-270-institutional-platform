@@ -89,17 +89,7 @@ export default async function HomePage() {
 
           <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:py-20 md:py-28">
             <Revelar>
-              <Image
-                src="/marca/insignia.png"
-                alt="Insignia de JEMCIS SYSTEM"
-                width={220}
-                height={220}
-                priority
-                className="mx-auto h-32 w-32 rounded-[26px] shadow-2xl ring-1 ring-white/25 sm:h-40 sm:w-40"
-              />
-            </Revelar>
-            <Revelar>
-              <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-inst-300/50 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-sky-200 backdrop-blur sm:text-xs">
+              <span className="inline-flex items-center gap-2 rounded-full border border-inst-300/50 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-sky-200 backdrop-blur sm:text-xs">
                 Carrera técnica en Logística
               </span>
             </Revelar>
