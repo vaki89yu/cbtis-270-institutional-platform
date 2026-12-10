@@ -23,11 +23,19 @@ Contacto: josue.vaca.valencia2427@cbtis270.edu.mx
 
 ## Marca
 
-La marca **JEMCIS SYSTEM** se compone de un isotipo —una caja unitaria en
-perspectiva isométrica— y del logotipo horizontal. Los archivos vectoriales y en
-mapa de bits están en `public/marca/`; los iconos de la aplicación instalable, en
-`public/icons/`. Ambos se regeneran con `npm run marca:generar` y
-`npm run iconos:generar`.
+La marca **JEMCIS SYSTEM** se compone de un emblema hexagonal de vidrio con una
+caja en alambre —la unidad de carga— y del nombre en dos líneas: `JEMCIS` y
+`SYSTEM`. Los archivos están en `public/marca/`:
+
+- `emblema.png`, `emblema.webp`: emblema completo, para portadas y material impreso.
+- `emblema-icono.png`: recorte cuadrado, origen de los iconos de la aplicación.
+- `emblema-cubo.png`: recorte del cubo, para tamaños pequeños en la interfaz.
+- `hoja-de-marca.png`: lámina con usos, tamaños mínimos y paleta.
+- `isotipo.svg`, `logotipo.svg`, `logotipo-blanco.svg`: versión vectorial del
+  símbolo, para impresión a gran formato.
+
+Los iconos se regeneran con `npm run iconos:generar` y la lámina con
+`npm run marca:generar`.
 
 ## Contenido académico
 

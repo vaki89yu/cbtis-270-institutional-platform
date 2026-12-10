@@ -12,7 +12,7 @@ import { FormEstado } from "@/components/form-estado";
 import { MarcaInstitucional } from "@/components/marca";
 import { loginAction } from "@/lib/actions/auth";
 import { getCurrentUser, sesionRecienCerrada } from "@/lib/auth";
-import { Icono } from "@/components/iconos";
+import Image from "next/image";
 
 export const metadata: Metadata = { title: "Acceso a la plataforma" };
 export const dynamic = "force-dynamic";
@@ -125,9 +125,13 @@ export default async function LoginPage({ searchParams }: Props) {
                   Ingresa con tu cuenta registrada o solicita tu código de acceso institucional.
                 </p>
               </div>
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-xl shadow-sm ring-1 ring-slate-200">
-                <Icono nombre="candado" tamano={22} />
-              </div>
+              <Image
+                src="/marca/emblema-cubo.png"
+                alt=""
+                width={44}
+                height={44}
+                className="h-11 w-11 shrink-0 rounded-2xl shadow-sm ring-1 ring-slate-200"
+              />
             </div>
 
             <div className="auth-rule my-6" />
