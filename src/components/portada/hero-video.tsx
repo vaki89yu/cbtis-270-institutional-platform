@@ -67,7 +67,7 @@ export function HeroVideo() {
         loop
         autoPlay
         preload="auto"
-        poster="/images/panel-logistica-wallpaper.jpg"
+        poster="/marca/portada-jemcis.webp"
       />
 
       {/* Fallback canvas */}

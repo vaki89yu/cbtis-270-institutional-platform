@@ -9,12 +9,37 @@ import { SessionSync } from "@/components/session-sync";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITIO_URL ?? "https://cbtis-270-institutional-platform.vercel.app",
+  ),
   title: {
     default: "JEMCIS SYSTEM · Plataforma de Logística",
     template: "%s · JEMCIS SYSTEM",
   },
   description:
-    "JEMCIS SYSTEM es la plataforma educativa de la carrera técnica en Logística: cadena de suministro, almacenes, inventarios, transporte, compras y comercio exterior. Su primera instalación está en el CBTIS No. 270.",
+    "JEMCIS SYSTEM · Logística inteligente, sin límites. Plataforma educativa de la carrera técnica en Logística: cadena de suministro, almacenes, inventarios, transporte, compras y comercio exterior.",
+  openGraph: {
+    type: "website",
+    locale: "es_MX",
+    siteName: "JEMCIS SYSTEM",
+    title: "JEMCIS SYSTEM · Plataforma de Logística",
+    description:
+      "Logística inteligente, sin límites. Aulas, asistencias, calificaciones, formatos, rastreo de embarques y expedientes para la carrera técnica en Logística.",
+    images: [
+      {
+        url: "/marca/og-jemcis.jpg",
+        width: 1200,
+        height: 630,
+        alt: "JEMCIS SYSTEM · Logística inteligente, sin límites",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "JEMCIS SYSTEM · Plataforma de Logística",
+    description: "Logística inteligente, sin límites.",
+    images: ["/marca/og-jemcis.jpg"],
+  },
   applicationName: "JEMCIS SYSTEM",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
